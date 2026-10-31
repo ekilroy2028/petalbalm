@@ -1,0 +1,482 @@
+/* ==========================================================
+  Petal & Balm — styles.css
+  One stylesheet for the whole site (Q6), split into layers.
+  Later layers win, so no !important and no long selectors.
+
+  Breakpoints: medium = 600px, wide = 1024px
+   ========================================================== */
+
+@layer tokens, base, layout, components, states, utilities, overrides, print;
+
+
+/* ---------- 1. TOKENS: every reusable value ---------- */
+@layer tokens {
+  /* MAIN BRAND — Petal & Balm's everyday look.
+    This :root block is the single source of the brand colors and fonts.
+    If the brand changes later (new colors, new fonts), change the values
+    here; every page and component updates. Recheck contrast after any
+    color change (AC2).
+    This stylesheet is a foundation for now. Colors and fonts are
+    expected to be adjusted once the full site is built and reviewed. */
+  :root {
+    /* Colors, named by job */
+    --color-bg: #FFF8F0;        /* cream */
+    --color-surface: #F8E8EC;   /* blush */
+    --color-text: #2E1A24;
+    --color-muted: #6B4F5D;
+    --color-accent: #8B2252;    /* berry */
+    --color-on-accent: #FFF8F0;
+    --color-border: #9C7A8A;
+    --color-focus: #8B2252;
+    --color-error: #A3122A;
+    --color-swatch-outline: #2E1A24;
+
+    /* Type — brand fonts, loaded with <link> tags in each page's <head>.
+        Italiana is decorative and slim: logo and headings only.
+        DM Sans is the readable font for everything else. */
+    --font-heading: "Italiana", Georgia, "Times New Roman", serif;
+    --font-body: "DM Sans", system-ui, "Segoe UI", Roboto, sans-serif;
+    --text-s: 0.875rem;
+    --text-m: 1rem;
+    --text-l: 1.5rem;            /* h3, product names */
+    --text-xl: 2rem;             /* h2 */
+    --text-2xl: clamp(2rem, 1.3rem + 3vw, 3.5rem);  /* hero: 2rem on phones */
+
+    /* Spacing */
+    --space-xs: 0.5rem;
+    --space-s: 1rem;
+    --space-m: 1.5rem;
+    --space-l: 2.5rem;
+    --space-xl: 4rem;
+
+    /* Shape and sizes */
+    --radius-s: 0.375rem;
+    --radius-m: 1rem;
+    --radius-round: 1000px;
+    --max-page: 1200px;
+    --max-form: 640px;
+    --max-text: 65ch;
+    --tap-min: 44px;
+
+    /* Focus ring */
+    --focus-width: 3px;
+    --focus-offset: 2px;
+  }
+
+  /* Seasonal theme (A9) — currently the Halloween theme.
+      This is the ONLY place seasonal colors live. To switch to another
+      season or special event (for example, 4th of July), change the values below; every
+      component updates automatically. Recheck contrast after any
+      change (AC2): text needs 4.5:1, borders and focus need 3:1.
+      Use class="theme-seasonal" on <body> of the seasonal page. */
+  .theme-seasonal {
+    --color-bg: #2A1530;        /* Halloween: plum */
+    --color-surface: #141A2E;   /* Halloween: midnight */
+    --color-text: #F5EEF6;      /* Halloween: mist */
+    --color-muted: #CDBBD6;
+    --color-accent: #C9A0DC;    /* Halloween: lavender */
+    --color-on-accent: #2A1530;
+    --color-border: #9A7FAE;
+    --color-focus: #C9A0DC;     /* must stay visible on --color-bg */
+    --color-error: #FFB4C2;
+    --color-swatch-outline: #F5EEF6; /* must contrast with --color-bg */
+  }
+}
+
+
+/* ---------- 2. BASE: reset + plain HTML elements ---------- */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+
+  img { display: block; max-width: 100%; height: auto; }
+  input, button, select, textarea { font: inherit; color: inherit; }
+
+  body, .theme-seasonal {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: var(--text-m);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 400;   /* Italiana has one weight; no fake bold */
+    line-height: 1.2;
+  }
+
+  h1 { font-size: var(--text-2xl); }
+  h2 { font-size: var(--text-xl); }
+  h3 { font-size: var(--text-l); }
+
+  /* Links are always underlined, never color-only. */
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+
+/* ---------- 3. LAYOUT: placing things on the page ---------- */
+@layer layout {
+  .container {
+    width: min(100% - 2rem, var(--max-page));
+    margin-inline: auto;
+  }
+
+  .section {
+    padding-block: var(--space-l);
+  }
+
+  /* Product cards: 1, 2, then 3 columns (A5) */
+  .grid {
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  /* Hero, product detail, contact: stacked, then side by side */
+  .split {
+    display: grid;
+    gap: var(--space-l);
+  }
+
+  /* Swatches, buttons, nav links: a row that wraps */
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    align-items: center;
+  }
+
+  @media (min-width: 600px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .split { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (min-width: 1024px) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+    .split { align-items: start; }
+  }
+}
+
+
+/* ---------- 4. COMPONENTS: repeated patterns ---------- */
+@layer components {
+
+  /* Skip link (A2): off screen until focused */
+  .skip-link {
+    position: absolute;
+    left: var(--space-xs);
+    top: -4rem;
+    padding: var(--space-xs) var(--space-s);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  /* Button: one base, one outline version.
+     --btn-bg and --btn-fg are this component's own tokens. */
+  .btn {
+    --btn-bg: var(--color-accent);
+    --btn-fg: var(--color-on-accent);
+
+    display: inline-block;
+    min-height: var(--tap-min);
+    padding: 0.6rem var(--space-m);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-round);
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .btn--outline {
+    --btn-bg: transparent;
+    --btn-fg: var(--color-accent);
+  }
+
+  /* Header and nav (A1): CSS-only menu on phones */
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-s);
+    padding-block: var(--space-s);
+  }
+
+  .logo {
+    font-family: var(--font-heading);
+    font-size: var(--text-l);
+    text-decoration: none;
+  }
+
+  .menu-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    padding-inline: var(--space-s);
+    border: 2px solid var(--color-text);
+    border-radius: var(--radius-round);
+    cursor: pointer;
+  }
+
+  .site-nav {
+    display: none;      /* opened in the states layer */
+    width: 100%;
+  }
+
+  .site-nav a {
+    display: block;
+    padding-block: 0.6rem;  /* 44px tap target on phones */
+  }
+
+  @media (min-width: 600px) {
+    .menu-button { display: none; }
+    .site-nav { display: flex; flex-wrap: wrap; gap: var(--space-s); width: auto; }
+  }
+
+  /* Product card (A5) */
+  .card {
+    padding: var(--space-s);
+    border-radius: var(--radius-m);
+    background: var(--color-surface);
+  }
+
+  .card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;      /* no layout jump while loading */
+    object-fit: cover;
+    border-radius: var(--radius-s);
+    background: var(--color-bg);
+    margin-bottom: var(--space-s);
+  }
+
+  .card p { color: var(--color-muted); }
+
+  /* Shade swatch (A4): circle + visible name */
+  .swatch {
+    --swatch-color: #F6EFEA;
+
+    display: grid;
+    justify-items: center;
+    gap: var(--space-xs);
+    font-size: var(--text-s);
+    font-weight: 600;
+  }
+
+  .swatch::before {
+    content: "";
+    width: 3.5rem;
+    aspect-ratio: 1;
+    border: 2px solid var(--color-swatch-outline);
+    border-radius: var(--radius-round);
+    background: var(--swatch-color);
+  }
+
+  .swatch--pink   { --swatch-color: #E79AB0; }
+  .swatch--red    { --swatch-color: #B3263A; }
+  .swatch--brown  { --swatch-color: #7A4A35; }
+  .swatch--tan    { --swatch-color: #C99A78; }
+  .swatch--black  { --swatch-color: #141014; }
+  .swatch--purple { --swatch-color: #5B2A86; }
+  .swatch--blue   { --swatch-color: #1F3F8F; }
+
+  /* Comparison table (A6): only the table scrolls on phones */
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  .compare-table {
+    width: 100%;
+    min-width: 32rem;
+    border-collapse: collapse;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: var(--space-xs);
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+  }
+
+  .compare-table caption {
+    text-align: left;
+    font-weight: 600;
+    padding-bottom: var(--space-xs);
+  }
+
+  /* Pinned Shade column */
+  .compare-table th:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--color-surface);
+  }
+
+  /* Contact form (A11) */
+  .form {
+    display: grid;
+    gap: var(--space-m);
+    max-width: var(--max-form);
+  }
+
+  .field {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .field label { font-weight: 600; }
+
+  .field input,
+  .field select,
+  .field textarea {
+    min-height: var(--tap-min);
+    padding: var(--space-xs);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-s);
+    background: var(--color-bg);
+  }
+
+  .field__error {
+    display: none;            /* shown in the states layer */
+    color: var(--color-error);
+    font-size: var(--text-s);
+    font-weight: 600;
+  }
+
+  /* FAQ (A12): native details/summary */
+  .faq details {
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--space-xs);
+  }
+
+  .faq summary {
+    min-height: var(--tap-min);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Footer (A13) */
+  .site-footer {
+    margin-top: var(--space-xl);
+    padding-block: var(--space-l);
+    background: var(--color-surface);
+    font-size: var(--text-s);
+  }
+}
+
+
+/* ---------- 5. STATES: hover, focus, current, open, invalid ---------- */
+@layer states {
+  a:hover,
+  a:focus-visible {
+    text-decoration-thickness: 3px;
+  }
+
+  :focus-visible {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+
+  .skip-link:focus {
+    top: var(--space-xs);
+  }
+/* :not(:disabled) so a disabled button doesn't react to hover */
+  .btn:not(:disabled):hover,
+  .btn:focus-visible {
+    --btn-bg: var(--color-text);
+    --btn-fg: var(--color-bg);
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Current page: bold + thick underline, not color alone */
+  [aria-current="page"] {
+    font-weight: 700;
+    text-decoration-thickness: 3px;
+  }
+
+  /* Menu open on phones only (checkbox is right before the label and nav),
+     so a checked box can't break the wide layout after a resize. */
+  @media (width < 600px) {
+    .menu-toggle:checked ~ .site-nav { display: block; }
+  }
+
+  .menu-toggle:focus-visible + .menu-button {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+
+  /* Invalid field, only after the user has typed or submitted */
+  .field :user-invalid {
+    border-color: var(--color-error);
+  }
+
+  .field :user-invalid + .field__error {
+    display: block;
+  }
+}
+
+
+/* ---------- 6. UTILITIES: one job each ---------- */
+@layer utilities {
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .flow > * + * { margin-top: var(--space-s); }
+  .measure { max-width: var(--max-text); }
+  .text-center { text-align: center; }
+}
+
+
+/* ---------- 7. OVERRIDES: documented one-offs only ---------- */
+@layer overrides {
+  /* Contact page: center the form until the FAQ sits beside it (A11). */
+  @media (max-width: 1023px) {
+    .page-contact .split { grid-template-columns: 1fr;}
+    .page-contact .form { margin-inline: auto; }
+  }
+}
+
+
+/* ---------- 8. PRINT: product page, store list, seasonal page ---------- */
+@layer print {
+  @media print {
+    /* Black on white on every page, including the seasonal theme */
+    :root, .theme-seasonal {
+      --color-bg: #FFFFFF;
+      --color-surface: #FFFFFF;
+      --color-text: #000000;
+      --color-muted: #333333;
+      --color-swatch-outline: #000000;
+    }
+
+    .site-header, .site-footer, .skip-link,
+    .btn, .form, .no-print {
+      display: none;
+    }
+
+    .grid, .split { display: block; }
+
+    img { max-width: 6cm; }
+
+    .swatch::before { print-color-adjust: exact; }
+
+    .card, .row, table { break-inside: avoid; }
+  }
+}
