@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop lip balms – Petal &amp; Balm</title>
+  <meta name="description" content="Tinted and clear lip balms from Petal &amp; Balm, in six shades and scents.">
+  <!-- Brand fonts: Italiana (decorative) + DM Sans (readable). 2 families, within P5. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=Italiana&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Navigation -->
+  <header class="container site-header">
+    <a class="logo" href="index.html"><img src="img/logo.svg" alt="Petal &amp; Balm home" width="563" height="95"></a>
+    <input class="menu-toggle visually-hidden" type="checkbox" id="menu-toggle">
+    <label class="menu-button" for="menu-toggle">Menu</label>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="shop.html" aria-current="page">Shop</a>
+      <a href="halloween.html">Halloween</a>
+      <a href="about.html">About</a>
+      <a href="where-to-buy.html">Where to Buy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Page intro -->
+    <section class="container section page-intro">
+      <h1>Shop lip balms</h1>
+      <p>Small-batch balms in six shades, from a sheer pink to no tint at all. Every tube is made with shea butter and plant oils.</p>
+    </section>
+
+    <!-- Featured product: one card in a wide container (container query) -->
+    <section class="container feature card-slot" aria-labelledby="featured-heading">
+      <h2 id="featured-heading" class="visually-hidden">Featured balm</h2>
+      <article class="card">
+        <img class="card__img" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Crect%20x='44'%20y='46'%20width='32'%20height='60'%20rx='5'%20fill='%23FFF8F0'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3Crect%20x='44'%20y='70'%20width='32'%20height='12'%20fill='%23D9788F'%20/%3E%3Crect%20x='41'%20y='14'%20width='38'%20height='34'%20rx='8'%20fill='%23D9788F'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3C/svg%3E" width="600" height="600" alt="Rose Petal lip balm tube">
+        <p class="card__tag">Best seller</p>
+        <h3 class="card__title"><a href="product-rose-petal.html">Rose Petal</a></h3>
+        <p class="card__meta">A sheer rose tint with rose petal oil and shea butter. Scented with rose.</p>
+        <p class="card__buy">
+          <data class="card__price" value="7.00">$7.00</data>
+          <button class="btn" type="button">Add to bag</button>
+        </p>
+      </article>
+    </section>
+
+    <!-- Filters + product grid -->
+    <section class="container section shop-layout" aria-labelledby="results-heading">
+      <h2 id="results-heading">All balms (6)</h2>
+      <form class="filters" aria-label="Filter balms">
+          <fieldset>
+            <legend>Tint</legend>
+            <label><input type="checkbox" name="tint" value="sheer"> Sheer</label>
+            <label><input type="checkbox" name="tint" value="medium"> Medium</label>
+            <label><input type="checkbox" name="tint" value="deep"> Deep</label>
+            <label><input type="checkbox" name="tint" value="no-tint"> No tint</label>
+          </fieldset>
+          <fieldset>
+            <legend>Scent</legend>
+            <label><input type="checkbox" name="scent" value="fruit"> Fruit</label>
+            <label><input type="checkbox" name="scent" value="sweet"> Sweet</label>
+            <label><input type="checkbox" name="scent" value="unscented"> Unscented</label>
+          </fieldset>
+      </form>
+      <ul class="grid" role="list">
+          <li class="card">
+            <img class="card__img" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Crect%20x='44'%20y='46'%20width='32'%20height='60'%20rx='5'%20fill='%23FFF8F0'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3Crect%20x='44'%20y='70'%20width='32'%20height='12'%20fill='%23E79AB0'%20/%3E%3Crect%20x='41'%20y='14'%20width='38'%20height='34'%20rx='8'%20fill='%23E79AB0'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3C/svg%3E" width="600" height="600" alt="Petal Pink lip balm tube">
+            <h3 class="card__title"><a href="product-petal-pink.html">Petal Pink</a></h3>
+            <p class="card__meta">Sheer pink · Strawberry</p>
+            <p class="card__buy">
+              <data class="card__price" value="6.00">$6.00</data>
+              <button class="btn" type="button">Add to bag</button>
+            </p>
+          </li>
+
+          <li class="card">
+            <img class="card__img" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Crect%20x='44'%20y='46'%20width='32'%20height='60'%20rx='5'%20fill='%23FFF8F0'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3Crect%20x='44'%20y='70'%20width='32'%20height='12'%20fill='%23B3263A'%20/%3E%3Crect%20x='41'%20y='14'%20width='38'%20height='34'%20rx='8'%20fill='%23B3263A'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3C/svg%3E" width="600" height="600" alt="Cherry Red lip balm tube">
+            <h3 class="card__title"><a href="product-cherry-red.html">Cherry Red</a></h3>
+            <p class="card__meta">Medium red · Cherry</p>
+            <p class="card__buy">
+              <data class="card__price" value="6.00">$6.00</data>
+              <button class="btn" type="button">Add to bag</button>
+            </p>
+          </li>
+
+          <li class="card">
+            <img class="card__img" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Crect%20x='44'%20y='46'%20width='32'%20height='60'%20rx='5'%20fill='%23FFF8F0'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3Crect%20x='44'%20y='70'%20width='32'%20height='12'%20fill='%237A4A35'%20/%3E%3Crect%20x='41'%20y='14'%20width='38'%20height='34'%20rx='8'%20fill='%237A4A35'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3C/svg%3E" width="600" height="600" alt="Cocoa Brown lip balm tube">
+            <h3 class="card__title"><a href="product-cocoa-brown.html">Cocoa Brown</a></h3>
+            <p class="card__meta">Warm brown · Cocoa</p>
+            <p class="card__buy">
+              <data class="card__price" value="6.00">$6.00</data>
+              <button class="btn" type="button">Add to bag</button>
+            </p>
+          </li>
+
+          <li class="card">
+            <img class="card__img" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Crect%20x='44'%20y='46'%20width='32'%20height='60'%20rx='5'%20fill='%23FFF8F0'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3Crect%20x='44'%20y='70'%20width='32'%20height='12'%20fill='%23C99A78'%20/%3E%3Crect%20x='41'%20y='14'%20width='38'%20height='34'%20rx='8'%20fill='%23C99A78'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3C/svg%3E" width="600" height="600" alt="Honey Tan lip balm tube">
+            <h3 class="card__title"><a href="product-honey-tan.html">Honey Tan</a></h3>
+            <p class="card__meta">Soft nude · Vanilla honey</p>
+            <p class="card__buy">
+              <data class="card__price" value="6.00">$6.00</data>
+              <button class="btn" type="button">Add to bag</button>
+            </p>
+          </li>
+
+          <li class="card">
+            <img class="card__img" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Crect%20x='44'%20y='46'%20width='32'%20height='60'%20rx='5'%20fill='%23FFF8F0'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3Crect%20x='44'%20y='70'%20width='32'%20height='12'%20fill='%238B2252'%20/%3E%3Crect%20x='41'%20y='14'%20width='38'%20height='34'%20rx='8'%20fill='%238B2252'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3C/svg%3E" width="600" height="600" alt="Berry Bloom Tinted Balm with Shea lip balm tube">
+            <h3 class="card__title"><a href="product-berry-bloom.html">Berry Bloom Tinted Balm with Shea</a></h3>
+            <p class="card__meta">Deep berry · Blackberry</p>
+            <p class="card__buy">
+              <data class="card__price" value="6.50">$6.50</data>
+              <button class="btn" type="button">Add to bag</button>
+            </p>
+          </li>
+
+          <li class="card">
+            <img class="card__img" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Crect%20x='44'%20y='46'%20width='32'%20height='60'%20rx='5'%20fill='%23FFF8F0'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3Crect%20x='44'%20y='70'%20width='32'%20height='12'%20fill='%23F6EFEA'%20stroke='%25239C7A8A'%20stroke-width='2'/%3E%3Crect%20x='41'%20y='14'%20width='38'%20height='34'%20rx='8'%20fill='%23F6EFEA'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3C/svg%3E" width="600" height="600" alt="Clear Balm lip balm tube">
+            <h3 class="card__title"><a href="product-clear.html">Clear Balm</a></h3>
+            <p class="card__meta">No tint · Unscented</p>
+            <p class="card__buy">
+              <data class="card__price" value="5.00">$5.00</data>
+              <button class="btn" type="button">Add to bag</button>
+            </p>
+          </li>
+      </ul>
+    </section>
+
+    <!-- Seasonal teaser -->
+    <section class="theme-seasonal container section flow" aria-labelledby="halloween-heading">
+      <h2 id="halloween-heading">Halloween collection</h2>
+      <p class="measure">Three dark shades for October, back for a limited time.</p>
+      <ul class="row" role="list">
+        <li class="swatch swatch--black">Black</li>
+        <li class="swatch swatch--purple">Purple</li>
+        <li class="swatch swatch--blue">Blue</li>
+      </ul>
+      <p><a class="btn" href="halloween.html">Shop Halloween</a></p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer container">
+    <ul class="row" role="list">
+      <li><a href="about.html#credits">Image credits</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li>© 2026 Petal &amp; Balm</li>
+    </ul>
+  </footer>
+</body>
+</html>

@@ -42,46 +42,64 @@
     <!-- Swatches Section -->
     <section class="container section flow">
       <h2>Shade swatches</h2>
-      <div class="row">
-        <span class="swatch swatch--pink">Pink</span>
-        <span class="swatch swatch--red">Red</span>
-        <span class="swatch swatch--brown">Brown</span>
-        <span class="swatch swatch--tan">Tan</span>
-        <span class="swatch">Clear</span>
-      </div>
+      <ul class="row" role="list">
+        <li class="swatch swatch--pink">Pink</li>
+        <li class="swatch swatch--red">Red</li>
+        <li class="swatch swatch--brown">Brown</li>
+        <li class="swatch swatch--tan">Tan</li>
+        <li class="swatch">Clear</li>
+      </ul>
     </section>
 
+    <!-- Product cards -->
     <section class="container section flow">
       <h2>Product cards</h2>
-      <div class="grid">
-        <article class="card">
-          <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'%3E%3Crect%20width='1'%20height='1'%20fill='%23E79AB0'/%3E%3C/svg%3E" width="600" height="600" alt="Pink lip balm, open">          <h3><a href="product-pink.html">Pink balm</a></h3>
-          <p>Strawberry · $6.00</p>
-        </article>
-        <article class="card">
-          <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'%3E%3Crect%20width='1'%20height='1'%20fill='%23B3263A'/%3E%3C/svg%3E" width="600" height="600" alt="Red lip balm, open">          <h3><a href="product-red.html">Red balm</a></h3>
-          <p>Cherry · $6.00</p>
-        </article>
-        <article class="card">
-          <img src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'%3E%3Crect%20width='1'%20height='1'%20fill='%237A4A35'/%3E%3C/svg%3E" width="600" height="600" alt="Brown lip balm, open">          <h3><a href="product-brown.html">Brown balm</a></h3>
-          <p>Cocoa · $6.00</p>
-        </article>
-      </div>
+      <ul class="grid" role="list">
+        <li class="card">
+          <img class="card__img" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'%3E%3Crect%20width='1'%20height='1'%20fill='%23E79AB0'/%3E%3C/svg%3E" width="600" height="600" alt="Pink lip balm, open">
+          <h3 class="card__title"><a href="product-pink.html">Pink balm</a></h3>
+          <p class="card__meta">Strawberry</p>
+          <p class="card__buy">
+            <data class="card__price" value="6.00">$6.00</data>
+            <button class="btn" type="button">Add to bag</button>
+          </p>
+        </li>
+        <li class="card">
+          <img class="card__img" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'%3E%3Crect%20width='1'%20height='1'%20fill='%23B3263A'/%3E%3C/svg%3E" width="600" height="600" alt="Red lip balm, open">
+          <h3 class="card__title"><a href="product-red.html">Red balm</a></h3>
+          <p class="card__meta">Cherry</p>
+          <p class="card__buy">
+            <data class="card__price" value="6.00">$6.00</data>
+            <button class="btn" type="button">Add to bag</button>
+          </p>
+        </li>
+        <li class="card">
+          <img class="card__img" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201%201'%3E%3Crect%20width='1'%20height='1'%20fill='%237A4A35'/%3E%3C/svg%3E" width="600" height="600" alt="Brown lip balm, open">
+          <h3 class="card__title"><a href="product-brown.html">Brown balm</a></h3>
+          <p class="card__meta">Cocoa</p>
+          <p class="card__buy">
+            <data class="card__price" value="6.00">$6.00</data>
+            <button class="btn" type="button">Add to bag</button>
+          </p>
+        </li>
+      </ul>
     </section>
 
+    <!-- Buttons -->
     <section class="container section flow">
       <h2>Buttons</h2>
-      <div class="row">
+      <p class="row">
         <a class="btn" href="#">Shop online</a>
         <a class="btn btn--outline" href="#">Find a store</a>
         <button class="btn" type="button" disabled>Disabled</button>
-      </div>
+      </p>
     </section>
 
+    <!-- Comparison table -->
     <section class="container section flow">
-      <!-- Comparison table -->
       <h2>Comparison table</h2>
-      <div class="table-wrap" tabindex="0" role="region" aria-label="Shade comparison">
+      <section class="table-wrap" tabindex="0" aria-labelledby="compare-heading">
+        <h3 id="compare-heading" class="visually-hidden">Shade comparison (scrolls sideways)</h3>
         <table class="compare-table">
           <caption>Compare everyday shades</caption>
           <thead>
@@ -93,63 +111,59 @@
             <tr><th scope="row">Clear</th><td>No tint</td><td>Unscented</td><td>$5.00</td></tr>
           </tbody>
         </table>
-      </div>
+      </section>
     </section>
 
     <!-- Contact Form -->
-    <section class="container section">
+    <section class="container section split">
       <h2>Contact form and FAQ</h2>
-      <div class="split">
-        <form class="form" method="get" action="thanks.html">
-          <div class="field">
-            <label for="name">Name (required)</label>
-            <input id="name" name="name" type="text" required aria-describedby="name-error">
-            <p class="field__error" id="name-error">! Enter your name.</p>
-          </div>
-          <div class="field">
-            <label for="email">Email (required)</label>
-            <input id="email" name="email" type="email" required aria-describedby="email-error">
-            <p class="field__error" id="email-error">Enter an email like name@example.com.</p>
-          </div>
-          <div class="field">
-            <label for="message">Message (required)</label>
-            <textarea id="message" name="message" required aria-describedby="message-error"></textarea>
-            <p class="field__error" id="message-error">! Write a short message.</p>
-          </div>
-          <div><button class="btn" type="submit">Send</button></div>
-        </form>
-        <div class="faq">
-          <details><summary>Do you sell wholesale?</summary><p>Placeholder answer.</p></details>
-          <details><summary>Is the clear balm unscented?</summary><p>Placeholder answer.</p></details>
-        </div>
-      </div>
+      <form class="form" method="get" action="thanks.html">
+        <p class="field">
+          <label for="name">Name (required)</label>
+          <input id="name" name="name" type="text" required aria-describedby="name-error">
+          <strong class="field__error" id="name-error">! Enter your name.</strong>
+        </p>
+        <p class="field">
+          <label for="email">Email (required)</label>
+          <input id="email" name="email" type="email" required aria-describedby="email-error">
+          <strong class="field__error" id="email-error">! Enter an email like name@example.com.</strong>
+        </p>
+        <p class="field">
+          <label for="message">Message (required)</label>
+          <textarea id="message" name="message" required aria-describedby="message-error"></textarea>
+          <strong class="field__error" id="message-error">! Write a short message.</strong>
+        </p>
+        <p><button class="btn" type="submit">Send</button></p>
+      </form>
+      <aside class="faq" aria-label="Frequently asked questions">
+        <details><summary>Do you sell wholesale?</summary><p>Placeholder answer.</p></details>
+        <details><summary>Is the clear balm unscented?</summary><p>Placeholder answer.</p></details>
+      </aside>
     </section>
 
     <!-- Seasonal Theme -->
-    <section class="theme-seasonal section">
-      <div class="container flow">
-        <h2>Seasonal theme (currently Halloween)</h2>
-        <p>Same HTML, one class. Tab through: the focus ring is lavender.</p>
-        <div class="row">
-          <span class="swatch swatch--black">Black</span>
-          <span class="swatch swatch--purple">Purple</span>
-          <span class="swatch swatch--blue">Blue</span>
-        </div>
-        <div class="row">
-          <a class="btn" href="#">Shop online</a>
-          <a class="btn btn--outline" href="#">Find a store</a>
-        </div>
-      </div>
+    <section class="theme-seasonal container section flow">
+      <h2>Seasonal theme (currently Halloween)</h2>
+      <p>Same HTML, one class. Tab through: the focus ring is lavender.</p>
+      <ul class="row" role="list">
+        <li class="swatch swatch--black">Black</li>
+        <li class="swatch swatch--purple">Purple</li>
+        <li class="swatch swatch--blue">Blue</li>
+      </ul>
+      <p class="row">
+        <a class="btn" href="#">Shop online</a>
+        <a class="btn btn--outline" href="#">Find a store</a>
+      </p>
     </section>
   </main>
- 
+
   <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container row">
-      <a href="about.html#credits">Image credits</a>
-      <a href="contact.html">Contact</a>
-      <span>© 2026 Petal &amp; Balm</span>
-    </div>
+  <footer class="site-footer container">
+    <ul class="row" role="list">
+      <li><a href="about.html#credits">Image credits</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li>© 2026 Petal &amp; Balm</li>
+    </ul>
   </footer>
 </body>
 </html>
