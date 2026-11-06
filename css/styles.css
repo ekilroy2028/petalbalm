@@ -79,16 +79,16 @@
     --focus-offset: 2px;
 
     /* Breakpoints (media queries cannot use custom properties, so the
-       values are listed here and used in the layers below):
-       - 50em: the logo (about 15em wide) and all six nav links (about
-         30em) fit on one line with gaps and gutters: measured at 47.5em,
-         plus room for a scrollbar and font differences. Below this, the
-         links collapse behind the Menu button.
-       - 52em: the shop filters (15rem) fit beside a product grid that
-         still holds two 15rem cards plus gaps. Below this, filters sit
-         above the products.
-       Everything else (product grid, split, filters) needs no
-       breakpoint: auto-fill/auto-fit grids reflow on their own. */
+        values are listed here and used in the layers below):
+        - 50em: the logo (about 15em wide) and all six nav links (about
+          30em) fit on one line with gaps and gutters: measured at 47.5em,
+          plus room for a scrollbar and font differences. Below this, the
+          links collapse behind the Menu button.
+        - 52em: the shop filters (15rem) fit beside a product grid that
+          still holds two 15rem cards plus gaps. Below this, filters sit
+          above the products.
+        Everything else (product grid, split, filters) needs no
+        breakpoint: auto-fill/auto-fit grids reflow on their own. */
   }
 
   /* Seasonal theme (A9) — currently the Halloween theme.
@@ -130,7 +130,7 @@
 
   /* Lists used for layout (product grid, swatches, footer links) get
      role="list"; remove bullets and indent from those only. */
-  ul[role="list"] { list-style: none; padding-inline-start: 0; }
+  ul:is(.grid, .row) { list-style: none; padding-inline-start: 0; }
   input, button, select, textarea { font: inherit; color: inherit; }
 
   body, .theme-seasonal {
@@ -172,9 +172,9 @@
 /* ---------- 3. LAYOUT: placing things on the page ---------- */
 @layer layout {
   /* Page wrapper: fluid side gutters, content never wider than
-     --max-page. It uses inline padding instead of a fixed width, so the
-     same element can also carry a full-width background (header,
-     footer, seasonal section) without an extra wrapper element. */
+      --max-page. It uses inline padding instead of a fixed width, so the
+      same element can also carry a full-width background (header,
+      footer, seasonal section) without an extra wrapper element. */
   .container {
     padding-inline: max(var(--gutter), (100% - var(--max-page)) / 2);
   }
@@ -214,8 +214,8 @@
   }
 
   /* Shop page: filters above the products, then beside them from 52em.
-     fit-content() sizes the filter column to its labels, up to
-     --sidebar-max; the products take the rest. */
+      fit-content() sizes the filter column to its labels, up to
+      --sidebar-max; the products take the rest. */
   .shop-layout {
     display: grid;
     gap: var(--space-l);
@@ -327,20 +327,20 @@
   }
 
   /* Card slot: a size container for one card. A card placed in a slot
-     takes its layout from the slot's width, not the screen's:
-     - narrow slot: image on top, text below
-     - wide slot (34rem+, e.g. the featured product): image beside text
-     Cards in .grid are not in slots: they use subgrid instead (a size
-     container can't also be a subgrid, so the two are kept apart). */
+      takes its layout from the slot's width, not the screen's:
+      - narrow slot: image on top, text below
+      - wide slot (34rem+, e.g. the featured product): image beside text
+      Cards in .grid are not in slots: they use subgrid instead (a size
+      container can't also be a subgrid, so the two are kept apart). */
   .card-slot {
     container: card-slot / inline-size;
   }
 
   /* Product card (A5): image, name, details, buy row (and an optional
-     tag). The card is an <li> in the product list and an <article>
-     when it stands alone, as in the featured slot.
-     Fallback layout (no subgrid): a column with the buy row pushed to
-     the bottom, so prices and buttons still line up across a row. */
+      tag). The card is an <li> in the product list and an <article>
+      when it stands alone, as in the featured slot.
+      Fallback layout (no subgrid): a column with the buy row pushed to
+      the bottom, so prices and buttons still line up across a row. */
   .card {
     display: flex;
     flex-direction: column;
