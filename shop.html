@@ -3,13 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pattern library – Petal &amp; Balm</title>
-  <meta name="robots" content="noindex">
+  <title>Shop lip balms – Petal &amp; Balm</title>
+  <meta name="author" content="Elizabeth Kilroy">
   <!-- Brand fonts: Italiana (decorative) + DM Sans (readable). 2 families, within P5. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Italiana&display=swap">
-  <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="img/favicon.ico" sizes="any">
@@ -43,16 +42,16 @@
     <!-- Featured product: one card in a wide container (container query) -->
     <section class="container feature card-slot" aria-labelledby="featured-heading">
       <h2 id="featured-heading" class="visually-hidden">Featured balm</h2>
-      <article class="card">
-        <img class="card__img" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Crect%20x='44'%20y='46'%20width='32'%20height='60'%20rx='5'%20fill='%23FFF8F0'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3Crect%20x='44'%20y='70'%20width='32'%20height='12'%20fill='%23D9788F'%20/%3E%3Crect%20x='41'%20y='14'%20width='38'%20height='34'%20rx='8'%20fill='%23D9788F'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3C/svg%3E" width="600" height="600" alt="Rose Petal lip balm tube">
+      <section class="card" aria-labelledby="featured-title">
+        <img class="card__img" src="img/products/rose-petal.png" width="600" height="600" alt="Rose Petal lip balm tube">
         <p class="card__tag">Best seller</p>
-        <h3 class="card__title"><a href="product-rose-petal.html">Rose Petal</a></h3>
+        <h3 class="card__title" id="featured-title"><a href="product-rose-petal.html">Rose Petal</a></h3>
         <p class="card__meta">A sheer rose tint with rose petal oil and shea butter. Scented with rose.</p>
         <p class="card__buy">
           <data class="card__price" value="7.00">$7.00</data>
           <button class="btn" type="button">Add to bag</button>
         </p>
-      </article>
+      </section>
     </section>
 
     <!-- Filters + product grid -->
@@ -75,7 +74,7 @@
       </form>
       <ul class="grid" role="list">
           <li class="card">
-            <img class="card__img" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Crect%20x='44'%20y='46'%20width='32'%20height='60'%20rx='5'%20fill='%23FFF8F0'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3Crect%20x='44'%20y='70'%20width='32'%20height='12'%20fill='%23E79AB0'%20/%3E%3Crect%20x='41'%20y='14'%20width='38'%20height='34'%20rx='8'%20fill='%23E79AB0'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3C/svg%3E" width="600" height="600" alt="Petal Pink lip balm tube">
+            <img class="card__img" src="img/products/petal-pink.png" width="600" height="600" loading="lazy" alt="Petal Pink lip balm tube">
             <h3 class="card__title"><a href="product-petal-pink.html">Petal Pink</a></h3>
             <p class="card__meta">Sheer pink · Strawberry</p>
             <p class="card__buy">
@@ -85,7 +84,7 @@
           </li>
 
           <li class="card">
-            <img class="card__img" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Crect%20x='44'%20y='46'%20width='32'%20height='60'%20rx='5'%20fill='%23FFF8F0'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3Crect%20x='44'%20y='70'%20width='32'%20height='12'%20fill='%23B3263A'%20/%3E%3Crect%20x='41'%20y='14'%20width='38'%20height='34'%20rx='8'%20fill='%23B3263A'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3C/svg%3E" width="600" height="600" alt="Cherry Red lip balm tube">
+            <img class="card__img" src="img/products/cherry-red.png" width="600" height="600" loading="lazy" alt="Cherry Red lip balm tube">
             <h3 class="card__title"><a href="product-cherry-red.html">Cherry Red</a></h3>
             <p class="card__meta">Medium red · Cherry</p>
             <p class="card__buy">
@@ -93,9 +92,9 @@
               <button class="btn" type="button">Add to bag</button>
             </p>
           </li>
-
+ 
           <li class="card">
-            <img class="card__img" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Crect%20x='44'%20y='46'%20width='32'%20height='60'%20rx='5'%20fill='%23FFF8F0'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3Crect%20x='44'%20y='70'%20width='32'%20height='12'%20fill='%237A4A35'%20/%3E%3Crect%20x='41'%20y='14'%20width='38'%20height='34'%20rx='8'%20fill='%237A4A35'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3C/svg%3E" width="600" height="600" alt="Cocoa Brown lip balm tube">
+            <img class="card__img" src="img/products/cocoa-brown.png" width="600" height="600" loading="lazy" alt="Cocoa Brown lip balm tube">
             <h3 class="card__title"><a href="product-cocoa-brown.html">Cocoa Brown</a></h3>
             <p class="card__meta">Warm brown · Cocoa</p>
             <p class="card__buy">
@@ -103,9 +102,9 @@
               <button class="btn" type="button">Add to bag</button>
             </p>
           </li>
-
+ 
           <li class="card">
-            <img class="card__img" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Crect%20x='44'%20y='46'%20width='32'%20height='60'%20rx='5'%20fill='%23FFF8F0'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3Crect%20x='44'%20y='70'%20width='32'%20height='12'%20fill='%23C99A78'%20/%3E%3Crect%20x='41'%20y='14'%20width='38'%20height='34'%20rx='8'%20fill='%23C99A78'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3C/svg%3E" width="600" height="600" alt="Honey Tan lip balm tube">
+            <img class="card__img" src="img/products/honey-tan.png" width="600" height="600" loading="lazy" alt="Honey Tan lip balm tube">
             <h3 class="card__title"><a href="product-honey-tan.html">Honey Tan</a></h3>
             <p class="card__meta">Soft nude · Vanilla honey</p>
             <p class="card__buy">
@@ -115,7 +114,7 @@
           </li>
 
           <li class="card">
-            <img class="card__img" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Crect%20x='44'%20y='46'%20width='32'%20height='60'%20rx='5'%20fill='%23FFF8F0'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3Crect%20x='44'%20y='70'%20width='32'%20height='12'%20fill='%238B2252'%20/%3E%3Crect%20x='41'%20y='14'%20width='38'%20height='34'%20rx='8'%20fill='%238B2252'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3C/svg%3E" width="600" height="600" alt="Berry Bloom Tinted Balm with Shea lip balm tube">
+            <img class="card__img" src="img/products/berry-bloom.png" width="600" height="600" loading="lazy" alt="Berry Bloom Tinted Balm with Shea lip balm tube">
             <h3 class="card__title"><a href="product-berry-bloom.html">Berry Bloom Tinted Balm with Shea</a></h3>
             <p class="card__meta">Deep berry · Blackberry</p>
             <p class="card__buy">
@@ -123,9 +122,9 @@
               <button class="btn" type="button">Add to bag</button>
             </p>
           </li>
-
+ 
           <li class="card">
-            <img class="card__img" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Crect%20x='44'%20y='46'%20width='32'%20height='60'%20rx='5'%20fill='%23FFF8F0'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3Crect%20x='44'%20y='70'%20width='32'%20height='12'%20fill='%23F6EFEA'%20stroke='%25239C7A8A'%20stroke-width='2'/%3E%3Crect%20x='41'%20y='14'%20width='38'%20height='34'%20rx='8'%20fill='%23F6EFEA'%20stroke='%232E1A24'%20stroke-width='2'/%3E%3C/svg%3E" width="600" height="600" alt="Clear Balm lip balm tube">
+            <img class="card__img" src="img/products/clear.png" width="600" height="600" loading="lazy" alt="Clear Balm lip balm tube">
             <h3 class="card__title"><a href="product-clear.html">Clear Balm</a></h3>
             <p class="card__meta">No tint · Unscented</p>
             <p class="card__buy">
@@ -135,7 +134,7 @@
           </li>
       </ul>
     </section>
-
+ 
     <!-- Seasonal teaser -->
     <section class="theme-seasonal container section flow" aria-labelledby="halloween-heading">
       <h2 id="halloween-heading">Halloween collection</h2>

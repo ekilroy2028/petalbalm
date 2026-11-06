@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pattern library – Petal &amp; Balm</title>
+  <meta name="author" content="Elizabeth Kilroy">
   <meta name="robots" content="noindex">
   <!-- Brand fonts: Italiana (decorative) + DM Sans (readable). 2 families, within P5. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,8 +60,8 @@
       <h2>Product cards</h2>
       <ul class="grid" role="list">
         <li class="card">
-    <!--write in 'loading="eager"' If you want to write, have the code load in faster. */ --->
-          <img class="card__img" src="img/products/petal-pink.png" width="600" height="600" loading="lazy" alt="Pink lipstick">
+    <<!-- Note: use loading="eager" for images near the top of the page so they load right away. -->
+          <img class="card__img" src="img/products/petal-pink.png" width="600" height="600" loading="lazy" alt="Pink Balm">
           <h3 class="card__title"><a href="product-pink.html">Pink balm</a></h3>
           <p class="card__meta">Strawberry</p>
           <p class="card__buy">
@@ -69,7 +70,7 @@
           </p>
         </li>
         <li class="card">
-          <img class="card__img" src="img/products/cherry-red.png" width="600" height="600" loading="lazy" alt="Red lipstick">
+          <img class="card__img" src="img/products/cherry-red.png" width="600" height="600" loading="lazy" alt="Red Balm">
           <h3 class="card__title"><a href="product-red.html">Red balm</a></h3>
           <p class="card__meta">Cherry</p>
           <p class="card__buy">
@@ -78,7 +79,7 @@
           </p>
         </li>
         <li class="card">
-          <img class="card__img" src="img/products/cocoa-brown.png" width="600" height="600" loading="lazy" alt="Brown lipstick">
+          <img class="card__img" src="img/products/cocoa-brown.png" width="600" height="600" loading="lazy" alt="Brown Balm">
           <h3 class="card__title"><a href="product-brown.html">Brown balm</a></h3>
           <p class="card__meta">Cocoa</p>
           <p class="card__buy">
@@ -89,6 +90,42 @@
       </ul>
     </section>
 
+    <!-- Container query demo -->
+    <section class="container section flow">
+      <h2>Card in different containers</h2>
+      <p class="measure">The same card in two slots. The screen width is the same for both, but each card follows its own slot: stacked when the slot is narrow, image beside text when it is 34rem or wider.</p>
+
+      <!-- Narrow slot -->
+      <section class="card-slot card-slot--narrow flow" aria-labelledby="slot-narrow">
+        <h3 id="slot-narrow">Narrow slot</h3>
+        <section class="card" aria-labelledby="card-narrow">
+          <img class="card__img" src="img/products/petal-pink.png" width="600" height="600" alt="Petal Pink lip balm tube">
+          <p class="card__tag">Best seller</p>
+          <h4 class="card__title" id="card-narrow"><a href="product-petal-pink.html">Petal Pink</a></h4>
+          <p class="card__meta">Sheer pink · Strawberry</p>
+          <p class="card__buy">
+            <data class="card__price" value="6.00">$6.00</data>
+            <button class="btn" type="button">Add to bag</button>
+          </p>
+        </section>
+      </section>
+
+      <!-- Wide slot -->
+      <section class="card-slot flow" aria-labelledby="slot-wide">
+        <h3 id="slot-wide">Wide slot</h3>
+        <section class="card" aria-labelledby="card-wide">
+          <img class="card__img" src="img/products/petal-pink.png" width="600" height="600" alt="Petal Pink lip balm tube">
+          <p class="card__tag">Best seller</p>
+          <h4 class="card__title" id="card-wide"><a href="product-petal-pink.html">Petal Pink</a></h4>
+          <p class="card__meta">Sheer pink · Strawberry</p>
+          <p class="card__buy">
+            <data class="card__price" value="6.00">$6.00</data>
+            <button class="btn" type="button">Add to bag</button>
+          </p>
+        </section>
+      </section>
+    </section>
+    
     <!-- Buttons -->
     <section class="container section flow">
       <h2>Buttons</h2>
