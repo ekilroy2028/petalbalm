@@ -343,11 +343,10 @@
   }
 
 
-    /* Product card (A5): image, name, details, buy row (and an optional
+  /* Product card (A5): image, name, details, buy row (and an optional
       tag). The card is an <li> in the product list and a <section>
-      when it stands alone, as in the featured slot and the demo slots.
-      Fallback layout (no subgrid): a column with the buy row pushed to
-      the bottom, so prices and buttons still line up across a row. */
+      when it stands alone, as in the featured slot and the demo slots.*/
+
   .card {
     display: flex;
     flex-direction: column;
