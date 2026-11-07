@@ -174,15 +174,40 @@ Checked on `test.html` and `shop.html`.
 | Shop breakpoint (about 832px) | On `shop.html`, the filters move beside the product grid. | |
 | Split (about 860px and wider) | The form and FAQ sit side by side. | |
 | Wide (1200px+) | Four-column cards on `test.html`; content stops at 1200px and centers; the wide-slot card shows the image beside the text and the narrow-slot card stays stacked. | |
-| Subgrid | On `shop.html`, the long "Berry Bloom…" name wraps, and the price rows in that row of cards still line up. | |
+| Subgrid | On `shop.html`, the long "Berry Bloom…" name wraps, and the price rows in that row of cards still line up. | Pass (see `m3-05`) |
 | Menu then resize | Open the menu at narrow width, then widen the window past 800px: the nav still shows as a row. | |
 | Zoom / text size | At 200% zoom, the nav collapses earlier (the breakpoints are in em) and nothing overflows sideways. | |
 | Keyboard focus, main theme | Tab from the top: the skip link appears first; every link, button, field, summary and the table show a berry focus ring. | |
 | Keyboard focus, seasonal | Inside the Halloween section, the focus ring is lavender and visible on plum. | |
-| Current page | "Shop" is bold with a thick underline (not color alone). | |
+| Current page | "Shop" is bold with a thick underline (not color alone). | Pass (see `m3-05`) |
 | Invalid field | Type in a required field and clear it, or submit empty: a red border and error message appear only after interaction. | |
 | Disabled button | It is faded, shows the not-allowed cursor, and does not change on hover. | |
 | Print preview | Black on white, including the Halloween section; header, footer, buttons, form and filters hidden; swatch colors still print; cards and table not split across pages. | |
+ 
+### Layout screenshots
+ 
+Full-page captures from Chrome DevTools in responsive mode.
+ 
+| File | Page | Width |
+| --- | --- | --- |
+| `m3-01-narrow-test.png` | test.html | 360px |
+| `m3-02-narrow-shop.png` | shop.html | 360px |
+| `m3-03-medium-test.png` | test.html | 768px |
+| `m3-04-medium-shop.png` | shop.html | 768px |
+| `m3-05-wide-shop.png` | shop.html | 1200px |
+| `m3-06-wide-test.png` | test.html | 1200px |
+ 
+![test.html at 360px: one column, Menu button, both slot cards stacked](screenshots/m3-01-narrow-test.png)
+ 
+![shop.html at 360px: filters above one column of cards](screenshots/m3-02-narrow-shop.png)
+ 
+![test.html at 768px: two-column cards, form centered above the FAQ](screenshots/m3-03-medium-test.png)
+ 
+![shop.html at 768px: two-column cards, filters above, featured card with image beside text](screenshots/m3-04-medium-shop.png)
+ 
+![shop.html at 1200px: full nav, filters beside a three-column grid, subgrid rows aligned](screenshots/m3-05-wide-shop.png)
+ 
+![test.html at 1200px: four-column cards, narrow and wide slot cards](screenshots/m3-06-wide-test.png)
  
 ### Validation
  
@@ -207,6 +232,7 @@ Both HTML pages and the stylesheet were run through the W3C validators after the
 ![W3C CSS validator result for styles.css: two container-query errors, three custom-property warnings](screenshots/12-css-validator.png)
  
 ![W3C HTML validator result for shop.html: no errors, three role="list" warnings](screenshots/13-shop-html-validator.png)
+ 
 
 ## Known limitations and next steps
  
