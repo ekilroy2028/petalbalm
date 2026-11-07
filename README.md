@@ -207,6 +207,14 @@ Both HTML pages and the stylesheet were run through the W3C validators after the
 ![W3C CSS validator result for styles.css: two container-query errors, three custom-property warnings](screenshots/12-css-validator.png)
  
 ![W3C HTML validator result for shop.html: no errors, three role="list" warnings](screenshots/13-shop-html-validator.png)
+
+## Known limitations and next steps
+ 
+- The outline button's border stays the accent color on hover while its fill changes. A `--btn-border` component token would let the hover state change it too.
+- Print resets the text, background, surface, muted, swatch-outline and image-background colors. Accent, border and error colors are not reset, so they could print faintly on a seasonal page if those elements are shown in print later.
+- `.theme-seasonal` doesn't set `--color-image-bg`, so a product card placed inside a seasonal section would keep the light lilac behind its image.
+- The shop filters are static for now; filtering the grid will need JavaScript in a later module.
+- The nav and footer link to pages (home, Halloween, about, where to buy, contact, product pages) that will be built in later modules, so those links don't work yet.
  
 
 ## 7. AI disclosure
