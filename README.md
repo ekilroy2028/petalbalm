@@ -186,15 +186,12 @@ Checked on `test.html` and `shop.html`.
  
 ### Validation
  
-**HTML validator (W3C Nu):** no errors.
- 
-![W3C HTML validator result with no errors](screenshots/11-html-validator.png)
- 
-**CSS validator (W3C Jigsaw):** no errors.
- 
-![W3C CSS validator result](screenshots/12-css-validator.png)
- 
-## 7. Known limitations and next steps
+| File | Validator | Errors | Warnings | Screenshot |
+| --- | --- | --- | --- | --- |
+| `test.html` | W3C Nu HTML Checker | 0 | 4 | `11-html-validator.png` |
+| `styles.css` | W3C Jigsaw (CSS level 3 + SVG) | 2 | 3 | `12-css-validator.png` |
+| `shop.html` | W3C Nu HTML Checker | 0 | 3 | `13-shop-html-validator.png` |
+
  
 - The outline button's border stays the accent color on hover while its fill changes. A `--btn-border` component token would let the hover state change it too.
 - Print resets the text, background, surface, muted, swatch-outline and image-background colors. Accent, border and error colors are not reset, so they could print faintly on a seasonal page if those elements are shown in print later.
