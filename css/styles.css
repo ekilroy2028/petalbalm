@@ -218,6 +218,7 @@
       --sidebar-max; the products take the rest. */
   .shop-layout {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-l);
   }
 
