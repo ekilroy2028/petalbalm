@@ -186,18 +186,28 @@ Checked on `test.html` and `shop.html`.
  
 ### Validation
  
+Both HTML pages and the stylesheet were run through the W3C validators after the final fixes. There are no HTML errors. The CSS errors and all the warnings are expected, for the reasons below.
+ 
 | File | Validator | Errors | Warnings | Screenshot |
 | --- | --- | --- | --- | --- |
 | `test.html` | W3C Nu HTML Checker | 0 | 4 | `11-html-validator.png` |
 | `styles.css` | W3C Jigsaw (CSS level 3 + SVG) | 2 | 3 | `12-css-validator.png` |
 | `shop.html` | W3C Nu HTML Checker | 0 | 3 | `13-shop-html-validator.png` |
-
  
-- The outline button's border stays the accent color on hover while its fill changes. A `--btn-border` component token would let the hover state change it too.
-- Print resets the text, background, surface, muted, swatch-outline and image-background colors. Accent, border and error colors are not reset, so they could print faintly on a seasonal page if those elements are shown in print later.
-- `.theme-seasonal` doesn't set `--color-image-bg`, so a product card placed inside a seasonal section would keep the light lilac behind its image.
-- The shop filters are static for now; filtering the grid will need JavaScript in a later module.
-
+**HTML warnings (both pages):** every warning says the `list` role is unnecessary on `<ul>`. The role is there on purpose. Lists used for layout (product grid, swatches, footer links) have their bullets removed in CSS, and Safari with VoiceOver stops announcing a `<ul>` as a list when that happens. `role="list"` puts the list semantics back, so screen reader users still hear "list, 6 items." test.html has four of these lists and shop.html has three.
+ 
+**Fixed during validation:** test.html had a stray `<` before a comment (`<<!--`) on line 63, which the HTML checker reported as an error. It has been removed.
+ 
+**CSS errors:** both are for the container query, the `container` property on `.card-slot` (line 336) and the `@container` rule (line 399). Both are valid CSS from the CSS Containment Module Level 3 and work in current Chrome, Firefox and Safari, but Jigsaw doesn't recognize them yet. I kept them because the card-slot layout depends on them (see section 2).
+ 
+**CSS warnings:** lines 142, 148 and 281 get the note that CSS custom properties are not checked statically. That's a general limit of the validator, not a problem in the code.
+ 
+![W3C HTML validator result for test.html: no errors, four role="list" warnings](screenshots/11-html-validator.png)
+ 
+![W3C CSS validator result for styles.css: two container-query errors, three custom-property warnings](screenshots/12-css-validator.png)
+ 
+![W3C HTML validator result for shop.html: no errors, three role="list" warnings](screenshots/13-shop-html-validator.png)
+ 
 
 ## 7. AI disclosure
  
