@@ -159,6 +159,7 @@ Text needs 4.5:1, and borders and focus rings need 3:1. Recheck these after any 
 | 8 | Breakpoints were set in px at device sizes (600px and 1024px). | Two `em` breakpoints measured from the content: 50em (nav) and 52em (shop filters). | Breakpoints follow the user's font size and change only where the content needs it. |
 | 9 | Fixed column counts were set for each screen size. | Intrinsic grids with `auto-fill`, `auto-fit`, `minmax()` and `fit-content()`. | Columns reflow on their own, so most components need no media query. |
 | 10 | Physical properties (left/right/top/bottom). | Logical properties (`inline`/`block`). | The layout works in any writing direction. |
+| 11 | Card titles in the demo slots are `<h4>`, which the base heading rule (`h1, h2, h3`) didn't cover, so they showed in bold DM Sans. | `.card__title` now sets the heading font, weight and line height itself. | A card looks the same whatever heading level it uses. |
  
 ## 6. Browser checks
 
