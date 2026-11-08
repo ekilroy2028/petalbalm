@@ -2,9 +2,11 @@
  
 Websites selling different types of custom lipstick.
  
-**Author:** Elizabeth Kilroy
-**Repository:** https://github.com/ekilroy2028/petalbalm
-**Published preview:** https://ekilroy2028.github.io/petalbalm/test.html
+- **Author:** Elizabeth Kilroy
+
+- **Repository:** https://github.com/ekilroy2028/petalbalm
+
+- **Published preview:** https://ekilroy2028.github.io/petalbalm/test.html
  
 ## Files
  
