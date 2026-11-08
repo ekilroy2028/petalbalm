@@ -1,4 +1,4 @@
-# Petal & Balm — CSS Architecture Package
+# Petal & Balm — Responsive Layout System (Module 3)
  
 Websites selling different types of custom lipstick.
  
@@ -161,53 +161,76 @@ Text needs 4.5:1, and borders and focus rings need 3:1. Recheck these after any 
 | 10 | Physical properties (left/right/top/bottom). | Logical properties (`inline`/`block`). | The layout works in any writing direction. |
  
 ## 6. Browser checks
- 
-Checked on `test.html` and `shop.html`.
- 
-**Browsers used:** Chrome and Firefox
- 
-| Check | What to look for | Result |
-| --- | --- | --- |
-| Narrow (about 360px) | One-column cards; the logo and Menu button fit on one line; Menu opens the nav; the table scrolls on its own and the Shade column stays pinned; both container-query demo cards are stacked; no sideways page scroll. | |
-| Medium (about 768px) | Two-column cards; the Menu button still shows (the full nav needs 50em, about 800px); form and FAQ stacked, with the form centered; shop filters above the products. | |
-| Nav breakpoint (about 800px) | The Menu button disappears and all six links sit in one row beside the logo. | |
-| Shop breakpoint (about 832px) | On `shop.html`, the filters move beside the product grid. | |
-| Split (about 860px and wider) | The form and FAQ sit side by side. | |
-| Wide (1200px+) | Four-column cards on `test.html`; content stops at 1200px and centers; the wide-slot card shows the image beside the text and the narrow-slot card stays stacked. | |
-| Subgrid | On `shop.html`, the long "Berry Bloom…" name wraps, and the price rows in that row of cards still line up. | Pass (see `m3-05`) |
-| Menu then resize | Open the menu at narrow width, then widen the window past 800px: the nav still shows as a row. | |
-| Zoom / text size | At 200% zoom, the nav collapses earlier (the breakpoints are in em) and nothing overflows sideways. | |
-| Keyboard focus, main theme | Tab from the top: the skip link appears first; every link, button, field, summary and the table show a berry focus ring. | |
-| Keyboard focus, seasonal | Inside the Halloween section, the focus ring is lavender and visible on plum. | |
-| Current page | "Shop" is bold with a thick underline (not color alone). | Pass (see `m3-05`) |
-| Invalid field | Type in a required field and clear it, or submit empty: a red border and error message appear only after interaction. | |
-| Disabled button | It is faded, shows the not-allowed cursor, and does not change on hover. | |
-| Print preview | Black on white, including the Halloween section; header, footer, buttons, form and filters hidden; swatch colors still print; cards and table not split across pages. | |
- 
+
+Checked on `test.html` and `shop.html` in Chrome on macOS, using DevTools responsive mode for the width checks. Zoom and print were checked with responsive mode off, and the preference checks used the macOS accessibility settings.
+
+| # | Check | What to look for | Result |
+| --- | --- | --- | --- |
+| 1 | Narrow (360px) | One-column cards; logo and Menu button on one line; Menu opens the nav; the table scrolls on its own and the Shade column stays pinned; both container-query demo cards stacked; no sideways page scroll. | Pass (`m3-01`, `m3-02`) |
+| 2 | Medium (768px) | Two-column cards; Menu button still shows; form centered above the FAQ; shop filters above the products; featured card shows image beside text (its slot is wider than 34rem). | Pass (`m3-03`, `m3-04`) |
+| 3 | Nav breakpoint (800px) | At 799px the Menu button shows; at 800px it disappears and all six links sit in one row. | Pass |
+| 4 | Shop breakpoint (832px) | At 831px the filters are above the products; at 832px they move beside the grid. | Pass |
+| 5 | Split (861px) | Form and FAQ go side by side at exactly 861px: two 24rem columns plus the fluid gap and gutters. Below that they stack. | Pass |
+| 6 | Wide (1200px) | test.html: three cards with an empty fourth track (`auto-fill` keeps it, so cards don't stretch). shop.html: filters beside a three-column grid. Content stops at 1200px. | Pass (`m3-05`, `m3-06`) |
+| 7 | Subgrid | On `shop.html`, the long "Berry Bloom…" name wraps, and the price rows in that row of cards still line up. | Pass (`m3-05`) |
+| 8 | Menu then resize | Opened the menu at 360px, then widened to 1200px: the nav shows as a normal row, not a stacked list. | Pass |
+| 9 | 200% zoom / reflow | Browser zoom at 200%: all text and components double in size, nothing is cut off, and the page does not scroll sideways. On my wide display the zoomed page still has more than 50em of room, so the nav correctly stays in one row; on a narrower window it collapses to the Menu button. | Pass (`m3-09`) |
+| 10 | Keyboard focus, main theme | Tabbing from the top: the skip link appears first; every link, button, field, summary and the table get a berry ring. A focused button also turns dark. | Pass (`m3-07`) |
+| 11 | Keyboard focus, seasonal | In the Halloween section, the focus ring is lavender and clearly visible on plum. | Pass (`m3-08`) |
+| 12 | Current page | "Shop" is bold with a thick underline (not color alone). | Pass (`m3-05`) |
+| 13 | Invalid field | No errors on load. After typing in Name and clearing it, a red border and "! Enter your name." appear. | Pass |
+| 14 | Disabled button | Faded, shows the not-allowed cursor, and does not change on hover. | Pass |
+| 15 | Print preview | Black on white, including the Halloween section; header, footer, buttons and form hidden; swatch colors print; cards and table not split. (The printer's "Black and white" setting grays the swatches; with "Color" they print correctly.) | Pass (`m3-10`, `m3-11`) |
+| 16 | Preference: `prefers-contrast: more` | With macOS **Increase contrast** on, cards get a dark outline and muted text ("Strawberry", "Cherry") switches to the full text color. | Pass (`m3-12`) |
+| 17 | Preference: `prefers-reduced-motion` | With macOS **Reduce motion** on, button colors change instantly. With it off, they fade over 150ms. | Pass |
+| 18 | Fallback: no subgrid | In DevTools, unticked the four declarations in the `@supports (grid-template-rows: subgrid)` rule on a shop card. The card falls back to a flex column: price and button still sit at the bottom and still line up with the neighboring card; only the details line under the long name sits lower. | Pass |
+
+### What testing found
+
+- **Split breakpoint:** the README said "about 860px." Measuring showed the exact switch is 861px, so the row above now says that.
+- **Testing method:** in DevTools responsive mode, Chrome's page zoom (Cmd +) behaves like a phone pinch-zoom and only magnifies the top-left corner, which made the 768px shop page look cut off. The real page was fine. Zoom must be tested with responsive mode off.
+- **Preference emulation:** my Chrome's Rendering panel did not offer `prefers-contrast`, so I used the macOS accessibility settings instead, which is closer to what a real user would do.
+
 ### Layout screenshots
- 
-Full-page captures from Chrome DevTools in responsive mode.
- 
-| File | Page | Width |
-| --- | --- | --- |
-| `m3-01-narrow-test.png` | test.html | 360px |
-| `m3-02-narrow-shop.png` | shop.html | 360px |
-| `m3-03-medium-test.png` | test.html | 768px |
-| `m3-04-medium-shop.png` | shop.html | 768px |
-| `m3-05-wide-shop.png` | shop.html | 1200px |
-| `m3-06-wide-test.png` | test.html | 1200px |
- 
+
+| File | What it shows |
+| --- | --- |
+| `m3-01-narrow-test.png` | test.html at 360px |
+| `m3-02-narrow-shop.png` | shop.html at 360px |
+| `m3-03-medium-test.png` | test.html at 768px |
+| `m3-04-medium-shop.png` | shop.html at 768px |
+| `m3-05-wide-shop.png` | shop.html at 1200px |
+| `m3-06-wide-test.png` | test.html at 1200px |
+| `m3-07-focus-main.png` | Berry focus ring on a button |
+| `m3-08-focus-seasonal.png` | Lavender focus ring in the Halloween section |
+| `m3-09-zoom-200.png` | test.html at 200% browser zoom |
+| `m3-10-print.png` | Print preview, main theme |
+| `m3-11-print-seasonal.png` | Print preview, Halloween section |
+| `m3-12-contrast-more.png` | Cards with `prefers-contrast: more` |
+
 ![test.html at 360px: one column, Menu button, both slot cards stacked](screenshots/m3-01-narrow-test.png)
- 
+
 ![shop.html at 360px: filters above one column of cards](screenshots/m3-02-narrow-shop.png)
- 
+
 ![test.html at 768px: two-column cards, form centered above the FAQ](screenshots/m3-03-medium-test.png)
- 
-![shop.html at 768px: two-column cards, filters above, featured card with image beside text](screenshots/m3-04-medium-shop.png)
- 
+
+![shop.html at 768px: Menu button, featured card with image beside text, filters above the products](screenshots/m3-04-medium-shop.png)
+
 ![shop.html at 1200px: full nav, filters beside a three-column grid, subgrid rows aligned](screenshots/m3-05-wide-shop.png)
- 
-![test.html at 1200px: four-column cards, narrow and wide slot cards](screenshots/m3-06-wide-test.png)
+
+![test.html at 1200px: three cards with room for a fourth](screenshots/m3-06-wide-test.png)
+
+![Focused Add to bag button with a berry focus ring](screenshots/m3-07-focus-main.png)
+
+![Focused Shop online button with a lavender focus ring on plum](screenshots/m3-08-focus-seasonal.png)
+
+![test.html at 200% zoom: larger text, nothing cut off](screenshots/m3-09-zoom-200.png)
+
+![Print preview: black on white, colored swatches, header and buttons hidden](screenshots/m3-10-print.png)
+
+![Print preview of the Halloween section: black on white, colored swatches](screenshots/m3-11-print-seasonal.png)
+
+![Product cards with dark outlines and dark detail text in high-contrast mode](screenshots/m3-12-contrast-more.png)
  
 ### Validation
  
