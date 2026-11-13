@@ -56,7 +56,10 @@
       <h2>Product cards</h2>
       <ul class="grid" role="list">
         <li class="card">
-          <!-- Note: use loading="eager" for images near the top of the page so they load right away. -->          <img class="card__img" src="img/products/petal-pink.png" width="600" height="600" loading="lazy" alt="Pink Balm">
+          <picture class="card__media">
+            <source type="image/webp" srcset="img/products/petal-pink-square-320.webp 320w, img/products/petal-pink-square-480.webp 480w, img/products/petal-pink-square-640.webp 640w, img/products/petal-pink-square-960.webp 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem">
+            <img class="card__img" src="img/products/petal-pink-square-640.jpg" srcset="img/products/petal-pink-square-320.jpg 320w, img/products/petal-pink-square-480.jpg 480w, img/products/petal-pink-square-640.jpg 640w, img/products/petal-pink-square-960.jpg 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem" width="640" height="640" loading="lazy" decoding="async" alt="Bright pink balm, uncapped in a silver tube, with the cap lying beside it">
+          </picture>
           <h3 class="card__title"><a href="product-pink.html">Pink balm</a></h3>
           <p class="card__meta">Strawberry</p>
           <p class="card__buy">
@@ -65,7 +68,10 @@
           </p>
         </li>
         <li class="card">
-          <img class="card__img" src="img/products/cherry-red.png" width="600" height="600" loading="lazy" alt="Red Balm">
+          <picture class="card__media">
+            <source type="image/webp" srcset="img/products/cherry-red-square-320.webp 320w, img/products/cherry-red-square-480.webp 480w, img/products/cherry-red-square-640.webp 640w, img/products/cherry-red-square-960.webp 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem">
+            <img class="card__img" src="img/products/cherry-red-square-640.jpg" srcset="img/products/cherry-red-square-320.jpg 320w, img/products/cherry-red-square-480.jpg 480w, img/products/cherry-red-square-640.jpg 640w, img/products/cherry-red-square-960.jpg 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem" width="640" height="640" loading="lazy" decoding="async" alt="Red balm, uncapped in a silver tube, with the cap lying beside it">
+          </picture>
           <h3 class="card__title"><a href="product-red.html">Red balm</a></h3>
           <p class="card__meta">Cherry</p>
           <p class="card__buy">
@@ -74,7 +80,9 @@
           </p>
         </li>
         <li class="card">
-          <img class="card__img" src="img/products/cocoa-brown.png" width="600" height="600" loading="lazy" alt="Brown Balm">
+          <picture class="card__media">
+            <img class="card__img" src="img/products/cocoa-brown.png" width="600" height="600" loading="lazy" decoding="async" alt="Brown Balm">
+          </picture>
           <h3 class="card__title"><a href="product-brown.html">Brown balm</a></h3>
           <p class="card__meta">Cocoa</p>
           <p class="card__buy">
@@ -94,7 +102,10 @@
       <section class="card-slot card-slot--narrow flow" aria-labelledby="slot-narrow">
         <h3 id="slot-narrow">Narrow slot</h3>
         <section class="card" aria-labelledby="card-narrow">
-          <img class="card__img" src="img/products/petal-pink.png" width="600" height="600" alt="Petal Pink lip balm tube">
+          <picture class="card__media">
+            <source type="image/webp" srcset="img/products/petal-pink-square-320.webp 320w, img/products/petal-pink-square-480.webp 480w, img/products/petal-pink-square-640.webp 640w, img/products/petal-pink-square-960.webp 960w" sizes="18rem">
+            <img class="card__img" src="img/products/petal-pink-square-640.jpg" srcset="img/products/petal-pink-square-320.jpg 320w, img/products/petal-pink-square-480.jpg 480w, img/products/petal-pink-square-640.jpg 640w, img/products/petal-pink-square-960.jpg 960w" sizes="18rem" width="640" height="640" loading="lazy" decoding="async" alt="Bright pink balm, uncapped in a silver tube, with the cap lying beside it">
+          </picture>
           <p class="card__tag">Best seller</p>
           <h4 class="card__title" id="card-narrow"><a href="product-petal-pink.html">Petal Pink</a></h4>
           <p class="card__meta">Sheer pink · Strawberry</p>
@@ -109,7 +120,15 @@
       <section class="card-slot flow" aria-labelledby="slot-wide">
         <h3 id="slot-wide">Wide slot</h3>
         <section class="card" aria-labelledby="card-wide">
-          <img class="card__img" src="img/products/petal-pink.png" width="600" height="600" alt="Petal Pink lip balm tube">
+          <!-- Art direction: when the slot is 34rem+ the image sits beside the text
+                as a 4:5 portrait; when stacked it is a square. 37em is the viewport
+                width at which this full-width slot reaches 34rem (README §9). -->
+          <picture class="card__media card__media--portrait">
+            <source media="(width >= 37em)" type="image/webp" srcset="img/products/petal-pink-portrait-320.webp 320w, img/products/petal-pink-portrait-640.webp 640w, img/products/petal-pink-portrait-960.webp 960w" sizes="18rem" width="640" height="800">
+            <source media="(width >= 37em)" srcset="img/products/petal-pink-portrait-320.jpg 320w, img/products/petal-pink-portrait-640.jpg 640w, img/products/petal-pink-portrait-960.jpg 960w" sizes="18rem" width="640" height="800">
+            <source type="image/webp" srcset="img/products/petal-pink-square-320.webp 320w, img/products/petal-pink-square-480.webp 480w, img/products/petal-pink-square-640.webp 640w, img/products/petal-pink-square-960.webp 960w" sizes="calc(100vw - 6rem)">
+            <img class="card__img" src="img/products/petal-pink-square-640.jpg" srcset="img/products/petal-pink-square-320.jpg 320w, img/products/petal-pink-square-480.jpg 480w, img/products/petal-pink-square-640.jpg 640w, img/products/petal-pink-square-960.jpg 960w" sizes="calc(100vw - 6rem)" width="640" height="640" loading="lazy" decoding="async" alt="Bright pink balm, uncapped in a silver tube, with the cap lying beside it">
+          </picture>
           <p class="card__tag">Best seller</p>
           <h4 class="card__title" id="card-wide"><a href="product-petal-pink.html">Petal Pink</a></h4>
           <p class="card__meta">Sheer pink · Strawberry</p>
