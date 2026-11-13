@@ -47,7 +47,7 @@ A later layer always wins over an earlier one, no matter how specific the select
 | `components` | Repeated patterns: skip link, button, header/nav, page intro, card slot, card, shop filters, swatch, comparison table, form field, FAQ, footer. |
 | `states` | Hover, focus-visible, current page, menu open, disabled, invalid field. Comes after components so a state always beats a component's normal look. |
 | `utilities` | Single-job classes that should win over components: `.visually-hidden`, `.flow`, `.measure`, `.text-center`. |
-| `overrides` | Documented one-offs only. Currently one: on the contact page, the form is centered when it stacks above the FAQ. It needs no media query, because when the form sits beside the FAQ its column is narrower than `--max-form` and the auto margins have no effect. |
+| `overrides` | Documented one offs only. So far one: on contact page form is centered when stacks above faq. It doesn’t need a media query because when the form is next to the FAQ its column is narrower than --max-form and auto margins have no effect. |
 | `print` | Last, so print rules beat everything. |
  
 ## 2. Responsive layout system
@@ -75,13 +75,12 @@ The stylesheet uses `inline`/`block` properties (`padding-inline`, `margin-block
  
 Media queries use `em`, so they follow the user's font size, and each value was measured from the content:
  
-- **50em:** the logo (about 15em) and all six nav links (about 30em) fit on one line with gaps and gutters. I measured 47.5em and added room for a scrollbar and font differences. Below this, the links collapse behind the Menu button.
-- **52em:** the shop filters (15rem) fit beside a product grid that still holds two 15rem cards plus gaps.
-Custom properties can't be used in media queries, so both values are listed in a comment in the `tokens` layer.
+- **50em:** logo (about 15em) and all six nav links (30em) on one line with gaps and gutters. I measured 47.5em but added some space for a scrollbar and font differences. Below this the links collapse behind the Menu button.
+- **52em:** shop filters (15rem) fit beside a product grid that still has two 15rem cards plus gaps. Custom properties can’t be used in media queries so both values are listed in the comment under the tokens layer.
  
 ### Subgrid card alignment
  
-In supporting browsers, each card in `.grid` spans four rows of the grid and uses `grid-template-rows: subgrid`. The image, name, details line and buy row line up across a whole row, even when one product name wraps (for example, "Berry Bloom Tinted Balm with Shea" on the shop page). It's wrapped in `@supports`. Without subgrid, the card is a flex column and `margin-block-start: auto` still pushes the buy row to the bottom.
+In supporting browsers each card in .grid spans four rows of the grid and uses grid-template-rows: subgrid. Image, name, details line and buy row line up across a whole row even if one product name wraps (Berry Bloom Tinted Balm with Shea on shop page). It’s wrapped in @supports. Without subgrid the card is a flex column and margin-block-start: auto still pushes the buy row to the bottom.
  
 ### Container query
  
