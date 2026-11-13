@@ -267,6 +267,11 @@
     line-height: 1.2;
   }
 
+    /* Even line lengths in headings; no one-word last line in paragraphs.
+     Browsers without text-wrap ignore it and wrap normally. */
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+
   h1 { font-size: var(--text-2xl); }
   h2 { font-size: var(--text-xl); }
   h3 { font-size: var(--text-l); }
@@ -474,6 +479,12 @@
     background: var(--color-surface);
   }
 
+  /* <picture> wrapper: the grid/flex item. The <img> inside does the sizing. */
+  .card__media { 
+    display: block; 
+  }
+
+
   .card__img {
     inline-size: 100%;
     aspect-ratio: 1 / 1;      /* no layout jump while loading */
@@ -483,7 +494,7 @@
     margin-block-end: var(--space-xs);
   }
 
-   .card__title {
+  .card__title {
     font-family: var(--font-heading);
     font-size: var(--text-l);
     font-weight: 400;     /* Italiana has one weight; no fake bold */
@@ -507,8 +518,8 @@
   .card__price { font-weight: 700; }
 
   /* Subgrid (supported browsers): each card in .grid spans four rows of
-     the grid and shares them, so every image, name, details line and
-     buy row lines up across the row, even when one name wraps. */
+    the grid and shares them, so every image, name, details line and
+    buy row lines up across the row, even when one name wraps. */
   @supports (grid-template-rows: subgrid) {
     .grid > .card {
       display: grid;
@@ -529,12 +540,15 @@
       align-items: start;
     }
 
-    .card__img {
-      grid-row: 1 / -1;
-      margin-block-end: 0;
-    }
+    .card__media { grid-row: 1 / -1; }
+    .card__img { margin-block-end: 0; }
 
-    .card > :not(.card__img) { grid-column: 2; }
+    /* Art direction: a taller 4:5 photo beside the text. The matching
+      portrait files are chosen by <source media> in the HTML. If the two
+      ever disagree, object-fit: cover crops instead of stretching. */
+    .card__media--portrait .card__img { aspect-ratio: 4 / 5; }
+
+    .card > :not(.card__media) { grid-column: 2; }
 
     .card__buy {
       justify-content: start;
@@ -542,10 +556,9 @@
       margin-block-start: 0;
     }
   }
-
-  /* Featured product: a little more padding around the wide card. */
-  .feature .card {
-    padding: var(--space-m);
+    /* Featured product: a little more padding around the wide card. */
+    .feature .card {
+      padding: var(--space-m);
   }
 
   .card__tag {
@@ -559,7 +572,7 @@
     font-weight: 600;
   }
 
-  /* Shop filters: fieldsets side by side when they fit (auto-fit),
+    /* Shop filters: fieldsets side by side when they fit (auto-fit),
      one column in the narrow sidebar. */
   .filters {
     display: grid;
@@ -575,7 +588,7 @@
   .filters legend {
     font-weight: 700;
     margin-block-end: var(--space-xs);
-  }
+  } 
 
   .filters label {
     display: flex;
@@ -595,7 +608,7 @@
     grid-column: 1 / -1;
   }
 
-  /* Shade swatch (A4): circle + visible name */
+/* Shade swatch (A4): circle + visible name */
   .swatch {
     --swatch-color: #F6EFEA;
 
@@ -632,8 +645,7 @@
     inline-size: 100%;
     min-inline-size: 32rem;
     border-collapse: collapse;
-  }
-
+  } 
   .compare-table th,
   .compare-table td {
     padding: var(--space-xs);
@@ -641,7 +653,7 @@
     text-align: start;
   }
 
-  .compare-table caption {
+    .compare-table caption {
     text-align: start;
     font-weight: 600;
     padding-block-end: var(--space-xs);
@@ -665,7 +677,7 @@
   .field {
     display: grid;
     gap: 0.25rem;
-  }
+  } 
 
   .field label { font-weight: 600; }
 
@@ -686,7 +698,7 @@
     font-weight: 600;
   }
 
-  /* FAQ (A12): native details/summary */
+    /* FAQ (A12): native details/summary */
   .faq details {
     border-block-end: 1px solid var(--color-border);
     padding-block: var(--space-xs);
