@@ -35,18 +35,16 @@
     size-adjust: 104.29%;
     ascent-override: 95.12%;
     descent-override: 29.72%;
-    line-gap-override: 0;
   }
-  
+
   @font-face {
     font-family: "Italiana fallback";
     src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif");
     size-adjust: 103.83%;
     ascent-override: 89.37%;
     descent-override: 24.08%;
-    line-gap-override: 0;
   }
-  
+
   /* MAIN BRAND — Petal & Balm's everyday look.
     This :root block is the single source of the brand colors and fonts.
     If the brand changes later (new colors, new fonts), change the values
@@ -54,7 +52,7 @@
     color change (AC2).
     This stylesheet is a foundation for now. Colors and fonts are
     expected to be adjusted once the full site is built and reviewed. */
-    :root {
+  :root {
     /* Colors, named by job */
     --color-bg: #FFF8F0;        /* cream */
     --color-surface: #F8E8EC;   /* blush */
@@ -71,9 +69,13 @@
 
     /* Type — brand fonts, loaded with <link> tags in each page's <head>.
         Italiana is decorative and slim: logo and headings only.
-        DM Sans is the readable font for everything else. */
-    --font-heading: "Italiana", Georgia, "Times New Roman", serif;
-    --font-body: "DM Sans", system-ui, "Segoe UI", Roboto, sans-serif;
+        DM Sans is the readable font for everything else.
+        Each stack: web font → size-matched local fallback (above) →
+        common system fonts → generic family. If a device has neither
+        Arial nor Times (some Android phones), the matched face is
+        skipped and the next font in the list is used. */
+    --font-heading: "Italiana", "Italiana fallback", Georgia, serif;
+    --font-body: "DM Sans", "DM Sans fallback", system-ui, "Segoe UI", Roboto, sans-serif;
     --text-s: 0.875rem;
     --text-m: 1rem;
     --text-l: 1.5rem;            /* h3, product names */
@@ -124,9 +126,10 @@
 
   /* Seasonal theme (A9) — currently the Halloween theme.
       This is the ONLY place seasonal colors live. To switch to another
-      season or special event (for example, 4th of July), change the values below; every
-      component updates automatically. Recheck contrast after any
-      change (AC2): text needs 4.5:1, borders and focus need 3:1.
+      season or special event (for example, 4th of July), change the
+      values below; every component updates automatically. Recheck
+      contrast after any change (AC2): text needs 4.5:1, borders and
+      focus need 3:1.
       Use class="theme-seasonal" on <body> of the seasonal page. */
   .theme-seasonal {
     --color-bg: #2A1530;        /* Halloween: plum */
@@ -139,82 +142,6 @@
     --color-focus: #C9A0DC;     /* must stay visible on --color-bg */
     --color-error: #FFB4C2;
     --color-swatch-outline: #F5EEF6; /* must contrast with --color-bg */
-    --color-image-bg: #F0E5F5;  /* light lilac behind product images, from the purple lipstick's hue */
-
-    /* Type — brand fonts, loaded with <link> tags in each page's <head>.
-        Italiana is decorative and slim: logo and headings only.
-        DM Sans is the readable font for everything else.
-        Each stack: web font → size-matched local fallback (above) →
-        common system fonts → generic family. If a device has neither
-        Arial nor Times (some Android phones), the matched face is
-        skipped and the next font in the list is used. */
-    --font-heading: "Italiana", "Italiana fallback", Georgia, serif;
-    --font-body: "DM Sans", "DM Sans fallback", system-ui, "Segoe UI", Roboto, sans-serif;
-    --text-s: 0.875rem;
-    --text-m: 1rem;
-    --text-l: 1.5rem;  /* h3, product names */
-    --text-xl: 2rem;   /* h2 */
-    --text-2xl: clamp(2rem, 1.3rem + 3vw, 3.5rem);  /* hero: 2rem on phones */
-
-    /* Spacing. The two large steps are fluid: they grow smoothly
-        with the screen instead of jumping at a breakpoint. */
-    --space-xs: 0.5rem;
-    --space-s: 1rem;
-    --space-m: 1.5rem;
-    --space-l: clamp(2rem, 1.6rem + 1.5vw, 3rem);
-    --space-xl: clamp(3rem, 2.2rem + 3vw, 5rem);
-    --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);   /* page edge spacing */
-
-    /* Shape and sizes */
-    --radius-s: 0.375rem;
-    --radius-m: 1rem;
-    --radius-round: 1000px;
-    --max-page: 1200px;
-    --max-form: 640px;
-    --max-text: 65ch;
-    --tap-min: 44px;
-    --logo-height: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);  /* fits beside Menu at 320px */
-
-    /* Intrinsic layout sizes: the smallest comfortable width of each
-       kind of content. Grids fit as many as the space allows. */
-    --card-min: 15rem;      /* product card: image + name + price + button */
-    --split-min: 24rem;     /* one half of a split (form, FAQ, hero text) */
-    --sidebar-max: 15rem;   /* shop filters */
-
-    /* Focus ring */
-    --focus-width: 3px;
-    --focus-offset: 2px;
-
-      /* Breakpoints (media queries cannot use custom properties, so the
-      values are listed here and used in the layers below):
-      - 50em: the logo (about 15em wide) and all six nav links (about
-        30em) fit on one line with gaps and gutters: measured at 47.5em,
-        plus room for a scrollbar and font differences. Below this, the
-        links collapse behind the Menu button.
-      - 52em: the shop filters (15rem) fit beside a product grid that
-        still holds two 15rem cards plus gaps. Below this, filters sit
-        above the products.
-      Everything else (product grid, split, filters) needs no
-      breakpoint: auto-fill/auto-fit grids reflow on their own. */
-  }
-
-      /* Seasonal theme (A9) — currently the Halloween theme.
-          This is the ONLY place seasonal colors live. To switch to another
-          season or special event (for example, 4th of July), change the values below; every
-          component updates automatically. Recheck contrast after any
-          change (AC2): text needs 4.5:1, borders and focus need 3:1.
-          Use class="theme-seasonal" on <body> of the seasonal page. */
-      .theme-seasonal {
-      --color-bg: #2A1530;        /* Halloween: plum */
-      --color-surface: #141A2E;   /* Halloween: midnight */
-      --color-text: #F5EEF6;      /* Halloween: mist */
-      --color-muted: #CDBBD6;
-      --color-accent: #C9A0DC;    /* Halloween: lavender */
-      --color-on-accent: #2A1530;
-      --color-border: #9A7FAE;
-      --color-focus: #C9A0DC;     /* must stay visible on --color-bg */
-      --color-error: #FFB4C2;
-      --color-swatch-outline: #F5EEF6; /* must contrast with --color
   }
 
   /* User preference: more contrast. Borders and secondary text use the
@@ -226,17 +153,6 @@
     }
   }
 }
-
-  /* User preference: more contrast. Borders and secondary text use the
-     full text color in both themes. */
-  @media (prefers-contrast: more) {
-    :root, .theme-seasonal {
-      --color-border: var(--color-text);
-      --color-muted: var(--color-text);
-    }
-  }
-}
-
 
 /* ---------- 2. BASE: reset + plain HTML elements ---------- */
 @layer base {
@@ -811,8 +727,8 @@
 /* ---------- 7. OVERRIDES: documented one-offs only ---------- */
 @layer overrides {
   /* Contact page: center the form when it stacks above the FAQ (A11).
-     Beside the FAQ, the column is narrower than --max-form, so the
-     auto margins have no effect and no media query is needed. */
+      Beside the FAQ, the column is narrower than --max-form, so the
+      auto margins have no effect and no media query is needed. */
   .page-contact .form { margin-inline: auto; }
 }
 
