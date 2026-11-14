@@ -43,11 +43,16 @@
     <section class="container feature card-slot" aria-labelledby="featured-heading">
       <h2 id="featured-heading" class="visually-hidden">Featured balm</h2>
       <section class="card" aria-labelledby="featured-title">
-        <!-- TODO (M4): no high-res source for Rose Petal yet. When there is one,
-        run tools/export_images.py and copy the <picture> from the wide slot
-        in test.html (portrait beside the text, square when stacked). -->
-        <picture class="card__media">
-        <img class="card__img" src="img/products/rose-petal.png" width="600" height="600" fetchpriority="high" alt="Rose Petal lip balm tube">
+        <!-- Rose Petal has its own files (petal-rose-*). They are copies of the
+              Petal Pink photo for now (README §13), so a real Rose Petal photo
+              only needs new files, not new HTML. Art direction as in the wide
+              slot on test.html: 4:5 portrait beside the text from 37em, square when stacked. 
+              Not lazy, and fetchpriority="high": this is the largest image on first view. -->
+        <picture class="card__media card__media--portrait">
+          <source media="(width >= 37em)" type="image/webp" srcset="img/products/petal-rose-portrait-320.webp 320w, img/products/petal-rose-portrait-640.webp 640w, img/products/petal-rose-portrait-960.webp 960w" sizes="18rem" width="640" height="800">
+          <source media="(width >= 37em)" srcset="img/products/petal-rose-portrait-320.jpg 320w, img/products/petal-rose-portrait-640.jpg 640w, img/products/petal-rose-portrait-960.jpg 960w" sizes="18rem" width="640" height="800">
+          <source type="image/webp" srcset="img/products/petal-rose-square-320.webp 320w, img/products/petal-rose-square-480.webp 480w, img/products/petal-rose-square-640.webp 640w, img/products/petal-rose-square-960.webp 960w" sizes="calc(100vw - 6rem)">
+          <img class="card__img" src="img/products/petal-rose-square-640.jpg" srcset="img/products/petal-rose-square-320.jpg 320w, img/products/petal-rose-square-480.jpg 480w, img/products/petal-rose-square-640.jpg 640w, img/products/petal-rose-square-960.jpg 960w" sizes="calc(100vw - 6rem)" width="640" height="640" fetchpriority="high" decoding="async" alt="Bright pink balm, uncapped in a silver tube, with the cap lying beside it">
         </picture>
         <p class="card__tag">Best seller</p>
         <h3 class="card__title" id="featured-title"><a href="product-rose-petal.html">Rose Petal</a></h3>
