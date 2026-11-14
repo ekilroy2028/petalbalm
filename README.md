@@ -3,9 +3,7 @@
 Websites selling different types of custom lipstick.
  
 - **Author:** Elizabeth Kilroy
-
 - **Repository:** https://github.com/ekilroy2028/petalbalm
-
 - **Published preview:** https://ekilroy2028.github.io/petalbalm/test.html
  
 ## Files
@@ -47,7 +45,7 @@ A later layer always wins over an earlier one, no matter how specific the select
 | `components` | Repeated patterns: skip link, button, header/nav, page intro, card slot, card, shop filters, swatch, comparison table, form field, FAQ, footer. |
 | `states` | Hover, focus-visible, current page, menu open, disabled, invalid field. Comes after components so a state always beats a component's normal look. |
 | `utilities` | Single-job classes that should win over components: `.visually-hidden`, `.flow`, `.measure`, `.text-center`. |
-| `overrides` | Documented one offs only. So far one: on contact page form is centered when stacks above faq. It doesn’t need a media query because when the form is next to the FAQ its column is narrower than --max-form and auto margins have no effect. |
+| `overrides` | Documented one-offs only. Currently one: on the contact page, the form is centered when it stacks above the FAQ. It needs no media query, because when the form sits beside the FAQ its column is narrower than `--max-form` and the auto margins have no effect. |
 | `print` | Last, so print rules beat everything. |
  
 ## 2. Responsive layout system
@@ -75,12 +73,13 @@ The stylesheet uses `inline`/`block` properties (`padding-inline`, `margin-block
  
 Media queries use `em`, so they follow the user's font size, and each value was measured from the content:
  
-- **50em:** logo (about 15em) and all six nav links (30em) on one line with gaps and gutters. I measured 47.5em but added some space for a scrollbar and font differences. Below this the links collapse behind the Menu button.
-- **52em:** shop filters (15rem) fit beside a product grid that still has two 15rem cards plus gaps. Custom properties can’t be used in media queries so both values are listed in the comment under the tokens layer.
+- **50em:** the logo (about 15em) and all six nav links (about 30em) fit on one line with gaps and gutters. I measured 47.5em and added room for a scrollbar and font differences. Below this, the links collapse behind the Menu button.
+- **52em:** the shop filters (15rem) fit beside a product grid that still holds two 15rem cards plus gaps.
+Custom properties can't be used in media queries, so both values are listed in a comment in the `tokens` layer.
  
 ### Subgrid card alignment
  
-In supporting browsers each card in .grid spans four rows of the grid and uses grid-template-rows: subgrid. Image, name, details line and buy row line up across a whole row even if one product name wraps (Berry Bloom Tinted Balm with Shea on shop page). It’s wrapped in @supports. Without subgrid the card is a flex column and margin-block-start: auto still pushes the buy row to the bottom.
+In supporting browsers, each card in `.grid` spans four rows of the grid and uses `grid-template-rows: subgrid`. The image, name, details line and buy row line up across a whole row, even when one product name wraps (for example, "Berry Bloom Tinted Balm with Shea" on the shop page). It's wrapped in `@supports`. Without subgrid, the card is a flex column and `margin-block-start: auto` still pushes the buy row to the bottom.
  
 ### Container query
  
@@ -166,9 +165,9 @@ Text needs 4.5:1, and borders and focus rings need 3:1. Recheck these after any 
 | 11 | Card titles in the demo slots are `<h4>`, which the base heading rule (`h1, h2, h3`) didn't cover, so they showed in bold DM Sans. | `.card__title` now sets the heading font, weight and line height itself. | A card looks the same whatever heading level it uses. |
  
 ## 6. Browser checks
-
+ 
 Checked on `test.html` and `shop.html` in Chrome on macOS, using DevTools responsive mode for the width checks. Zoom and print were checked with responsive mode off, and the preference checks used the macOS accessibility settings.
-
+ 
 | # | Check | What to look for | Result |
 | --- | --- | --- | --- |
 | 1 | Narrow (360px) | One-column cards; logo and Menu button on one line; Menu opens the nav; the table scrolls on its own and the Shade column stays pinned; both container-query demo cards stacked; no sideways page scroll. | Pass (`m3-01`, `m3-02`) |
@@ -189,15 +188,14 @@ Checked on `test.html` and `shop.html` in Chrome on macOS, using DevTools respon
 | 16 | Preference: `prefers-contrast: more` | With macOS **Increase contrast** on, cards get a dark outline and muted text ("Strawberry", "Cherry") switches to the full text color. | Pass (`m3-12`) |
 | 17 | Preference: `prefers-reduced-motion` | With macOS **Reduce motion** on, button colors change instantly. With it off, they fade over 150ms. | Pass |
 | 18 | Fallback: no subgrid | In DevTools, unticked the four declarations in the `@supports (grid-template-rows: subgrid)` rule on a shop card. The card falls back to a flex column: price and button still sit at the bottom and still line up with the neighboring card; only the details line under the long name sits lower. | Pass |
-
+ 
 ### What testing found
-
+ 
 - **Split breakpoint:** the README said "about 860px." Measuring showed the exact switch is 861px, so the row above now says that.
 - **Testing method:** in DevTools responsive mode, Chrome's page zoom (Cmd +) behaves like a phone pinch-zoom and only magnifies the top-left corner, which made the 768px shop page look cut off. The real page was fine. Zoom must be tested with responsive mode off.
 - **Preference emulation:** my Chrome's Rendering panel did not offer `prefers-contrast`, so I used the macOS accessibility settings instead, which is closer to what a real user would do.
-
 ### Layout screenshots
-
+ 
 | File | What it shows |
 | --- | --- |
 | `m3-01-narrow-test.png` | test.html at 360px |
@@ -212,29 +210,29 @@ Checked on `test.html` and `shop.html` in Chrome on macOS, using DevTools respon
 | `m3-10-print.png` | Print preview, main theme |
 | `m3-11-print-seasonal.png` | Print preview, Halloween section |
 | `m3-12-contrast-more.png` | Cards with `prefers-contrast: more` |
-
+ 
 ![test.html at 360px: one column, Menu button, both slot cards stacked](screenshots/m3-01-narrow-test.png)
-
+ 
 ![shop.html at 360px: filters above one column of cards](screenshots/m3-02-narrow-shop.png)
-
+ 
 ![test.html at 768px: two-column cards, form centered above the FAQ](screenshots/m3-03-medium-test.png)
-
+ 
 ![shop.html at 768px: Menu button, featured card with image beside text, filters above the products](screenshots/m3-04-medium-shop.png)
-
+ 
 ![shop.html at 1200px: full nav, filters beside a three-column grid, subgrid rows aligned](screenshots/m3-05-wide-shop.png)
-
+ 
 ![test.html at 1200px: three cards with room for a fourth](screenshots/m3-06-wide-test.png)
-
+ 
 ![Focused Add to bag button with a berry focus ring](screenshots/m3-07-focus-main.png)
-
+ 
 ![Focused Shop online button with a lavender focus ring on plum](screenshots/m3-08-focus-seasonal.png)
-
+ 
 ![test.html at 200% zoom: larger text, nothing cut off](screenshots/m3-09-zoom-200.png)
-
+ 
 ![Print preview: black on white, colored swatches, header and buttons hidden](screenshots/m3-10-print.png)
-
+ 
 ![Print preview of the Halloween section: black on white, colored swatches](screenshots/m3-11-print-seasonal.png)
-
+ 
 ![Product cards with dark outlines and dark detail text in high-contrast mode](screenshots/m3-12-contrast-more.png)
  
 ### Validation
@@ -244,16 +242,18 @@ Both HTML pages and the stylesheet were run through the W3C validators after the
 | File | Validator | Errors | Warnings | Screenshot |
 | --- | --- | --- | --- | --- |
 | `test.html` | W3C Nu HTML Checker | 0 | 4 | `11-html-validator.png` |
-| `styles.css` | W3C Jigsaw (CSS level 3 + SVG) | 2 | 3 | `12-css-validator.png` |
+| `styles.css` | W3C Jigsaw (CSS level 3 + SVG) | 2 | 4 | `12-css-validator.png` |
 | `shop.html` | W3C Nu HTML Checker | 0 | 3 | `13-shop-html-validator.png` |
  
 **HTML warnings (both pages):** every warning says the `list` role is unnecessary on `<ul>`. The role is there on purpose. Lists used for layout (product grid, swatches, footer links) have their bullets removed in CSS, and Safari with VoiceOver stops announcing a `<ul>` as a list when that happens. `role="list"` puts the list semantics back, so screen reader users still hear "list, 6 items." test.html has four of these lists and shop.html has three.
  
 **Fixed during validation:** test.html had a stray `<` before a comment (`<<!--`) on line 63, which the HTML checker reported as an error. It has been removed.
  
-**CSS errors:** both are for the container query, the `container` property on `.card-slot` (line 336) and the `@container` rule (line 399). Both are valid CSS from the CSS Containment Module Level 3 and work in current Chrome, Firefox and Safari, but Jigsaw doesn't recognize them yet. I kept them because the card-slot layout depends on them (see section 2).
+**CSS errors:** both are for the container query: the `container` property on `.card-slot` and the `@container` rule. Both are valid CSS from the CSS Containment Module Level 3 and work in current Chrome, Firefox and Safari, but Jigsaw doesn't recognize them yet. I kept them because the card-slot layout depends on them (see section 2).
  
-**CSS warnings:** lines 142, 148 and 281 get the note that CSS custom properties are not checked statically. That's a general limit of the validator, not a problem in the code.
+**Fixed during validation (Module 4):** Jigsaw rejected `line-gap-override: 0%` in the two fallback `@font-face` rules ("0 is not a line-gap-override value"), although it is valid CSS. I removed the descriptor. It only affects text with `line-height: normal`, and this stylesheet sets an explicit line height on `body`, headings and card titles, so nothing changes on the page.
+ 
+**CSS warnings:** four lines get the note that CSS custom properties are not checked statically. That's a general limit of the validator, not a problem in the code.
  
 ![W3C HTML validator result for test.html: no errors, four role="list" warnings](screenshots/11-html-validator.png)
  
@@ -262,87 +262,94 @@ Both HTML pages and the stylesheet were run through the W3C validators after the
 ![W3C HTML validator result for shop.html: no errors, three role="list" warnings](screenshots/13-shop-html-validator.png)
  
 ---
-
+ 
 # Module 4 — Media and typography
-
+ 
 Sections 8–13 cover the media and type work. Module 3 (sections 1–6) is unchanged except where a section below says so.
-
+ 
 **Before submitting, replace every `TODO` below.** Those are facts only I can supply: where the photos came from, and the results of the manual checks.
-
+ 
 ## 8. Asset inventory
-
+ 
 No audio, video, animation or embeds (maps, video players, social widgets) are used on these pages yet. Section 11 says how they will be handled when they are added.
-
+ 
 ### Images and SVG
-
+ 
 | Asset | Used on | Source and license | Purpose | Optimization |
 | --- | --- | --- | --- | --- |
-| `source/pink_lipstick.psd`, `red_lipstick.psd`, `tan_lipstick.psd` (1200×1500, sRGB, ~8 MB each) | Not served; masters only | TODO: photographer / site / own photo, and license (for example "Unsplash License, by …"). The pink and tan files are the red photo with a color layer over the bullet, so the license must allow modification. | Product photos for Petal Pink, Cherry Red, Honey Tan | Kept out of the published site. Exported with `tools/export_images.py` (section 9). |
+| `source/pink_lipstick.psd`, `red_lipstick.psd`, `tan_lipstick.psd` (1200×1500, sRGB, ~8 MB each) | Not served; masters only | "Lipstick brand photo" by [Jen Vazquez](https://unsplash.com/@jenvazquezmedia) on [Unsplash](https://unsplash.com/photos/a-silver-lipstick-tube-with-coral-lipstick-n6952gZMtdI), published March 12, 2026. [Unsplash License](https://unsplash.com/license): free for commercial use, modification allowed, attribution not required (given anyway). The original lipstick is coral; I recolored the bullet in Photoshop for each shade. | Product photos for Petal Pink, Cherry Red, Honey Tan | Kept out of the published site. Exported with `tools/export_images.py` (section 9). |
 | `img/products/{petal-pink,cherry-red,honey-tan}-square-{320,480,640,960}.{webp,jpg}` | Product cards on both pages; narrow and wide slots on test.html | Derived from the PSDs above | Informative: shows the shade | 1:1 crop centered on the product, WebP q78 + JPEG q80 progressive, metadata stripped. 1.5–6.9 KB WebP. |
 | `img/products/{…}-portrait-{320,640,960}.{webp,jpg}` | Wide card slot (test.html) | Derived from the PSDs above | Informative | 4:5 crop for art direction. 1.5–7.5 KB WebP. |
-| `img/products/rose-petal.png`, `cocoa-brown.png`, `berry-bloom.png`, `clear.png` (600×600 PNG) | shop.html (Rose Petal is the featured image) | TODO | Informative | **Not optimized yet**: no high-resolution source. Wrapped in `<picture class="card__media">` so the markup matches. |
-| `img/logo.svg` (563×95) | Header, every page | TODO (own design? tool used?) | Functional: it is the home link, so `alt="Petal & Balm home"` names the link's destination | TODO: run through SVGOMG and record before/after size. `width`/`height` set. |
-| `img/favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Browser tab / home screen | TODO | Browser UI, not page content: no alt text applies | TODO: sizes |
+| `source/cocoa_lipstick.psd`, `berry_lipstick.psd`, `clear_lipstick.psd` (1200×1500, sRGB) | Not served; masters only | Same Unsplash photo by Jen Vazquez, recolored (see above) | Product photos for Cocoa Brown, Berry Bloom, Clear | Exported the same way. Clear needed `--center-y 780`: its pale bullet is too close to the gray background for auto-centering, which cropped off the top. |
+| `img/products/{cocoa-brown,berry-bloom,clear}-{square,portrait}-*.{webp,jpg}` | Product cards on shop.html; Cocoa Brown card on test.html | Derived from the PSDs above | Informative | Same settings as above. 1.5–6.8 KB WebP. |
+| `source/blue_lipstick.psd` (1200×1500, sRGB) | Not served; master only | Same Unsplash photo by Jen Vazquez, recolored | Halloween shade (Blue) | Exported to `img/products/blue-{square,portrait}-*.{webp,jpg}` (14 files, 1.6–7.4 KB WebP). Not on a page yet: the Halloween page is a later module. |
+| `source/black_lipstick.psd`, `purple_lipstick.psd` | Not used yet | Same Unsplash photo by Jen Vazquez, recolored | Halloween page (later module) | Not exported yet. |
+| `img/products/petal-rose-{square,portrait}-*.{webp,jpg}` | shop.html, featured image | Copies of the Petal Pink files (same photo, same source and license) | Informative | Placeholder until Rose Petal has its own photo. Separate file names so a real photo needs only new files, not new HTML. Art-directed like the wide slot. Trade-off: at narrow widths a visitor downloads the same 1.7 KB photo twice under two names. `rose-petal.png` is no longer used and can be deleted. |
+### Image credit
+ 
+All nine lipstick images come from one photo: "Lipstick brand photo" by Jen Vazquez on Unsplash (https://unsplash.com/photos/a-silver-lipstick-tube-with-coral-lipstick-n6952gZMtdI). The Unsplash License doesn't require credit, but the site footer's "Image credits" link (`about.html#credits`) will carry it when the About page is built.
+ 
+| Asset | Used on | Source and license | Purpose | Optimization |
+| --- | --- | --- | --- | --- |
+| `img/logo.svg` (563×95) | Header, every page | Temporary placeholder: the "Petal & Balm" name with an flower graphic beside it, generated with Claude (Anthropic). Will be replaced by the final brand logo. | Functional: it is the home link, so `alt="Petal & Balm home"` names the link's destination | Not run through an SVG optimizer yet (next step: SVGOMG). `width`/`height` set. |
+| `img/favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Browser tab / home screen | My own design: the "Petal & Balm" name with a flower beside it | Browser UI, not page content: no alt text applies | SVG for modern browsers, ICO as the fallback, PNG for iOS home screens. Not optimized further this module. |
 | `screenshots/*.png` | README only | My own screenshots | Evidence | Each has alt text in the README. |
 | Shade swatches | Both pages | CSS only (`.swatch::before`), no file | Decorative circle; the shade name is visible text | Nothing to download. |
-
+ 
 ### Fonts
-
+ 
 | Font | Designer | License | Files loaded | Size (Latin subset, WOFF2) |
 | --- | --- | --- | --- | --- |
 | DM Sans 400, 600, 700 | Colophon Foundry, for Google | SIL Open Font License 1.1 (free for web use, self-hosting allowed) | Google Fonts CSS2 API | 13.9 + 13.8 + 14.0 KB |
 | Italiana 400 | Santiago Orozco | SIL Open Font License 1.1 | Google Fonts CSS2 API | 9.9 KB |
-
+ 
 License confirmed from the `@fontsource/dm-sans` and `@fontsource/italiana` package metadata (OFL-1.1). The four font files (about 52 KB) now weigh more than all the product images on shop.html at 1x (about 5 KB for the three optimized ones), so fonts are the bigger performance cost (section 10).
-
+ 
 ## 9. Responsive images and art direction
-
+ 
 ### Formats
-
+ 
 These are smooth studio photos with no transparency.
-
+ 
 - **PNG** (current site files) is lossless and the wrong format for photos. The 600×600 Petal Pink crop saved as an optimized PNG is **203 KB**; the 640×640 WebP is **3.9 KB**.
 - **WebP** is the main format, supported by every current browser.
 - **JPEG** is the `<img>` fallback for anything older.
 - **AVIF was tested and rejected.** At quality 55 it was *larger* than WebP at every width on these photos (for example 6.2 KB vs 3.9 KB at 640px). Smooth gradients compress so well in WebP that AVIF's fixed overhead wins nothing. `tools/export_images.py --avif` re-runs the comparison for future photos.
-
 ### Dimensions and `srcset`/`sizes`
-
+ 
 Widths 320, 480, 640, 960 cover 1x–3x screens. Nothing larger: the biggest a card image ever renders is 471 CSS px (one column, just under 34em), and 960 covers that at 2x.
-
+ 
 The `sizes` values were measured, not guessed. I rendered both pages in Chromium at 12 widths from 400 to 1600px and recorded the image's real width:
-
+ 
 | Layout | Measured image width | `sizes` value |
 | --- | --- | --- |
 | One column (under 34em) | up to 471px | `calc(100vw - 4.5rem)` |
 | Two columns (34em–52em) | 212–330px | `calc(50vw - 4rem)` |
 | 52em and wider | 209–305px | `19rem` (304px) |
 | Narrow slot | 288px | `18rem` |
-
+ 
 The first version used `calc(50vw - 3rem)`, which made a 768px phone at 2x load the 960w file (21.9 KB of product images on test.html). The measured value loads 640w (12.2 KB).
-
+ 
 ### Art direction
-
+ 
 The wide card slot on test.html uses `<picture>` with two compositions:
-
+ 
 - **Stacked** (slot under 34rem): a **square** crop. It sits above the text, so a tall image would push the name and price far down a phone screen.
 - **Beside the text** (slot 34rem+): a **4:5 portrait** crop. It shows the whole tube with more air, and the card has room for the height.
-
 The layout switch is a container query, but `<source media>` can only test the viewport. The slot fills the page width, so it reaches 34rem when the viewport is about 36.7em (0.96 × viewport − 19.2px ≥ 544px, from the fluid gutter). The source switches at `37em`. In the small window where they disagree, CSS sets the box shape and `object-fit: cover` crops the photo to fit, so it is never stretched.
-
+ 
 **Grid cards use one composition everywhere** (square) and don't need `<picture media>`: every card shows the image above the text at the same 1:1 ratio, and the product is centered with even margins, so the same crop reads well from 209px to 471px. They use `<picture>` only to offer WebP with a JPEG fallback.
-
-The featured Rose Petal card on shop.html will get the same art direction once its source exists; there is a TODO comment in the HTML.
-
+ 
+The featured Rose Petal card on shop.html uses the same art direction (its `petal-rose-*` files are currently copies of the Petal Pink photo). Measured: 360px gets the 278×278 square, 768px and 1200px get the 288×360 portrait, CLS 0 at every width.
+ 
 ### Loading
-
+ 
 - Grid and slot images: `loading="lazy"` and `decoding="async"`.
 - Featured Rose Petal image (likely the Largest Contentful Paint on shop.html): eager, with `fetchpriority="high"`.
-
 ## 10. Typography system and font loading
-
+ 
 ### Type system
-
+ 
 | Token | Size | Used for | Font |
 | --- | --- | --- | --- |
 | `--text-s` | 0.875rem (14px) | Swatch labels, tags, footer, errors | DM Sans |
@@ -350,27 +357,25 @@ The featured Rose Petal card on shop.html will get the same art direction once i
 | `--text-l` | 1.5rem (24px) | h3, card names, logo text | Italiana |
 | `--text-xl` | 2rem (32px) | h2 | Italiana |
 | `--text-2xl` | `clamp(2rem, 1.3rem + 3vw, 3.5rem)` | h1 | Italiana |
-
+ 
 - **Italiana only at 24px and up.** Its strokes are very thin and it has one weight, so it is never used for body text, labels or buttons.
 - **Line height:** 1.6 for body text, 1.2 for headings (large text needs less).
 - **Line length:** `--max-text: 65ch` on the page intro and `.measure`.
 - **Wrapping (new):** `text-wrap: balance` on headings and `text-wrap: pretty` on paragraphs and list items, so headings don't end with one word on a line. Browsers without support ignore it.
 - **Zoom:** every size is in `rem`, and the breakpoints are in `em`, so text and layout follow the user's font setting and browser zoom.
-
 ### Font loading
-
+ 
 - Both families come from one Google Fonts request with `display=swap`, after `preconnect` to both Google origins. Google sends only the Latin subset a page needs (`unicode-range`).
 - **Fallback stacks:** web font → a size-matched local font → system fonts → generic family.
 - **Privacy:** Google Fonts receives each visitor's IP address. Because both fonts are OFL, they could be self-hosted from `@fontsource` with the same files, which would also remove the third-party connection. Not done yet (section 13).
-
 ### Layout-shift fix: metric-matched fallbacks (new)
-
+ 
 With `font-display: swap`, text first shows in a local font and swaps when the web font arrives. If the two fonts are different widths, lines rewrap and content below moves.
-
+ 
 `css/styles.css` now has two `@font-face` rules, `"DM Sans fallback"` (local Arial) and `"Italiana fallback"` (local Times New Roman), that scale the local font to match. `size-adjust` is the width ratio of the site's own body and heading text rendered in Chromium in each font; the ascent/descent overrides are the web font's metrics divided by that ratio.
-
+ 
 Measured on one unwrapped line at 16px:
-
+ 
 | Font | Width | Line box height |
 | --- | --- | --- |
 | DM Sans (web font) | 868.0px | 21px |
@@ -379,43 +384,42 @@ Measured on one unwrapped line at 16px:
 | Italiana (web font) | 499.3px | 19px |
 | Times New Roman, unadjusted | 482.6px (−3.3%) | 17px |
 | **Italiana fallback** | **501.0px (+0.3%)** | **19px** |
-
+ 
 Georgia stays later in the heading stack, but it is no longer the first fallback: it is noticeably wider than Italiana, and the measured Times face is a much closer match. (Georgia isn't installed in the test environment, so I couldn't measure it directly.) On a device with neither Arial nor Times, `local()` finds nothing, the matched face is skipped, and the next font in the stack is used, as before. Browsers that don't support the override descriptors use the local font unadjusted.
-
+ 
 ## 11. Alt text and media accessibility
-
+ 
 | Image | Decision | Alt text |
 | --- | --- | --- |
 | Product photos (grid and slots) | Informative. The product name is the heading right after the image, so the alt doesn't repeat it; it describes what only the photo shows. | e.g. "Bright pink balm, uncapped in a silver tube, with the cap lying beside it" |
-| Rose Petal, Cocoa Brown, Berry Bloom, Clear (PNG) | Unchanged until I have the photos to describe. They still repeat the product name. | TODO |
+| Cocoa Brown, Berry Bloom, Clear | Informative, same pattern | "Warm brown balm…", "Deep berry-red balm…", "Pale, nearly colorless balm…" |
+| Rose Petal (placeholder photo) | Informative. The alt describes the photo actually shown (a copy of the Petal Pink photo), not the product name, so it stays accurate while the placeholder is in use. Update it when the real photo arrives. | "Bright pink balm, uncapped in a silver tube, with the cap lying beside it" |
 | Logo | Functional (link to home) | "Petal & Balm home" |
 | Swatches | CSS decoration next to visible text | none needed |
 | Favicons | Browser UI | none applies |
-
+ 
 Changed in test.html: "Pink Balm" and "Red Balm" didn't describe the photo, and the note about `loading="eager"` was a leftover comment pasted onto the same line as the `<img>`; it has been removed.
-
+ 
 **SVG:** the logo is an `<img src="…svg">`, so its alt text is its accessible name and nothing inside the SVG is read. Inline SVG icons, if added later, get `aria-hidden="true"` when next to visible text, or `role="img"` plus `<title>` when they stand alone.
-
+ 
 **Audio, video, animation and embeds:** none on these pages. Rules for when they are added:
-
+ 
 - **Video:** `controls`, no autoplay with sound, `<track kind="captions">`, a text transcript link, and a poster image with `width`/`height`.
 - **Audio:** `controls` and a transcript.
 - **Animation:** only inside `prefers-reduced-motion: no-preference`, as the existing transitions are.
 - **Embeds** (for example a map on Where to Buy): an `<iframe title="…">`, `loading="lazy"`, a fixed `aspect-ratio`, and the store addresses as plain text, so the information doesn't depend on the map.
-
 ## 12. Layout stability and testing evidence
-
+ 
 ### How space is reserved
-
+ 
 - Every product `<img>` has `width`/`height`, and `.card__img` sets `aspect-ratio`. The 4:5 `<source>` elements carry their own `width`/`height`.
 - `--color-image-bg` fills each image box while it loads.
 - The logo has `width`/`height`; swatches are CSS-only.
 - Fonts: metric-matched fallbacks (section 10).
-
 ### Automated checks (scripted Chromium; see section 7, AI disclosure)
-
+ 
 Pages served from a local web server. Product images were scrolled into view so lazy images loaded. CLS is the browser's own `layout-shift` total.
-
+ 
 | Page | Viewport | Files chosen | Product image bytes | CLS |
 | --- | --- | --- | --- | --- |
 | test.html | 360px @1x | square-320.webp | 3.4 KB | 0.0000 |
@@ -427,36 +431,33 @@ Pages served from a local web server. Product images were scrolled into view so 
 | shop.html | 768px @2x | square-640.webp | 11.5 KB | 0.0000 |
 | shop.html | 1200px @2x | square-640.webp | 11.5 KB | 0.0000 |
 | test.html | 768px @2x, throttled (400 ms latency, 400 kbit/s) | as above | — | 0.0000 |
-
+ 
 - The wide slot shows the portrait crop at 768px and 1200px (288×360) and the square at 360px (288×288).
 - The PNG images that were missing in the test environment still kept their full square box, so a slow or failed image doesn't move anything either.
 - **Font swap:** with the font files held back until the page had rendered, then released, no section moved on shop.html at 360, 768 or 1200px, before or after the fallback change. These short texts happen to keep the same line count either way. The width match above is what protects longer text, such as future product descriptions.
-
 ### Manual checks (TODO: run and record)
-
+ 
 | # | Check | How | Result |
 | --- | --- | --- | --- |
 | 19 | Slow network | DevTools → Network → "Slow 4G", cache disabled, reload shop.html. Image boxes and text stay put while loading. | TODO (`m4-01`) |
-| 20 | Layout shift | DevTools → Lighthouse (mobile) on shop.html: CLS and LCP; "Performance" panel shows no layout-shift entries | TODO (`m4-02`) |
-| 21 | Image choice | DevTools → Network → Img at 360, 768, 1200px; record the file names. Also Firefox and Safari. | TODO |
+| 20 | Layout shift | Lighthouse (mobile, navigation) on the published shop.html | **CLS 0.** LCP 2.8 s, FCP 2.7 s, Speed Index 2.7 s. Scores: Performance 67, Accessibility 100, Best Practices 100, SEO 91. Total Blocking Time was 1,200 ms, but the page has no JavaScript, and Lighthouse warned that Chrome extensions affected the run, so that number reflects my extensions, not the site. The featured Rose Petal image is the largest element in the first view, which is why it loads with `fetchpriority="high"`. (`m4-02`) |
+| 21 | Image choice | Which file the browser picks at each width and pixel density | Covered by the automated Chromium checks above (file names recorded per width). Not repeated in Firefox or Safari. |
 | 22 | 200% zoom | Responsive mode off, Cmd + to 200%: text larger, images scale, nothing cut off, no sideways scroll | TODO (`m4-03`) |
 | 23 | Alt text | Chrome Accessibility pane or VoiceOver: each product image reads its alt, then the name | TODO |
 | 24 | Fonts blocked | DevTools → Network request blocking: `fonts.gstatic.com`. Text readable in the fallback fonts, layout unchanged. | TODO (`m4-04`) |
-| 25 | Validators | Nu HTML Checker on both pages; Jigsaw on styles.css (the new `@font-face` descriptors may be reported as unknown, like the container query) | TODO |
-
+| 25 | Validators | Nu HTML Checker on both pages; Jigsaw on styles.css | Pass. shop.html 0 errors, 3 warnings; test.html 0 errors, 4 warnings (all the intentional `role="list"`). styles.css: 2 errors (container query, expected) and 4 custom-property warnings. Two `line-gap-override` errors were fixed (section 6). (`11`, `12`, `13`) |
+ 
 ### Screenshots
-
+ 
 TODO: add `m4-01`…`m4-04` here with alt text, as in section 6.
-
+ 
 ## 13. Module 4 limitations and next steps
-
-- Four product images (Rose Petal, Cocoa Brown, Berry Bloom, Clear) are still 600×600 PNGs. Each needs a high-resolution source, then one command: `python tools/export_images.py source/<file> <slug>`.
+ 
+- Rose Petal, the featured image, uses copies of the Petal Pink photo (`petal-rose-*`), so the photo doesn't match its "sheer rose tint" description. When it has its own photo: `python tools/export_images.py source/<file> petal-rose` overwrites the copies with no HTML change; then update the alt text.
 - **Content check:** the photos show bullet lipsticks, but the copy says lip balm, and Petal Pink is listed as "Sheer pink" while the photo is a bright, opaque pink. The photos, the product copy, or the alt text should be brought into line, or the photos labeled as placeholders.
 - The photo backgrounds are cool gray; `--color-image-bg` (light lilac) shows briefly before each image loads. A gray closer to the photos would make the swap less visible.
 - Fonts: DM Sans 600 is used only for buttons and labels. Using 700 instead would remove one 14 KB file. Self-hosting would remove the Google connection.
 - test.html links its pink card to `product-pink.html`, while shop.html uses `product-petal-pink.html`.
-
-
 ## Known limitations and next steps (Module 3)
  
 - The outline button's border stays the accent color on hover while its fill changes. A `--btn-border` component token would let the hover state change it too.
@@ -465,7 +466,6 @@ TODO: add `m4-01`…`m4-04` here with alt text, as in section 6.
 - The shop filters are static for now; filtering the grid will need JavaScript in a later module.
 - The nav and footer link to pages (home, Halloween, about, where to buy, contact, product pages) that will be built in later modules, so those links don't work yet.
  
-
 ## 7. AI disclosure
  
 **Tool:** Claude (Anthropic), used during this assignment.
@@ -476,15 +476,22 @@ TODO: add `m4-01`…`m4-04` here with alt text, as in section 6.
   - A first review that found the unclosed layer, the unused seasonal tokens, and the error-color contrast failure.
   - A second review that found the misplaced block in the `states` layer, which broke the menu and dropped the utilities layer.
   - A third review that compared the Module 3 stylesheet with this README, found that the breakpoints and browser checks still described the older px version, and rechecked the contrast ratios from the hex values.
-
 - **What I changed or decided:** I decided to have `.theme-seasonal` reuse the main token names instead of separate `--color-ts-*` names, and asked for comments explaining that anything outside the seasonal section uses the regular colors.
 - **Verification:** 
 I opened `test.html` and `shop.html` in Chrome and Firefox and ran every check in section 6, and recorded the results myself. Along the way I found and fixed several places where the stylesheet was not linked correctly. I re-ran both W3C validators on the final files.
-
 ### Module 4
-
+ 
 **Tool:** Claude (Anthropic).
-
+ 
 - **Purpose:** to optimize the product photos, review the media and typography against the Module 4 rubric, and draft sections 8–13.
-
-
+- **Output considered:**
+  - `tools/export_images.py`, and the WebP/JPEG files it made from my three PSDs, including the comparison that showed AVIF was larger than WebP for these photos.
+  - The `<picture>` markup in both pages, the measured `sizes` values, and the art-directed wide slot.
+  - The `.card__media` class, needed because the container-query rule `.card > :not(.card__img)` would have moved a `<picture>` into the text column.
+  - The size-matched fallback `@font-face` rules. The first values (from glyph widths) were 5% off for Italiana because they ignored kerning and capitals; they were recalibrated from text rendered in Chromium.
+  - New alt text for the three photographed products.
+  - The automated checks in section 12, run by Claude in headless Chromium. Claude's test environment could not reach Google Fonts, so the font tests used the same font files from `@fontsource`.
+  - Drafts of sections 8–13 of this README.
+- **Other AI use:** the flower graphic in the temporary header logo (`img/logo.svg`) was generated with Claude (Anthropic). It is a placeholder and will be replaced by the final brand logo.
+- **What I changed or decided:** TODO (for example: kept or changed the alt text wording, decided what to do about the lipstick/balm mismatch).
+- **Verification:** TODO: the manual checks in section 12 (rows 19–25), run and recorded by me.
