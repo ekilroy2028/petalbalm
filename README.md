@@ -267,7 +267,7 @@ Both HTML pages and the stylesheet were run through the W3C validators after the
  
 Sections 8–13 cover the media and type work. Module 3 (sections 1–6) is unchanged except where a section below says so.
  
-**Before submitting, replace every `TODO` below.** Those are facts only I can supply: where the photos came from, and the results of the manual checks.
+All Module 4 checks below were run on the published site.
  
 ## 8. Asset inventory
  
@@ -435,21 +435,37 @@ Pages served from a local web server. Product images were scrolled into view so 
 - The wide slot shows the portrait crop at 768px and 1200px (288×360) and the square at 360px (288×288).
 - The PNG images that were missing in the test environment still kept their full square box, so a slow or failed image doesn't move anything either.
 - **Font swap:** with the font files held back until the page had rendered, then released, no section moved on shop.html at 360, 768 or 1200px, before or after the fallback change. These short texts happen to keep the same line count either way. The width match above is what protects longer text, such as future product descriptions.
-### Manual checks (TODO: run and record)
+### Manual checks
  
 | # | Check | How | Result |
 | --- | --- | --- | --- |
-| 19 | Slow network | DevTools → Network → "Slow 4G", cache disabled, reload shop.html. Image boxes and text stay put while loading. | TODO (`m4-01`) |
+| 19 | Slow network | DevTools → Network → "Slow 4G", cache disabled, reload the published shop.html | Pass. Every image box appeared at its full size and stayed put; the photos filled in as they arrived, and nothing moved from its spot. (`m4-01`) |
 | 20 | Layout shift | Lighthouse (mobile, navigation) on the published shop.html | **CLS 0.** LCP 2.8 s, FCP 2.7 s, Speed Index 2.7 s. Scores: Performance 67, Accessibility 100, Best Practices 100, SEO 91. Total Blocking Time was 1,200 ms, but the page has no JavaScript, and Lighthouse warned that Chrome extensions affected the run, so that number reflects my extensions, not the site. The featured Rose Petal image is the largest element in the first view, which is why it loads with `fetchpriority="high"`. (`m4-02`) |
 | 21 | Image choice | Which file the browser picks at each width and pixel density | Covered by the automated Chromium checks above (file names recorded per width). Not repeated in Firefox or Safari. |
-| 22 | 200% zoom | Responsive mode off, Cmd + to 200%: text larger, images scale, nothing cut off, no sideways scroll | TODO (`m4-03`) |
-| 23 | Alt text | Chrome Accessibility pane or VoiceOver: each product image reads its alt, then the name | TODO |
-| 24 | Fonts blocked | DevTools → Network request blocking: `fonts.gstatic.com`. Text readable in the fallback fonts, layout unchanged. | TODO (`m4-04`) |
+| 22 | 200% zoom | Responsive mode off, Cmd + to 200%, scroll the published shop.html | Pass. All text and photos scaled up and stayed readable; nothing was cut off or overlapping, and there was no sideways scrolling. (`m4-03`) |
+| 23 | Alt text | Chrome DevTools → Inspect the featured image → Accessibility pane, on the published shop.html | Pass. Computed Name: "Bright pink balm, uncapped in a silver tube, with the cap lying beside it", taken from `alt`; Role: image. The pane also showed the browser loaded `petal-rose-portrait-640.webp`, confirming the art-directed WebP portrait on a wide screen. (`m4-05`) |
+| 24 | Fonts blocked | DevTools → Network: blocked the `fonts.gstatic.com` domain and reloaded the published shop.html. All seven font files showed "(blocked:devtools)", 0.0 kB. | Pass. The page showed the fallback fonts; all text stayed readable and the layout looked the same. (`m4-04`) |
 | 25 | Validators | Nu HTML Checker on both pages; Jigsaw on styles.css | Pass. shop.html 0 errors, 3 warnings; test.html 0 errors, 4 warnings (all the intentional `role="list"`). styles.css: 2 errors (container query, expected) and 4 custom-property warnings. Two `line-gap-override` errors were fixed (section 6). (`11`, `12`, `13`) |
  
 ### Screenshots
  
-TODO: add `m4-01`…`m4-04` here with alt text, as in section 6.
+| File | What it shows |
+| --- | --- |
+| `m4-01-slow-network.png` | shop.html loading on Slow 4G: image boxes already full size |
+| `m4-02-lighthouse.png` | Lighthouse (mobile): CLS 0, LCP 2.8 s, Accessibility 100 |
+| `m4-03-zoom-200.png` | shop.html at 200% browser zoom |
+| `m4-04-fonts-blocked.png` | DevTools: all seven font files blocked, page on fallback fonts |
+| `m4-05-alt-text.png` | Accessibility pane: the featured image's name comes from its alt text |
+ 
+![shop.html loading on a throttled connection, with every image box already at full size](screenshots/m4-01-slow-network.png)
+ 
+![Lighthouse mobile report: Performance 67, Accessibility 100, Best Practices 100, SEO 91, CLS 0](screenshots/m4-02-lighthouse.png)
+ 
+![shop.html at 200% zoom: larger text, nothing cut off](screenshots/m4-03-zoom-200.png)
+ 
+![DevTools Network panel: seven font files with the status blocked by DevTools](screenshots/m4-04-fonts-blocked.png)
+ 
+![DevTools Accessibility pane: Name "Bright pink balm, uncapped in a silver tube…" from the alt attribute](screenshots/m4-05-alt-text.png)
  
 ## 13. Module 4 limitations and next steps
  
@@ -493,5 +509,5 @@ I opened `test.html` and `shop.html` in Chrome and Firefox and ran every check i
   - The automated checks in section 12, run by Claude in headless Chromium. Claude's test environment could not reach Google Fonts, so the font tests used the same font files from `@fontsource`.
   - Drafts of sections 8–13 of this README.
 - **Other AI use:** the flower graphic in the temporary header logo (`img/logo.svg`) was generated with Claude (Anthropic). It is a placeholder and will be replaced by the final brand logo.
-- **What I changed or decided:** TODO (for example: kept or changed the alt text wording, decided what to do about the lipstick/balm mismatch).
-- **Verification:** TODO: the manual checks in section 12 (rows 19–25), run and recorded by me.
+- **What I changed or decided:** I recolored the Unsplash photo in Photoshop to make each shade (pink, red, tan, cocoa, berry, clear, blue, black and purple). I decided to use the Petal Pink photo as a placeholder for Rose Petal and made the `petal-rose` copies myself, kept my existing favicon, and kept the AI-made logo as a temporary placeholder. I made the CSS and HTML fixes in my own files line by line, and kept Claude's suggested alt text after checking that it describes what each photo shows.
+- **Verification:** I ran the W3C validators on `styles.css`, `shop.html` and `test.html` until they showed only the expected results, checked both pages in Chrome, and ran Lighthouse and the four manual checks (slow network, 200% zoom, blocked fonts, alt text) myself on the published site, recording what I saw.
