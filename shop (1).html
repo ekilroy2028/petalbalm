@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop lip balms – Petal &amp; Balm</title>
+  <meta name="author" content="Elizabeth Kilroy">
+  <!-- Brand fonts: Italiana (decorative) + DM Sans (readable). 2 families, within P5. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Italiana&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Navigation -->
+  <header class="container site-header">
+    <a class="logo" href="index.html"><img src="img/logo.svg" alt="Petal &amp; Balm home" width="563" height="95"></a>
+    <input class="menu-toggle visually-hidden" type="checkbox" id="menu-toggle">
+    <label class="menu-button" for="menu-toggle">Menu</label>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="shop.html" aria-current="page">Shop</a>
+      <a href="halloween.html">Halloween</a>
+      <a href="about.html">About</a>
+      <a href="where-to-buy.html">Where to Buy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Page intro -->
+    <section class="container section page-intro">
+      <h1>Shop lip balms</h1>
+      <p>Small-batch balms in six shades, from a sheer pink to no tint at all. Every tube is made with shea butter and plant oils.</p>
+    </section>
+
+    <!-- Featured product: one card in a wide container (container query) -->
+    <section class="container feature card-slot" aria-labelledby="featured-heading">
+      <h2 id="featured-heading" class="visually-hidden">Featured balm</h2>
+      <section class="card" aria-labelledby="featured-title">
+        <!-- Rose Petal has its own files (petal-rose-*). They are copies of the
+             Petal Pink photo for now (README §13), so a real Rose Petal photo
+             only needs new files, not new HTML. Art direction as in the wide
+             slot on test.html: 4:5 portrait beside the text from 37em, square
+             when stacked. Not lazy,
+             and fetchpriority="high": this is the largest image on first view. -->
+        <picture class="card__media card__media--portrait">
+          <source media="(width >= 37em)" type="image/webp" srcset="img/products/petal-rose-portrait-320.webp 320w, img/products/petal-rose-portrait-640.webp 640w, img/products/petal-rose-portrait-960.webp 960w" sizes="18rem" width="640" height="800">
+          <source media="(width >= 37em)" srcset="img/products/petal-rose-portrait-320.jpg 320w, img/products/petal-rose-portrait-640.jpg 640w, img/products/petal-rose-portrait-960.jpg 960w" sizes="18rem" width="640" height="800">
+          <source type="image/webp" srcset="img/products/petal-rose-square-320.webp 320w, img/products/petal-rose-square-480.webp 480w, img/products/petal-rose-square-640.webp 640w, img/products/petal-rose-square-960.webp 960w" sizes="calc(100vw - 6rem)">
+          <img class="card__img" src="img/products/petal-rose-square-640.jpg" srcset="img/products/petal-rose-square-320.jpg 320w, img/products/petal-rose-square-480.jpg 480w, img/products/petal-rose-square-640.jpg 640w, img/products/petal-rose-square-960.jpg 960w" sizes="calc(100vw - 6rem)" width="640" height="640" fetchpriority="high" decoding="async" alt="Bright pink balm, uncapped in a silver tube, with the cap lying beside it">
+        </picture>
+        <p class="card__tag">Best seller</p>
+        <h3 class="card__title" id="featured-title"><a href="product-rose-petal.html">Rose Petal</a></h3>
+        <p class="card__meta">A sheer rose tint with rose petal oil and shea butter. Scented with rose.</p>
+        <p class="card__buy">
+          <data class="card__price" value="7.00">$7.00</data>
+          <button class="btn" type="button">Add to bag</button>
+        </p>
+      </section>
+    </section>
+
+    <!-- Filters + product grid -->
+    <section class="container section shop-layout" aria-labelledby="results-heading">
+      <h2 id="results-heading">All balms (6)</h2>
+      <form class="filters" aria-label="Filter balms">
+          <fieldset>
+            <legend>Tint</legend>
+            <label><input type="checkbox" name="tint" value="sheer"> Sheer</label>
+            <label><input type="checkbox" name="tint" value="medium"> Medium</label>
+            <label><input type="checkbox" name="tint" value="deep"> Deep</label>
+            <label><input type="checkbox" name="tint" value="no-tint"> No tint</label>
+          </fieldset>
+          <fieldset>
+            <legend>Scent</legend>
+            <label><input type="checkbox" name="scent" value="fruit"> Fruit</label>
+            <label><input type="checkbox" name="scent" value="sweet"> Sweet</label>
+            <label><input type="checkbox" name="scent" value="unscented"> Unscented</label>
+          </fieldset>
+      </form>
+      <ul class="grid" role="list">
+          <li class="card">
+            <picture class="card__media">
+              <source type="image/webp" srcset="img/products/petal-pink-square-320.webp 320w, img/products/petal-pink-square-480.webp 480w, img/products/petal-pink-square-640.webp 640w, img/products/petal-pink-square-960.webp 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem">
+              <img class="card__img" src="img/products/petal-pink-square-640.jpg" srcset="img/products/petal-pink-square-320.jpg 320w, img/products/petal-pink-square-480.jpg 480w, img/products/petal-pink-square-640.jpg 640w, img/products/petal-pink-square-960.jpg 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem" width="640" height="640" loading="lazy" decoding="async" alt="Bright pink balm, uncapped in a silver tube, with the cap lying beside it">
+            </picture>
+            <h3 class="card__title"><a href="product-petal-pink.html">Petal Pink</a></h3>
+            <p class="card__meta">Sheer pink · Strawberry</p>
+            <p class="card__buy">
+              <data class="card__price" value="6.00">$6.00</data>
+              <button class="btn" type="button">Add to bag</button>
+            </p>
+          </li>
+
+          <li class="card">
+            <picture class="card__media">
+              <source type="image/webp" srcset="img/products/cherry-red-square-320.webp 320w, img/products/cherry-red-square-480.webp 480w, img/products/cherry-red-square-640.webp 640w, img/products/cherry-red-square-960.webp 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem">
+              <img class="card__img" src="img/products/cherry-red-square-640.jpg" srcset="img/products/cherry-red-square-320.jpg 320w, img/products/cherry-red-square-480.jpg 480w, img/products/cherry-red-square-640.jpg 640w, img/products/cherry-red-square-960.jpg 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem" width="640" height="640" loading="lazy" decoding="async" alt="Red balm, uncapped in a silver tube, with the cap lying beside it">
+            </picture>
+            <h3 class="card__title"><a href="product-cherry-red.html">Cherry Red</a></h3>
+            <p class="card__meta">Medium red · Cherry</p>
+            <p class="card__buy">
+              <data class="card__price" value="6.00">$6.00</data>
+              <button class="btn" type="button">Add to bag</button>
+            </p>
+          </li>
+
+          <li class="card">
+            <picture class="card__media">
+              <source type="image/webp" srcset="img/products/cocoa-brown-square-320.webp 320w, img/products/cocoa-brown-square-480.webp 480w, img/products/cocoa-brown-square-640.webp 640w, img/products/cocoa-brown-square-960.webp 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem">
+              <img class="card__img" src="img/products/cocoa-brown-square-640.jpg" srcset="img/products/cocoa-brown-square-320.jpg 320w, img/products/cocoa-brown-square-480.jpg 480w, img/products/cocoa-brown-square-640.jpg 640w, img/products/cocoa-brown-square-960.jpg 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem" width="640" height="640" loading="lazy" decoding="async" alt="Warm brown balm, uncapped in a silver tube, with the cap lying beside it">
+            </picture>
+            <h3 class="card__title"><a href="product-cocoa-brown.html">Cocoa Brown</a></h3>
+            <p class="card__meta">Warm brown · Cocoa</p>
+            <p class="card__buy">
+              <data class="card__price" value="6.00">$6.00</data>
+              <button class="btn" type="button">Add to bag</button>
+            </p>
+          </li>
+
+          <li class="card">
+            <picture class="card__media">
+              <source type="image/webp" srcset="img/products/honey-tan-square-320.webp 320w, img/products/honey-tan-square-480.webp 480w, img/products/honey-tan-square-640.webp 640w, img/products/honey-tan-square-960.webp 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem">
+              <img class="card__img" src="img/products/honey-tan-square-640.jpg" srcset="img/products/honey-tan-square-320.jpg 320w, img/products/honey-tan-square-480.jpg 480w, img/products/honey-tan-square-640.jpg 640w, img/products/honey-tan-square-960.jpg 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem" width="640" height="640" loading="lazy" decoding="async" alt="Pale nude balm, uncapped in a silver tube, with the cap lying beside it">
+            </picture>
+            <h3 class="card__title"><a href="product-honey-tan.html">Honey Tan</a></h3>
+            <p class="card__meta">Soft nude · Vanilla honey</p>
+            <p class="card__buy">
+              <data class="card__price" value="6.00">$6.00</data>
+              <button class="btn" type="button">Add to bag</button>
+            </p>
+          </li>
+
+          <li class="card">
+            <picture class="card__media">
+              <source type="image/webp" srcset="img/products/berry-bloom-square-320.webp 320w, img/products/berry-bloom-square-480.webp 480w, img/products/berry-bloom-square-640.webp 640w, img/products/berry-bloom-square-960.webp 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem">
+              <img class="card__img" src="img/products/berry-bloom-square-640.jpg" srcset="img/products/berry-bloom-square-320.jpg 320w, img/products/berry-bloom-square-480.jpg 480w, img/products/berry-bloom-square-640.jpg 640w, img/products/berry-bloom-square-960.jpg 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem" width="640" height="640" loading="lazy" decoding="async" alt="Deep berry-red balm, uncapped in a silver tube, with the cap lying beside it">
+            </picture>
+            <h3 class="card__title"><a href="product-berry-bloom.html">Berry Bloom Tinted Balm with Shea</a></h3>
+            <p class="card__meta">Deep berry · Blackberry</p>
+            <p class="card__buy">
+              <data class="card__price" value="6.50">$6.50</data>
+              <button class="btn" type="button">Add to bag</button>
+            </p>
+          </li>
+
+          <li class="card">
+            <picture class="card__media">
+              <source type="image/webp" srcset="img/products/clear-square-320.webp 320w, img/products/clear-square-480.webp 480w, img/products/clear-square-640.webp 640w, img/products/clear-square-960.webp 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem">
+              <img class="card__img" src="img/products/clear-square-640.jpg" srcset="img/products/clear-square-320.jpg 320w, img/products/clear-square-480.jpg 480w, img/products/clear-square-640.jpg 640w, img/products/clear-square-960.jpg 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem" width="640" height="640" loading="lazy" decoding="async" alt="Pale, nearly colorless balm, uncapped in a silver tube, with the cap lying beside it">
+            </picture>
+            <h3 class="card__title"><a href="product-clear.html">Clear Balm</a></h3>
+            <p class="card__meta">No tint · Unscented</p>
+            <p class="card__buy">
+              <data class="card__price" value="5.00">$5.00</data>
+              <button class="btn" type="button">Add to bag</button>
+            </p>
+          </li>
+      </ul>
+    </section>
+
+    <!-- Seasonal teaser -->
+    <section class="theme-seasonal container section flow" aria-labelledby="halloween-heading">
+      <h2 id="halloween-heading">Halloween collection</h2>
+      <p class="measure">Three dark shades for October, back for a limited time.</p>
+      <ul class="row" role="list">
+        <li class="swatch swatch--black">Black</li>
+        <li class="swatch swatch--purple">Purple</li>
+        <li class="swatch swatch--blue">Blue</li>
+      </ul>
+      <p><a class="btn" href="halloween.html">Shop Halloween</a></p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer container">
+    <ul class="row" role="list">
+      <li><a href="about.html#credits">Image credits</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li>© 2026 Petal &amp; Balm</li>
+    </ul>
+  </footer>
+</body>
+</html>
