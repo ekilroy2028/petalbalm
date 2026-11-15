@@ -234,6 +234,7 @@ Checked on `test.html` and `shop.html` in Chrome on macOS, using DevTools respon
 ![Print preview of the Halloween section: black on white, colored swatches](screenshots/m3-11-print-seasonal.png)
  
 ![Product cards with dark outlines and dark detail text in high-contrast mode](screenshots/m3-12-contrast-more.png)
+
  
 ### Validation
  
