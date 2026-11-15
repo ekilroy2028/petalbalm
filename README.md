@@ -238,7 +238,7 @@ Checked on `test.html` and `shop.html` in Chrome on macOS, using DevTools respon
  
 ### Validation
  
-Both HTML pages and the stylesheet were run through the W3C validators after the final fixes. There are no HTML errors. The CSS errors and all the warnings are expected, for the reasons below.
+Both HTML pages and the stylesheet were run through W3C validators after the final fixes and again on November 15, 2026 (after all Module 4 changes) (Nu HTML Checker vnu 26.11.14). The results were the same both times: no HTML errors, the CSS errors and warnings are expected because of reasons below.
  
 | File | Validator | Errors | Warnings | Screenshot |
 | --- | --- | --- | --- | --- |
@@ -250,7 +250,7 @@ Both HTML pages and the stylesheet were run through the W3C validators after the
  
 **Fixed during validation:** test.html had a stray `<` before a comment (`<<!--`) on line 63, which the HTML checker reported as an error. It has been removed.
  
-**CSS errors:** both are for the container query: the `container` property on `.card-slot` and the `@container` rule. Both are valid CSS from the CSS Containment Module Level 3 and work in current Chrome, Firefox and Safari, but Jigsaw doesn't recognize them yet. I kept them because the card-slot layout depends on them (see section 2).
+**CSS errors:** both are for the container query: .card-slot’s container property (line 375) and @container rule (line 449). Both are valid CSS from Level 3 of the CSS Containment Module and work in current Chrome, Firefox and Safari but Jigsaw doesn’t recognise them yet. I kept them because card-slot layout depends on them (section 2): they put the product photo beside text when a card has room to do so (that’s how the featured Rose Petal card art direction works; section 9). Remove them and all errors go away but that layout breaks.
  
 **Fixed during validation (Module 4):** Jigsaw rejected `line-gap-override: 0%` in the two fallback `@font-face` rules ("0 is not a line-gap-override value"), although it is valid CSS. I removed the descriptor. It only affects text with `line-height: normal`, and this stylesheet sets an explicit line height on `body`, headings and card titles, so nothing changes on the page.
  
@@ -258,7 +258,7 @@ Both HTML pages and the stylesheet were run through the W3C validators after the
  
 ![W3C HTML validator result for test.html: no errors, four role="list" warnings](screenshots/11-html-validator.png)
  
-![W3C CSS validator result for styles.css: two container-query errors, three custom-property warnings](screenshots/12-css-validator.png)
+![W3C CSS validator result for styles.css: two container-query errors, four custom-property warnings](screenshots/12-css-validator.png)
  
 ![W3C HTML validator result for shop.html: no errors, three role="list" warnings](screenshots/13-shop-html-validator.png)
  
