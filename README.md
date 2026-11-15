@@ -457,6 +457,12 @@ Pages served from a local web server. Product images were scrolled into view so 
 | `m4-03-zoom-200.png` | shop.html at 200% browser zoom |
 | `m4-04-fonts-blocked.png` | DevTools: all seven font files blocked, page on fallback fonts |
 | `m4-05-alt-text.png` | Accessibility pane: the featured image's name comes from its alt text |
+| `m4-06-shop-360.png` | shop.html at 360px: square featured image, one column of cards |
+| `m4-07-shop-768.png` | shop.html at 768px: portrait featured image, two columns |
+| `m4-08-shop-768-featured.png` | Close-up of the featured card at 768px: 4:5 portrait beside the text |
+| `m4-09-shop-1200.png` | shop.html at 1200px: filters beside a three-column grid |
+| `m4-10-test-1200.png` | test.html at 1200px: swatches and product cards |
+| `m4-11-test-768.png` | test.html at 768px: narrow slot square, wide slot portrait |
  
 ![shop.html loading on a throttled connection, with every image box already at full size](screenshots/m4-01-slow-network.png)
  
@@ -467,6 +473,18 @@ Pages served from a local web server. Product images were scrolled into view so 
 ![DevTools Network panel: seven font files with the status blocked by DevTools](screenshots/m4-04-fonts-blocked.png)
  
 ![DevTools Accessibility pane: Name "Bright pink balm, uncapped in a silver tube…" from the alt attribute](screenshots/m4-05-alt-text.png)
+ 
+![shop.html at 360px: Rose Petal as a square above its text, then one column of six photographed product cards](screenshots/m4-06-shop-360.png)
+ 
+![shop.html at 768px: Rose Petal as a tall photo beside its text, product cards in two columns](screenshots/m4-07-shop-768.png)
+ 
+![Featured Rose Petal card at 768px: tall 4:5 photo on the left, name, description, price and button on the right](screenshots/m4-08-shop-768-featured.png)
+ 
+![shop.html at 1200px: filters in a column beside three columns of product cards](screenshots/m4-09-shop-1200.png)
+ 
+![test.html at 1200px: shade swatches and three product cards with photos](screenshots/m4-10-test-1200.png)
+ 
+![test.html at 768px: narrow slot with a square photo, wide slot with a tall photo beside the text](screenshots/m4-11-test-768.png)
  
 ## 13. Module 4 limitations and next steps
  
