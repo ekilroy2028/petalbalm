@@ -42,7 +42,7 @@
     <!-- Featured product: one card in a wide container (container query) -->
     <section class="container feature card-slot" aria-labelledby="featured-heading">
       <h2 id="featured-heading" class="visually-hidden">Featured balm</h2>
-      <section class="card" aria-labelledby="featured-title">
+      <article class="card" aria-labelledby="featured-title">
         <!-- Rose Petal has its own files (petal-rose-*). They are copies of the
             Petal Pink photo for now (README §13), so a real Rose Petal photo
             only needs new files, not new HTML. Art direction as in the wide
@@ -60,15 +60,16 @@
         <p class="card__meta">A sheer rose tint with rose petal oil and shea butter. Scented with rose.</p>
         <p class="card__buy">
           <data class="card__price" value="7.00">$7.00</data>
-          <button class="btn" type="button">Add to bag</button>
+          <button class="btn" type="button">Add to bag<span class="visually-hidden">: Rose Petal</span></button>
         </p>
-      </section>
+      </article>
     </section>
 
     <!-- Filters + product grid -->
     <section class="container section shop-layout" aria-labelledby="results-heading">
       <h2 id="results-heading">All balms (6)</h2>
-      <form class="filters" aria-label="Filter balms">
+      <form class="filters" aria-label="Filter balms" aria-describedby="filter-note">
+          <p class="filters__note" id="filter-note">Filtering is coming soon. All six balms are shown below.</p>
           <fieldset>
             <legend>Tint</legend>
             <label><input type="checkbox" name="tint" value="sheer"> Sheer</label>
@@ -93,7 +94,7 @@
             <p class="card__meta">Sheer pink · Strawberry</p>
             <p class="card__buy">
               <data class="card__price" value="6.00">$6.00</data>
-              <button class="btn" type="button">Add to bag</button>
+              <button class="btn" type="button">Add to bag<span class="visually-hidden">: Petal Pink</span></button>
             </p>
           </li>
 
@@ -106,7 +107,7 @@
             <p class="card__meta">Medium red · Cherry</p>
             <p class="card__buy">
               <data class="card__price" value="6.00">$6.00</data>
-              <button class="btn" type="button">Add to bag</button>
+              <button class="btn" type="button">Add to bag<span class="visually-hidden">: Cherry Red</span></button>
             </p>
           </li>
 
@@ -119,7 +120,7 @@
             <p class="card__meta">Warm brown · Cocoa</p>
             <p class="card__buy">
               <data class="card__price" value="6.00">$6.00</data>
-              <button class="btn" type="button">Add to bag</button>
+              <button class="btn" type="button">Add to bag<span class="visually-hidden">: Cocoa Brown</span></button>
             </p>
           </li>
 
@@ -132,7 +133,7 @@
             <p class="card__meta">Soft nude · Vanilla honey</p>
             <p class="card__buy">
               <data class="card__price" value="6.00">$6.00</data>
-              <button class="btn" type="button">Add to bag</button>
+              <button class="btn" type="button">Add to bag<span class="visually-hidden">: Honey Tan</span></button>
             </p>
           </li>
 
@@ -145,7 +146,7 @@
             <p class="card__meta">Deep berry · Blackberry</p>
             <p class="card__buy">
               <data class="card__price" value="6.50">$6.50</data>
-              <button class="btn" type="button">Add to bag</button>
+              <button class="btn" type="button">Add to bag<span class="visually-hidden">: Berry Bloom Tinted Balm with Shea</span></button>
             </p>
           </li>
 
@@ -158,7 +159,7 @@
             <p class="card__meta">No tint · Unscented</p>
             <p class="card__buy">
               <data class="card__price" value="5.00">$5.00</data>
-              <button class="btn" type="button">Add to bag</button>
+              <button class="btn" type="button">Add to bag<span class="visually-hidden">: Clear Balm</span></button>
             </p>
           </li>
       </ul>
