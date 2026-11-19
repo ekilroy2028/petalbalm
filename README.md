@@ -1,4 +1,4 @@
-# Petal & Balm — Responsive Layout System (Module 3) and Media & Typography (Module 4)
+# Petal & Balm — Responsive Layout System (Module 3), Media & Typography (Module 4) and Accessibility (Module 5)
  
 Websites selling different types of custom lipstick.
  
@@ -16,6 +16,7 @@ Websites selling different types of custom lipstick.
 | `img/products/` | Product photos in WebP and JPEG, square and portrait, at four widths (Module 4). |
 | `tools/export_images.py` | Turns a high-resolution photo into the files in `img/products/` (Module 4, section 9). |
 | `source/` | Original PSDs. Not linked from any page; add to `.gitignore` if the repository should stay small. |
+| `evidence/` | Module 5 test output: axe and scripted-check results before (`before.json`) and after (`after.json`) the fixes. |
 | `README.md` | These notes. |
  
 To view the pages, keep the HTML files next to the `css` and `img` folders and open them in a browser.
@@ -500,6 +501,218 @@ Pages served from a local web server. Product images were scrolled into view so 
 - `.theme-seasonal` doesn't set `--color-image-bg`, so a product card placed inside a seasonal section would keep the light lilac behind its image.
 - The shop filters are static for now; filtering the grid will need JavaScript in a later module.
 - The nav and footer link to pages (home, Halloween, about, where to buy, contact, product pages) that will be built in later modules, so those links don't work yet.
+
+---
+
+# Module 5 — Accessibility conformance
+
+Sections 14–20 cover accessibility testing, fixes and retesting. The target is WCAG 2.2 Level AA. Modules 3 and 4 are unchanged except where the remediation log (section 17) says so.
+
+## 14. Test scope
+
+Only two HTML files exist so far, but between them they hold every component the finished site will reuse. I tested three page types:
+
+| # | Page type | Tested on | Why it was chosen |
+| --- | --- | --- | --- |
+| 1 | **Product listing** (Shop; later Home and Halloween use the same grid) | `shop.html` | The page shoppers use most. It has the most repeated controls (7 cards, 7 buttons, 7 filter checkboxes), a featured card in a container-query slot, and the CSS-only menu. Repeated controls are where unclear names and tab order problems show up. |
+| 2 | **Contact / form page** (form, FAQ, comparison table) | `test.html` (body class `page-contact`) | Forms and tables are the most complex content on the site. Errors, required fields, the scrolling table and the FAQ disclosures only exist here until the contact and product pages are built. |
+| 3 | **Seasonal (Halloween) theme** | The `.theme-seasonal` sections on both pages | My planning package named the dark theme as the biggest risk (berry focus ring on plum, black swatch on plum). The Halloween page will put the class on `<body>`, so these sections stand in for that whole page. |
+
+**Not in scope yet:** product detail, About, Where to Buy and `thanks.html`. They aren't built. Section 19 lists what to check on them.
+
+## 15. How the testing was done
+
+| Kind | Tool / method | Conditions |
+| --- | --- | --- |
+| Automated | **axe-core 4.14.1** (WCAG 2.0/2.1/2.2 A + AA rules plus best practices) | Both pages at 1280px and 320px wide, before and after the fixes. |
+| Scripted manual checks | Real key presses and measurements in headless **Chromium 157** (Playwright) | Tab walk through every focus stop, recording the focus ring's style and its contrast against what is behind it. Reflow at 320px. Text resized to 200%. WCAG 1.4.12 text spacing. Forced colors. Reduced motion. Menu, skip link, FAQ, table and form operated from the keyboard. |
+| Accessibility tree | Chromium's computed accessibility tree (ARIA snapshot + DevTools Protocol) | Accessible names, roles, descriptions and states for the product cards, buttons, filters, form, table and FAQ. |
+| Contrast | Computed colors from the rendered page, WCAG luminance formula | Every text and non-text pair in both themes, including the hover and focus fills. |
+| By hand (Modules 3–4, still valid) | Chrome on macOS; Lighthouse; DevTools Accessibility pane | 200% browser zoom, keyboard focus in both themes, `prefers-contrast`, reduced motion (README section 6, checks 9–17, and section 12). |
+
+**Test setup and its limits:**
+
+- Pages were served from a local web server. Google Fonts can't be reached from the test environment, so the same DM Sans and Italiana files were loaded from `@fontsource`, as in Module 4.
+- Only the Berry Bloom photo set was available to the test environment, so it stood in for every product photo. That changes nothing being tested: no text sits on a photo, and alt text, sizes and layout come from the HTML, not the pixels.
+- 320 CSS px wide is what a 1280px window shows at 400% zoom, which is the WCAG 1.4.10 reflow test. Real browser zoom at 400% still needs to be done by hand (section 19).
+- axe can't decide whether names are *clear*, whether errors make sense, or whether anything happens when a control is used. Most of the findings below came from the scripted manual checks and the accessibility tree, not from axe.
+
+## 16. Results by area
+
+### Semantic structure
+
+| Check | shop.html | test.html |
+| --- | --- | --- |
+| `lang`, page `<title>` | `en`; "Shop lip balms – Petal & Balm" | `en`; "Pattern library – Petal & Balm" |
+| Landmarks | banner, navigation "Main", main, contentinfo; regions "Featured balm", "All balms (6)", "Halloween collection"; form "Filter balms" | banner, navigation, main, contentinfo; regions per demo slot, the table (named by its caption) and the FAQ |
+| Headings | One h1; h2 per section; h3 per product. No skipped levels. | One h1; h2 → h3 → h4 in the slot demos. No skipped levels. |
+| Links | Every link has text. Product name is the only link per card (A5). Logo link is named "Petal & Balm home" by its alt. | Same. Pattern-library "Shop online"/"Find a store" go to `#` on purpose. |
+| Buttons | Native `<button type="button">` throughout. **Before:** seven buttons all named "Add to bag" (finding 3). | Native buttons. Disabled button uses the `disabled` attribute, so it is skipped by Tab. |
+| Lists | `role="list"` restores list semantics on unstyled lists (Module 3). Accessibility tree confirms "list" for the grid, swatches and footer. | Same. |
+
+### Keyboard and focus
+
+- **Order:** Tab follows the reading order on both pages at 1280px and 320px: skip link → logo → nav (or Menu at 320px) → content → footer. On shop.html at 1280px the filters (left column) come before the product grid (right column), which matches what's on screen. 31 stops on shop.html, 30 on test.html.
+- **Skip link:** first stop on the page, visible when focused; after Enter, the next Tab lands on "Rose Petal", the first link inside `<main>`.
+- **Focus visible:** every stop showed a 3px solid outline. The lowest ring contrast measured was **7.25:1** (berry on blush card); nav 8.14:1; Halloween section **7.65:1** (lavender on plum). The Readiness 2 risk (berry ring on plum, about 2:1) is resolved: the seasonal block sets `--color-focus` to lavender.
+- **Focus fill:** focused buttons also change fill. Main theme: cream on dark plum-brown, 15.5:1. Halloween: plum on mist, 14.8:1.
+- **Menu (360px):** Tab reaches the hidden checkbox, its ring is drawn on the visible "Menu" label, Space opens the panel, and the next Tab goes to "Home". Closed, the links are `display: none`, so they aren't hidden Tab stops.
+- **FAQ:** Enter opens a `<summary>`, Space closes it (native `<details>`).
+- **Table:** the scroll region is a Tab stop; at 320px, Arrow Right scrolled it 187px.
+- **Traps:** none. Tab passed through every control and off the end of both pages.
+- **Focus not obscured (2.4.11):** there are no sticky headers or overlays, and every focused element was inside the viewport.
+
+### Zoom, reflow, text spacing and contrast
+
+| Check | Result |
+| --- | --- |
+| Reflow at 320px (= 400% of 1280px) | Pass on both pages. Page width 320, scroll width 320, so no sideways scrolling. Only the comparison table scrolls, inside its own box (tables are allowed to). (`m5-01`) |
+| Text at 200% (root font size 200%, 1280px) | Pass. No overflow. Because the breakpoints are in `em`, the nav still fits in one row at that width. (`m5-07`) |
+| Text spacing (1.4.12: line height 1.5, letter 0.12em, word 0.16em, paragraph 2em) | Pass at 320px and 1280px. No clipped text, no overlapping blocks inside cards, fields, swatches or the header, and no sideways scrolling. (`m5-02`) |
+| Text contrast, main theme | Body 15.5:1; muted on cream 6.9:1; muted on card 6.1:1; button 8.1:1; tag 8.1:1; error 7.5:1; footer 13.8:1. |
+| Text contrast, Halloween | Text 14.8:1; button 7.65:1; outline button 7.65:1. |
+| Non-text contrast (1.4.11) | Input borders 3.58:1. Swatch rings 15.5:1 (main) and 14.8:1 (Halloween). The black swatch's fill is 1.12:1 on plum, but its light ring (the Readiness 2 fix) gives a 14.8:1 edge, and the shade name is text. |
+| Reduced motion | With `reduce`, button transitions are 0s and smooth scroll is off; with `no-preference` they are 150ms and smooth. No animations on either page. |
+| Forced colors | **Before:** every swatch turned into the same empty circle (finding 4). **After:** real shade colors kept. (`m5-03`) |
+
+### Forms and tables
+
+- **Labels:** every field has a visible `<label for>`; required fields say "(required)" in the label and use `required`, so screen readers also say "required".
+- **Errors:** none show on load. After a field is edited and left wrong, `:user-invalid` shows a text message with a "!" marker and a red border, so the error isn't color alone. On an empty submit, the browser keeps the page, focuses Name and gives its own message ("Please fill out this field."). See finding 1 for how the messages were wired.
+- **Input purpose (1.3.5):** fixed in finding 2.
+- **Filters:** native `<fieldset>`/`<legend>` groups ("Tint", "Scent"), so each checkbox is announced with its group. See finding 7.
+- **Table:** `<caption>`, `scope="col"` and `scope="row"`. The accessibility tree reads row "Pink, Sheer pink, Strawberry, $6.00" with column headers. Responsive strategy: the table scrolls in a focusable, labelled region with the Shade column pinned.
+
+### Media, motion and alternatives
+
+- **Product photos:** informative alt describing what only the photo shows; the product name comes from the heading right after it (Module 4, section 11). All present and computed as the image name.
+- **Logo:** `<img src="logo.svg" alt="Petal & Balm home">`. Because it is an `<img>`, the `<title>` inside the SVG is ignored and the alt names the link destination, which is correct.
+- **Swatch circles:** CSS `::before`, so nothing is announced; the shade name is the text.
+- **Captions, transcripts, embed titles, fallback links:** not applicable. There is no audio, video or iframe on either page (rules for adding them later are in section 11).
+- **Motion:** only 150ms color transitions and smooth scrolling, both off under reduced motion.
+
+### Module 5 screenshots
+
+| File | What it shows |
+| --- | --- |
+| `m5-01-shop-320-reflow.png` | shop.html at 320px (400% equivalent): one column, no sideways scrolling |
+| `m5-02-test-320-text-spacing.png` | test.html at 320px with WCAG text-spacing overrides: nothing clipped |
+| `m5-03-forced-colors-before-after.png` | Swatches in forced colors: empty circles before, real shades after |
+| `m5-04-focus-seasonal.png` | Lavender focus ring and mist fill on a focused button in the Halloween section |
+| `m5-05-form-errors.png` | Email hint, and error messages with "!" marker and red border after editing |
+| `m5-06-shop-filters-note.png` | Filter note above the Tint and Scent groups at 1280px |
+| `m5-07-shop-text-200.png` | shop.html with text at 200%: nav still one row, no overflow |
+| `m5-08-menu-keyboard-360.png` | Menu opened with Space at 360px, focus ring on "Home" |
+
+![Swatches in forced colors mode: identical empty circles before the fix, real shade colors after](screenshots/m5-03-forced-colors-before-after.png)
+
+![Contact form: email hint under the label, error messages with an exclamation marker under Name and Email](screenshots/m5-05-form-errors.png)
+
+![Shop filters with the note "Filtering is coming soon" beside the product grid](screenshots/m5-06-shop-filters-note.png)
+
+## 17. Remediation log
+
+Priority: **High** = blocks or misleads assistive-technology users. **Medium** = harder to use, or a WCAG AA failure with a workaround. **Low** = clarity or best practice.
+
+| # | Issue | Evidence | Impact | Priority | Fix | Retest |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Form error messages were read before any error happened. | Accessibility tree, before: Name's description was "! Enter your name." on page load. A hidden element named in `aria-describedby` is still read. | A screen reader user hears "Name, required, exclamation, Enter your name" on an empty, untouched form and can't tell whether something is wrong. | **High** | Removed `aria-describedby` from the error messages. Added an always-visible hint for email ("Use the format name@example.com.") and linked that instead. Wrapped the "!" marker in `aria-hidden="true"`. New `.field__hint` style. | **Pass.** Name and Message have no description; Email's is the hint. Errors still appear after editing (`m5-05`). Chrome marks Email "invalid" for a bad address, but not an empty required field until submit, which is one reason a scripted fix is still listed in section 19. |
+| 2 | Name and email fields had no `autocomplete` (WCAG 1.3.5, AA). | Form check, before: `autocomplete: null` on both. | Autofill and assistive tools can't recognize the fields, so people with motor or memory disabilities type more. | Medium | Added `autocomplete="name"` and `autocomplete="email"`. | **Pass.** Both attributes present; axe passes on test.html went from 49 to 51 checks. |
+| 3 | Seven buttons on shop.html were all named "Add to bag". | Accessibility tree, before: 7 × "Add to bag", no description. | In a screen reader's buttons list, or from voice control, the buttons can't be told apart. | Medium | Added a visually hidden product name after the visible text: `Add to bag<span class="visually-hidden">: Petal Pink</span>`. The visible words come first, so voice control ("click Add to bag") still matches (2.5.3). | **Pass.** Chrome computes "Add to bag : Rose Petal", "Add to bag : Petal Pink", etc. Looks the same on screen (`m5-06`). |
+| 4 | Swatch colors disappeared in forced colors mode. | Forced-colors emulation, before: all 8 swatch fills computed as `rgb(255, 255, 255)`. | People using a Windows Contrast theme saw 8 identical empty circles. The name still said the shade, but the picture of the color was gone. Planned in Readiness 3 but never added. | Medium | `@media (forced-colors: active) { .swatch::before { forced-color-adjust: none; border-color: CanvasText; } }` in the components layer. | **Pass.** All 8 keep their real color, with a ring in the system text color (`m5-03`). |
+| 5 | Duplicate landmark names (axe `landmark-unique`, test.html). | axe, before: 1 violation. Two cards labelled "Petal Pink" were both `<section aria-labelledby>`, which makes each a "region" landmark; shop.html also had a "Rose Petal" region. | A screen reader landmark list shows repeated, meaningless regions, which makes landmark navigation harder. | Low | Stand-alone cards are now `<article class="card" aria-labelledby>`. An article is a self-contained item and not a landmark. No CSS change (`.card` styles the class). | **Pass.** axe: 0 violations on both pages at both widths. Landmarks no longer include card regions. |
+| 6 | test.html marked "Shop" as the current page. | Markup and accessibility tree: `aria-current="page"` on Shop while the page is the Pattern library. | Screen readers said "Shop, current page" and Shop was bold and underlined, which is wrong (1.3.1). | Low | Removed `aria-current` on test.html (no nav link matches this page). | **Pass.** No link is current on test.html; shop.html still marks Shop. |
+| 7 | Filter checkboxes did nothing, and nothing said so. | Space checked "Sheer"; visible cards stayed 6 → 6. | Users think filtering is broken, or that every product matches. | Medium | Visible note at the top of the form, also linked as the form's description: "Filtering is coming soon. All six balms are shown below." New `.filters__note` style. Real filtering needs JavaScript (later module). | **Pass** for honesty: the note appears in the tree and on screen (`m5-06`). The filters still don't filter (section 19). |
+| 8 | FAQ had no heading and was a nested `<aside>`. | Accessibility tree: complementary "Frequently asked questions" inside main; no heading. | Heading navigation skipped the FAQ, and a complementary landmark inside main confuses landmark navigation. | Low | `<section class="faq flow" aria-labelledby="faq-heading">` with `<h3 id="faq-heading">Frequently asked questions</h3>`. | **Pass.** Heading list includes it; axe clean. |
+| 9 | The Menu control is announced as a checkbox. | Accessibility tree at 360px: role "checkbox", name "Menu". | Screen readers say "Menu, checkbox, not checked" instead of "Menu, button, collapsed". It works, but it's an unexpected role, and the visible button looks the same open or closed. | Medium | **Not fixed.** The CSS-only toggle is a planning-package decision (no JavaScript). The proper fix is a `<button aria-expanded>` with a few lines of JS. | Still open (section 19). |
+| 10 | The table had two names: a visually hidden heading "Shade comparison (scrolls sideways)" and the caption "Compare everyday shades". | Accessibility tree: region "Shade comparison (scrolls sideways)" > heading > table "Compare everyday shades". Found when checking against the W3C Tables Tutorial (section 20). | Screen reader users heard two different names for one table. The hidden heading added an extra entry to the headings list that sighted users never see. | Low | Removed the hidden `<h3>`. The scroll region is now labelled by the caption: `aria-labelledby="compare-caption"` on the wrapper and `id="compare-caption"` on `<caption>`. | **Pass.** Region and table are both "Compare everyday shades"; still a Tab stop with an 8.14:1 ring; axe 0 violations. |
+
+## 18. Accessibility tree sample and its limits
+
+**Sampled:** one product card and the featured card on shop.html, the filter form, and the contact form, table and FAQ on test.html, all after the fixes.
+
+```
+- listitem:
+  - img "Bright pink balm, uncapped in a silver tube, with the cap lying beside it"
+  - heading "Petal Pink" [level=3]:
+    - link "Petal Pink"
+  - paragraph: Sheer pink · Strawberry
+  - paragraph:
+    - text: $6.00
+    - button "Add to bag : Petal Pink"
+```
+
+```
+- textbox "Name (required)"            required
+- textbox "Email (required)"           required, description "Use the format name@example.com."
+- textbox "Message (required)"         required
+- group "Tint": checkbox "Sheer", "Medium", "Deep", "No tint"
+- region "Frequently asked questions" > heading level 3 > 2 disclosure groups
+```
+
+**What this confirms:** the names, roles, states and descriptions that a screen reader gets from Chrome; reading order inside a card; that the image is read before the product name (normal for this card pattern, and the alt doesn't repeat the name).
+
+**What it doesn't confirm:**
+
+- How a real screen reader *speaks* this. For example, whether VoiceOver reads the "·" as "middle dot", or how much of the card it reads in one swipe.
+- Whether errors are announced when they appear. They aren't live regions, so I expect they are only read when the user moves to them.
+- Other browser and screen reader pairs (Safari + VoiceOver, Firefox + NVDA).
+
+A VoiceOver pass on shop.html and the form is the first item in section 19.
+
+## 19. Conformance summary
+
+**Tested:** shop.html and test.html (product listing, contact/form components, Halloween theme) at 320px and 1280px, against WCAG 2.2 AA, with axe, scripted keyboard/zoom/spacing/contrast checks and an accessibility-tree sample.
+
+**Appears to conform** (on what was tested): page titles and language; landmarks and heading order; link, image and button names; keyboard access with no traps, a working skip link and a logical order; visible focus of 7.25:1 or better in both themes; reflow at 320px; 200% text; text spacing; text and non-text contrast in both themes, including hover, focus, error and current-page states (the disabled button is exempt); form labels, required states and input purpose; table caption and header scope; reduced motion; forced colors.
+
+**Fixed in this module:** 9 of 10 findings (section 17). axe went from 1 violation to 0. Files changed: `shop.html`, `test.html`, `css/styles.css` (three additions, all marked "Module 5").
+
+**Still limited:**
+
+- The Menu control is announced as a checkbox (finding 9).
+- Custom error messages aren't announced when they appear; screen reader users rely on the browser's own message on submit.
+- "Add to bag" and the filters don't do anything yet (JavaScript is a later module).
+- **Content accuracy:** photos show bullet lipsticks but the copy says lip balm; Rose Petal uses the Petal Pink photo; Petal Pink's alt says "bright pink" while its tint is "sheer pink"; test.html still has "Pink balm"/"Red balm" linking to `product-pink.html` (Module 4, section 13).
+- `method="get"` puts names and emails in the URL (Readiness 4). It's not an accessibility failure, but it's still a privacy issue.
+
+**Check again before final release:**
+
+1. VoiceOver (Safari, macOS): shop.html product grid and test.html form. Record what is spoken for one card, one Add to bag button, an error, and the Menu control.
+2. Keyboard pass by hand on the **published** site in Chrome and Firefox, including the open menu.
+3. Real browser zoom at 400% (responsive mode off) on both pages.
+4. WAVE on the published pages, as a second automated checker (Readiness 4 planned WAVE + axe).
+5. Re-run the W3C Nu HTML Checker: the markup changed in this module.
+6. Every new page: product detail (gallery thumbnails' link names, sticky info column at 200%, breadcrumb `aria-current`), Halloween with the theme on `<body>`, Where to Buy (store list as text), About (`#credits`), and `thanks.html`.
+7. Windows Contrast themes on a real Windows machine (only emulated here).
+
+## 20. Checked against this week's resources
+
+I used this week's six readings as checklists for the two pages. I didn't add these links to the website itself: Petal & Balm's visitors are shopping for lip balm, and a list of developer tutorials would be off-topic for them. They are recorded here as the sources behind the decisions. The text is my own summary; nothing is copied from MDN (CC BY-SA) or W3C.
+
+| Resource | What I checked | Result |
+| --- | --- | --- |
+| [MDN: Structuring documents](https://developer.mozilla.org/docs/Learn/HTML/Introduction_to_HTML/Document_and_website_structure) (formerly "Document and website structure") | One `<header>`, `<nav>`, `<main>` and `<footer>` per page; `<nav>` holds only the main links (footer links stay outside it); `<section>` used for themed groups with headings; `<article>` for self-contained items. | Pass. This is what led to using `<article>` for stand-alone cards (finding 5) and a headed `<section>` instead of `<aside>` for the FAQ (finding 8). |
+| [MDN: WAI-ARIA basics](https://developer.mozilla.org/en-US/docs/Learn/Accessibility/WAI-ARIA_basics) | Every ARIA attribute on both pages, asking "could native HTML do this?" Kept: `role="list"` (restores list semantics Safari drops), `aria-label="Main"` on nav, `aria-labelledby` on sections, `aria-current`, `aria-describedby` for the email hint and the filter note, `aria-hidden` on the "!" marker. | Removed one unnecessary piece: the hidden table heading, now that the caption names the region (finding 10). Native elements do the rest: `<button>`, `<details>`, `<fieldset>`/`<legend>`, `<label>`, `required`. The Menu checkbox is the one place where native HTML without script gives the wrong role (finding 9). |
+| [MDN: Keyboard accessible](https://developer.mozilla.org/en-US/docs/Web/Accessibility/Understanding_WCAG/Keyboard) | Everything clickable also works from the keyboard; no custom click handlers; focus order and visibility. | Pass (section 16). All controls are native, so Enter/Space work without extra code. One note: the table wrapper is a Tab stop even on wide screens where it doesn't scroll. Making that conditional needs script, so it stays. |
+| [W3C WAI: Easy Checks](https://www.w3.org/WAI/test-evaluate/easy-checks/) | Page title, image text alternatives, headings, contrast, text resize, keyboard access and visible focus, forms (labels, required fields, errors), multimedia, basic structure. | All pass on both pages (sections 16 and 19). Multimedia: not applicable, none on these pages. |
+| [W3C WAI: Forms Tutorial](https://www.w3.org/WAI/tutorials/forms/) | Labels, grouping (`fieldset`/`legend` on the filters), instructions (the email format hint), validation (`required`, `type="email"`, `:user-invalid` messages), notifications, multi-page forms. | Labels, grouping and instructions pass (findings 1 and 2 fixed). **Still to do:** a success notification (`thanks.html` doesn't exist yet), and an announced error summary on submit, which needs script. Multi-page forms: not applicable. |
+| [W3C WAI: Tables Tutorial](https://www.w3.org/WAI/tutorials/tables/) | Caption, `<th>` for headers, `scope="col"`/`scope="row"` for a two-header table, no layout tables. | Pass. Found that the table had a second, hidden name competing with its caption, and fixed it (finding 10). |
+ 
+## 7. AI disclosure
+ 
+**Tool:** Claude (Anthropic), used during this assignment.
+ 
+- **Purpose:** to review my finished CSS and test page against the rubric, find bugs, suggest fixes, and help proofread these notes.
+- **Output considered:**
+  - Suggested code fixes, explanatory comments about the repeated token names.
+  - A first review that found the unclosed layer, the unused seasonal tokens, and the error-color contrast failure.
+  - A second review that found the misplaced block in the `states` layer, which broke the menu and dropped the utilities layer.
+  - A third review that compared the Module 3 stylesheet with this README, found that the breakpoints and browser checks still described the older px version, and rechecked the contrast ratios from the hex values.
+- **What I changed or decided:** I decided to have `.theme-seasonal` reuse the main token names instead of separate `--color-ts-*` names, and asked for comments explaining that anything outside the seasonal section uses the regular colors.
+- **Verification:** 
+I opened `test.html` and `shop.html` in Chrome and Firefox and ran every check in section 6, and recorded the results myself. Along the way I found and fixed several places where the stylesheet was not linked correctly. I re-ran both W3C validators on the final files.
+### Module 4
  
 ## 7. AI disclosure
  
