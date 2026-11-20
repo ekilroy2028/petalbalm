@@ -725,8 +725,8 @@ I opened `test.html` and `shop.html` in Chrome and Firefox and ran every check i
   - A second review that found the misplaced block in the `states` layer, which broke the menu and dropped the utilities layer.
   - A third review that compared the Module 3 stylesheet with this README, found that the breakpoints and browser checks still described the older px version, and rechecked the contrast ratios from the hex values.
 - **What I changed or decided:** I decided to have `.theme-seasonal` reuse the main token names instead of separate `--color-ts-*` names, and asked for comments explaining that anything outside the seasonal section uses the regular colors.
-- **Verification:** 
-I opened `test.html` and `shop.html` in Chrome and Firefox and ran every check in section 6, and recorded the results myself. Along the way I found and fixed several places where the stylesheet was not linked correctly. I re-ran both W3C validators on the final files.
+- **Verification:** I opened `test.html` and `shop.html` in Chrome and Firefox and ran every check in section 6, and recorded the results myself. Along the way I found and fixed several places where the stylesheet was not linked correctly. I re-ran both W3C validators on the final files.
+
 ### Module 4
  
 **Tool:** Claude (Anthropic).
@@ -743,3 +743,18 @@ I opened `test.html` and `shop.html` in Chrome and Firefox and ran every check i
 - **Other AI use:** the flower graphic in the temporary header logo (`img/logo.svg`) was generated with Claude (Anthropic). It is a placeholder and will be replaced by the final brand logo.
 - **What I changed or decided:** I recolored the Unsplash photo in Photoshop to make each shade (pink, red, tan, cocoa, berry, clear, blue, black and purple). I decided to use the Petal Pink photo as a placeholder for Rose Petal and made the `petal-rose` copies myself, kept my existing favicon, and kept the AI-made logo as a temporary placeholder. I made the CSS and HTML fixes in my own files line by line, and kept Claude's suggested alt text after checking that it describes what each photo shows.
 - **Verification:** I ran the W3C validators on `styles.css`, `shop.html` and `test.html` until they showed only the expected results, checked both pages in Chrome, and ran Lighthouse and the four manual checks (slow network, 200% zoom, blocked fonts, alt text) myself on the published site, recording what I saw.
+
+### Module 5
+
+**Tool:** Claude (Anthropic).
+
+- **Purpose:** to run the automated and scripted accessibility checks, find problems, suggest fixes, draft sections 14–20, and check the pages against the six course readings.
+- **Output considered:**
+  - The contrast ratios for my Readiness 2 palette. Claude flagged the berry focus ring on plum (1.96:1) and the black swatch on plum (1.25:1). Both were already fixed in my Module 3 tokens, and this module confirmed it.
+  - Test scripts (Playwright + axe-core) that ran in Claude's environment: axe at two widths, a Tab walk measuring each focus ring, reflow at 320px, 200% text, text spacing, forced colors, reduced motion, and an accessibility-tree sample. The raw results are `evidence/before.json` and `evidence/after.json`. The scripts aren't in the repository because they depend on Claude's test setup.
+  - Findings 1–10 and the code changes for 1–8 and 10 in `shop.html`, `test.html` and `styles.css`.
+  - Screenshots `m5-01` to `m5-08`.
+  - Drafts of sections 14–20.
+- **Limits of the AI testing:** it ran in headless Chromium only, with stand-in photos (Berry Bloom for every product) and fonts from `@fontsource` instead of Google. Forced colors and reduced motion were emulated, not set in an operating system. No real screen reader was used. Section 19 lists the checks I still need to do myself.
+- **What I changed or decided:** I kept the fixes for findings 1–8 and 10 as suggested and applied them to my own `shop.html`, `test.html` and `styles.css`. I accepted leaving the Menu as a checkbox (finding 9) until JavaScript is added in a later module. I also updated the card comment in `styles.css` myself, so it says a stand-alone card is an `<article>`, not a `<section>`. I decided not to link this week's readings from the website itself, because they don't belong on a shop page, and cited them in section 20 instead.
+- **Verification:** After making the changes, I had Claude double-check to make sure that the code still flows well. line by line. That caught a paste error that had duplicated the product cards in `test.html`, and two fixes I had missed (the `<article>` cards and the table label). 
