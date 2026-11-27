@@ -1,0 +1,69 @@
+{
+    "shop.html": {
+        "title": "Shop lip balms – Petal & Balm",
+        "title_len": 29,
+        "meta": {
+            "viewport": "width=device-width, initial-scale=1",
+            "description": "Small-batch lip balms in six shades, from sheer pink to no tint. Made with shea butter and plant oils. $5–$7 each.",
+            "author": "Elizabeth Kilroy",
+            "theme-color": "#FFF8F0",
+            "twitter:card": "summary"
+    },
+        "description_len": 114,
+        "canonical": "https://ekilroy2028.github.io/petalbalm/shop.html",
+        "opengraph": [
+            {
+            "og:site_name": "Petal & Balm",
+            "og:title": "Shop lip balms – Petal & Balm",
+            "og:description": "Small-batch lip balms in six shades, from sheer pink to no tint. Made with shea butter and plant oils.",
+            "og:url": "https://ekilroy2028.github.io/petalbalm/shop.html",
+            "og:image": "https://ekilroy2028.github.io/petalbalm/img/products/petal-pink-square-960.jpg",
+            "og:image:type": "image/jpeg",
+            "og:image:width": "960",
+            "og:image:height": "960",
+            "og:image:alt": "Bright pink balm, uncapped in a silver tube, with the cap lying beside it",
+            "og:locale": "en_US",
+            "@type": "website",
+            "@context": {
+            "og": "http://ogp.me/ns#"
+            }
+        }
+    ],
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+        "Organization",
+        "BreadcrumbList",
+        "Product",
+        "ItemList"
+    ],
+        "products": [
+    [
+        "Rose Petal",
+        "7.00"
+    ],
+    [
+        "Petal Pink",
+        "6.00"
+    ],
+    [
+        "Cherry Red",
+        "6.00"
+    ],
+    [
+        "Cocoa Brown",
+        "6.00"
+    ],
+    [
+        "Honey Tan",
+        "6.00"
+    ],
+    [
+        "Berry Bloom Tinted Balm with Shea",
+        "6.50"
+    ],
+    [
+        "Clear Balm",
+        "5.00"
+    ]
+    ],
+    
