@@ -1,4 +1,4 @@
-# Petal & Balm — Responsive Layout System (Module 3), Media & Typography (Module 4) and Accessibility (Module 5), 
+# Petal & Balm — Responsive Layout System (Module 3), Media & Typography (Module 4), Accessibility (Module 5) and Discoverability (Module 6)
  
 Websites selling different types of custom lipstick.
  
@@ -16,7 +16,8 @@ Websites selling different types of custom lipstick.
 | `img/products/` | Product photos in WebP and JPEG, square and portrait, at four widths (Module 4). |
 | `tools/export_images.py` | Turns a high-resolution photo into the files in `img/products/` (Module 4, section 9). |
 | `source/` | Original PSDs. Not linked from any page; add to `.gitignore` if the repository should stay small. |
-| `evidence/` | Module 5 test output: axe and scripted-check results before (`before.json`) and after (`after.json`) the fixes. |
+| `evidence/` | Module 5 test output: axe and scripted-check results before (`before.json`) and after (`after.json`) the fixes. Module 6: `metadata-check.json`, the metadata, headings, links and images a crawler reads from each page (section 28). |
+| `sitemap.xml` | Module 6: the pages that should be indexed (section 24). |
 | `README.md` | These notes. |
  
 To view the pages, keep the HTML files next to the `css` and `img` folders and open them in a browser.
@@ -698,6 +699,210 @@ I used this week's six readings as checklists for the two pages. I didn't add th
 | [W3C WAI: Easy Checks](https://www.w3.org/WAI/test-evaluate/easy-checks/) | Page title, image text alternatives, headings, contrast, text resize, keyboard access and visible focus, forms (labels, required fields, errors), multimedia, basic structure. | All pass on both pages (sections 16 and 19). Multimedia: not applicable, none on these pages. |
 | [W3C WAI: Forms Tutorial](https://www.w3.org/WAI/tutorials/forms/) | Labels, grouping (`fieldset`/`legend` on the filters), instructions (the email format hint), validation (`required`, `type="email"`, `:user-invalid` messages), notifications, multi-page forms. | Labels, grouping and instructions pass (findings 1 and 2 fixed). **Still to do:** a success notification (`thanks.html` doesn't exist yet), and an announced error summary on submit, which needs script. Multi-page forms: not applicable. |
 | [W3C WAI: Tables Tutorial](https://www.w3.org/WAI/tutorials/tables/) | Caption, `<th>` for headers, `scope="col"`/`scope="row"` for a two-header table, no layout tables. | Pass. Found that the table had a second, hidden name competing with its caption, and fixed it (finding 10). |
+
+---
+ 
+# Module 6 — Discoverability and structured content
+ 
+Sections 21–30 are the discoverability package: one section for each required part (part 10, the AI disclosure, is in section 7). They build on the Module 5 evidence: the same headings, link names and alt text that help screen reader users also give search engines and share previews a clear, machine-readable outline of each page. No visible content and no CSS changed. Everything new is in each page's `<head>`, plus one new file, `sitemap.xml`.
+ 
+## 21. Metadata inventory (part 1)
+ 
+### Built pages
+ 
+| | `shop.html` | `test.html` |
+| --- | --- | --- |
+| **Page purpose** | The store's product listing: every balm with its shade, scent and price, plus a featured balm and a Halloween teaser. | Internal pattern library: every component in both themes, for width, focus and print checks. Not for shoppers. |
+| **User task** | Compare shades, scents and prices, pick a balm, and open its product page or add it to the bag. | (Developer/tester) check that every component looks and works right before it's used on a real page. |
+| **Title** | "Shop lip balms – Petal & Balm" (29 characters) | "Pattern library – Petal & Balm" (30) |
+| **Meta description** | "Small-batch lip balms in six shades, from sheer pink to no tint. Made with shea butter and plant oils. $5–$7 each." (114) | "Petal & Balm pattern library: every component in the main and seasonal themes, used for width, focus and print checks." (118) |
+| **Primary heading (h1)** | "Shop lip balms" | "Pattern library" |
+| **Canonical decision** | **Yes, now:** `https://ekilroy2028.github.io/petalbalm/shop.html` | **No, on purpose:** the page is `noindex`, and a canonical on a page that asks not to be indexed sends mixed signals |
+| **Robots** | none (default: index, follow) | `noindex` |
+| **Social / structured data** | Open Graph + card (section 25); `CollectionPage` JSON-LD (section 26) | none, on purpose (section 26) |
+ 
+Other `<head>` items, already there or added this module: `lang="en"`, `charset`, `viewport`, `author`, favicons (Module 4), and `theme-color` `#FFF8F0` (cream, the same as `--color-bg`; a meta tag can't read a CSS variable, so update it by hand if the color changes).
+ 
+### Planned pages (not built yet)
+ 
+These are linked from the nav and footer already, so their metadata is planned now to keep titles unique:
+ 
+| Page | Purpose / user task | Planned title | Canonical | h1 |
+| --- | --- | --- | --- | --- |
+| `index.html` | Introduce the brand; get to the shop | "Petal & Balm – Small-batch lip balms" | Yes | Brand headline |
+| `product-*.html` (7) | Decide on one balm and buy it | "[Product name] lip balm – Petal & Balm" | Yes, one per product | Product name |
+| `halloween.html` | Browse the three seasonal shades | "Halloween lip balms – Petal & Balm" | Yes | "Halloween collection" |
+| `about.html` | Learn who makes the balms; image credits | "About – Petal & Balm" | Yes | "About Petal & Balm" |
+| `where-to-buy.html` | Find a store | "Where to buy – Petal & Balm" | Yes | "Where to buy" |
+| `contact.html` | Ask a question | "Contact – Petal & Balm" | Yes | "Contact us" |
+| `thanks.html` | Confirm the message was sent | "Message sent – Petal & Balm" | No: `noindex`, since it's a form result | "Thank you" |
+ 
+## 22. Titles and descriptions (part 2)
+ 
+- **Unique:** the two built titles are different and so are the two descriptions; every planned title in section 21 is different too. Pattern: page first, brand last, so the useful words show in a narrow tab or search result.
+- **Based on visible content:** the shop description restates the page intro ("Small-batch balms in six shades, from a sheer pink to no tint at all … shea butter and plant oils"), and its "$5–$7" is the lowest and highest price on the cards. The test page description restates its intro paragraph. Nothing is in the metadata that a visitor can't see on the page.
+- **Length:** titles 29–30 characters and descriptions 114–118 characters, short enough that they usually aren't cut off in search results.
+- **No meta keywords:** not added, because Google ignores them (section 29).
+- **Known content mismatch, carried into the metadata on purpose:** the page says "six shades" but shows seven balms (Rose Petal plus the six in the grid), and the photos show bullet lipsticks while the copy says lip balm (Modules 4–5). The description repeats the page as it is. When the page copy is fixed, the description, `og:description` and JSON-LD should change with it.
+## 23. Semantic headings and crawlable links (part 3)
+ 
+### Heading outlines (from the source, section 28)
+ 
+```
+shop.html                                  test.html
+h1 Shop lip balms                          h1 Pattern library
+  h2 Featured balm (visually hidden)         h2 Shade swatches
+    h3 Rose Petal                            h2 Product cards
+  h2 All balms (6)                             h3 Pink balm · Red balm · Cocoa Brown
+    h3 Petal Pink · Cherry Red ·             h2 Card in different containers
+       Cocoa Brown · Honey Tan ·               h3 Narrow slot > h4 Petal Pink
+       Berry Bloom… · Clear Balm               h3 Wide slot > h4 Petal Pink
+  h2 Halloween collection                    h2 Buttons · Comparison table
+                                             h2 Contact form and FAQ > h3 FAQ
+                                             h2 Seasonal theme (currently Halloween)
+```
+ 
+- One h1 per page, and it matches the title's first words. No skipped levels on either page (checked by script).
+- Every product name is an h3 that contains the product link, so a screen reader's heading list (Module 5) and a crawler both get the list of products.
+- The visually hidden "Featured balm" h2 is real text in the HTML, so it's in the outline for both. It's a label for the section, not hidden keywords.
+### Links
+ 
+| Check | shop.html | test.html |
+| --- | --- | --- |
+| Links found | 18 | 19 |
+| All are `<a href>` (no JavaScript links, no `onclick`) | Yes | Yes |
+| Every link has text (the logo's comes from its alt, "Petal & Balm home") | Yes | Yes |
+| Link text says where it goes | Yes: product names, page names, "Shop Halloween", "Image credits" | Yes, except 4 pattern-library demo buttons that go to `#` on purpose |
+| Links to pages that exist now | `shop.html` (nav), `#main` (skip link) | `shop.html`, `#main` |
+| Links to pages not built yet | 13: `index`, `halloween`, `about` (+ `#credits`), `where-to-buy`, `contact`, 7 product pages | 10, including `product-pink.html` and `product-red.html` |
+ 
+**Discovery now:** a crawler that reaches `shop.html` will find every planned page through these links, but today they return 404. That's a known gap until the pages are built, not a markup problem. `test.html` isn't linked from `shop.html`, which suits a `noindex` test page.
+ 
+**To fix:** test.html's "Pink balm"/"Red balm" cards link to `product-pink.html`/`product-red.html`, while shop.html uses `product-petal-pink.html`/`product-cherry-red.html` (Module 4, section 13). One product should have one URL, so change test.html to match shop.html.
+ 
+## 24. Canonical, robots and sitemap (part 4)
+ 
+| Item | Now | After publication of more pages | Not at all | Reasoning |
+| --- | --- | --- | --- | --- |
+| **Canonical** on shop.html | ✔ added | keep | | Gives the one official URL, so a future filtered version (`?tint=sheer`) or a copy isn't treated as a separate page. Absolute URL, matches `og:url`. |
+| **Canonical** on test.html | | | ✔ | `noindex` page; nothing to consolidate. |
+| **Canonical** on new pages | | ✔ one per page | | Each page canonicalizes to itself (section 21). |
+| **`noindex`** on test.html | ✔ (already there) | keep | | Internal page; it shouldn't show in search. |
+| **`noindex`** on thanks.html | | ✔ | | A form result has nothing to find. |
+| **`robots.txt`** | | | ✔ while the site is a GitHub Pages project site | Google: the file must be at the root of the site host, not in a subdirectory, and if you can't reach the root you should use meta tags instead (see sources). This site lives at `/petalbalm/`, so a `robots.txt` in this repo would be ignored. `noindex` does the job. **Reconsider** if the site moves to its own domain. |
+| **`sitemap.xml`** | ✔ added: lists `shop.html` | add each new page as it's published | | Only indexable, finished pages. test.html is left out because it's `noindex`. Can be submitted in Google Search Console after publication, since there's no root `robots.txt` to point to it. |
+| **Search Console** | | ✔ | | Verify the site and submit the sitemap. Needed before any claim about indexing (section 29). |
+ 
+## 25. Social metadata (part 5)
+ 
+Shareable page: `shop.html`.
+ 
+| Tag | Value | Note |
+| --- | --- | --- |
+| `og:title` | Shop lip balms – Petal & Balm | Same as `<title>`. |
+| `og:description` | Description without the price range | Share previews are shorter. |
+| `og:url` | `https://ekilroy2028.github.io/petalbalm/shop.html` | Same as the canonical. |
+| `og:type` | `website` | A listing page, not one product. |
+| `og:image` | `…/img/products/petal-pink-square-960.jpg` | Absolute URL; JPEG because some share scrapers don't read WebP. |
+| `og:image:type`, `:width`, `:height` | `image/jpeg`, 960, 960 | The real size of that file. |
+| `og:image:alt` | Same alt as the photo on the page | The preview image gets a text alternative too (Module 5). |
+| `og:site_name`, `og:locale` | Petal & Balm, `en_US` | Prices are in USD. |
+| `twitter:card` | `summary` | X reads the `og:` tags for the rest. `summary` (square) fits a square photo; `summary_large_image` would crop it to 2:1. |
+ 
+**Image choice:** Petal Pink, not Rose Petal, because the Rose Petal files are copies of the Petal Pink photo (section 13). A preview showing "Rose Petal" would picture the wrong product. **After publication:** a 1200×630 share image (logo + several shades) would fill wide previews better.
+ 
+## 26. Structured data (part 6)
+ 
+### What's on shop.html, and why only that
+ 
+One JSON-LD block: a `CollectionPage` with the page's name, description (from the visible intro), URL, language, and its publisher (`Organization` "Petal & Balm" with the logo).
+ 
+**Why there is no `Product` markup yet.** The first draft of this module marked up all seven balms as `Product` with prices. I took it out after checking Google's documentation:
+ 
+1. Google's product snippet guide says product rich results only support pages about a single product, and recommends putting markup on product pages rather than on pages that list products. shop.html is a listing page.
+2. Google's general guidelines say not to mark up content readers can't see, and that structured data must truly represent the page. The product pages the markup would point to don't exist yet (section 23).
+3. A product snippet needs `name` plus one of `offers`, `review` or `aggregateRating`. The balms have real prices, so `offers` is possible, but there is no stock system, no ratings and no reviews. I won't invent `availability`, ratings or reviews.
+**Why no `BreadcrumbList` or `Organization` URL.** There's no visible breadcrumb on the page, and the home page (`index.html`) isn't built, so both would point to things a visitor can't see or reach.
+ 
+**Plan:** each `product-*.html` gets one `Product` with `name`, `description`, `image` (absolute URL), `brand`, and an `Offer` with `price` and `priceCurrency: "USD"`, matching the visible price. Add `availability` only once there's real stock information. The home page gets `Organization` (and `WebSite`); Where to Buy gets `Store` with the addresses shown as text.
+ 
+### Why nothing on test.html
+ 
+It's a `noindex` demo page with placeholder product names ("Pink balm"). Google's guidelines say not to block structured-data pages with `noindex`, so markup there could never be used, and it would describe products under the wrong names.
+ 
+## 27. Image discoverability (part 7)
+ 
+All product images are served from `img/products/` in WebP with a JPEG fallback, at 320–960px (Module 4). Every `<img>` has `width`/`height` and alt text (checked by script, section 28).
+ 
+| Image (JPEG fallback shown) | Filename meaning | Alt decision | Surrounding text / context | Dimensions | Page relevance |
+| --- | --- | --- | --- | --- | --- |
+| `petal-rose-square-640.jpg` / `petal-rose-portrait-*.jpg` (featured, shop) | Product + crop. **Placeholder:** copy of the Petal Pink photo | Informative; describes the photo actually shown, not the product name | h3 "Rose Petal", the description line, the price | 640×640 (square), 640×800 (portrait source) | High: the largest image on first view (`fetchpriority="high"`) |
+| `petal-pink-square-*.jpg` | Product + crop + width | "Bright pink balm, uncapped in a silver tube…" | h3 "Petal Pink", "Sheer pink · Strawberry", $6.00 | 640×640 | High: also the `og:image` (960×960) |
+| `cherry-red-`, `cocoa-brown-`, `honey-tan-`, `berry-bloom-`, `clear-square-*.jpg` | Product + crop + width | Informative, one per shade ("Red balm…", "Warm brown balm…", "Pale nude balm…", "Deep berry-red balm…", "Pale, nearly colorless balm…") | Each card's h3, tint · scent line, price | 640×640 | High: the photo is how a shopper sees the shade |
+| `logo.svg` | Brand logo | Functional: "Petal & Balm home" (it's the home link) | Header, every page | 563×95 | Brand; also the `publisher` logo in JSON-LD |
+| Swatches | CSS only, no file | None needed; the shade name is visible text | | | Not discoverable as images, which is correct for decoration |
+ 
+**Notes:**
+ 
+- The product name comes from the h3 right after each photo, so the alt describes the photo instead of repeating the name. Search engines read the alt *and* the nearby heading and text, so both are covered without repeating keywords.
+- Filenames use the product's slug, with words separated by hyphens. One mismatch: the featured files are `petal-rose-*` while the product is "Rose Petal" (`product-rose-petal.html`). When the real Rose Petal photo is exported, name the files `rose-petal-*` and update the six `srcset` lines.
+- test.html has the same images; it's `noindex`, so they don't count toward image discovery.
+- **Content check (Module 4):** the photos show bullet lipsticks, the copy says lip balm. An image result for "lip balm" that shows a lipstick would mislead people, so this should be fixed before launch.
+## 28. Validation evidence (part 8)
+ 
+### Source inspection
+ 
+| # | What | How | Result |
+| --- | --- | --- | --- |
+| 26 | `<head>` of both pages | View Page Source (Chrome: Cmd + Option + U) on the published pages | _to fill in_. Expect, on shop.html: title, description, canonical, theme-color, 11 `og:` tags, `twitter:card`, one JSON-LD block. On test.html: title, description, `robots` `noindex`, theme-color. (`m6-01`, `m6-02`) |
+| 27 | Metadata, headings, links and images as a crawler reads them | Scripted: `extruct` (an open-source library that reads Open Graph and JSON-LD the way SEO tools do) plus Python's HTML parser, on the final files | **Pass.** One title, description and h1 per page; no heading skips; 18 and 19 links, all `<a href>` with text; 8 and 6 images, all with alt and dimensions; shop.html: canonical = `og:url`, 11 `og:` properties, one valid `CollectionPage` block; test.html: `noindex`, no canonical, no OG, no JSON-LD. Raw output: `evidence/metadata-check.json`. |
+| 28 | JSON-LD parses | Same script (Python's JSON parser) | **Pass.** One syntax error would make crawlers drop the whole block. |
+| 29 | Sitemap well-formed | Python XML parser | **Pass.** One `<loc>`, in the sitemaps.org namespace. |
+ 
+### Official validators (run on the published URLs)
+ 
+| # | Check | Tool | Expected | Result |
+| --- | --- | --- | --- | --- |
+| 30 | HTML | [W3C Nu HTML Checker](https://validator.w3.org/nu/), shop.html and test.html | 0 errors; the same `role="list"` warnings as before (3 and 4) | _to fill in_ (`m6-03`, `m6-04`) |
+| 31 | Structured data | [Schema Markup Validator](https://validator.schema.org/) (schema.org's official validator), shop.html | `CollectionPage` with `Organization` publisher detected; 0 errors, 0 warnings | _to fill in_ (`m6-05`) |
+| 32 | Google | [Rich Results Test](https://search.google.com/test/rich-results), shop.html | Page crawled; **"No items detected"** or no rich result types. That's expected: `CollectionPage` isn't a rich result type, and Product markup waits for product pages (section 26). | _to fill in_ (`m6-06`) |
+| 33 | Share preview | [opengraph.xyz](https://www.opengraph.xyz/) or LinkedIn Post Inspector, shop.html | Title, description and the pink balm photo; no missing-tag warnings | _to fill in_ (`m6-07`) |
+| 34 | Lighthouse SEO | DevTools → Lighthouse → SEO, mobile, Incognito | No "Document does not have a meta description" audit failure. Record the score; it was 91 in Module 4. | _to fill in_ (`m6-08`) |
+| 35 | Sitemap live | Open `…/petalbalm/sitemap.xml` | XML with one `<loc>` | _to fill in_ |
+ 
+**Local HTML check:** an older bundled copy of the Nu checker found no errors in any new `<head>` line. It also flagged `width`/`height` on `<source>` and `fetchpriority`, which are valid in current HTML and which the current checker passed in Modules 4–5. Row 30 is the official result.
+ 
+## 29. Ranking-claim limits (part 9)
+ 
+Claims this project does **not** make, and why:
+ 
+| # | Claim I won't make | Why it's unsupported or outside my evidence |
+| --- | --- | --- |
+| 1 | "The meta description (or any metadata here) will improve the shop page's Google ranking." | Google says it uses the description for snippets sometimes but not for ranking. I have no ranking data at all. |
+| 2 | "The structured data will give the page rich results / star ratings / price snippets." | Google doesn't guarantee structured data will show in results even when it validates. And `CollectionPage` isn't a rich result type. |
+| 3 | "The page is indexed and will appear for searches like 'lip balm'." | The site isn't verified in Search Console, so I have no indexing or impressions data. Most linked pages return 404 today. |
+| 4 | "A higher Lighthouse SEO score means better rankings." | Lighthouse checks a short list of technical basics on one page load; it doesn't measure where a page ranks. |
+| 5 | "Structured data raises click-through by X%." | Google's intro to structured data quotes case studies from other, much larger sites. Those numbers don't transfer to a two-page student site with no traffic. |
+ 
+What I *can* say from the evidence: the pages give accurate, machine-readable titles, descriptions, headings, links, alt text and share metadata that match what visitors see, and the official validators accept them (section 28, once filled in).
+ 
+## 30. Module 6 limitations and next steps
+ 
+- **Build the linked pages.** 13 links on shop.html are 404 today. Each new page needs its title and description from section 21, a canonical, a sitemap `<url>`, and its JSON-LD (section 26).
+- **Product pages:** single `Product` + `Offer` JSON-LD; `availability` only with real stock data.
+- **Fix the content mismatches** (six vs seven balms; lipstick photos vs "lip balm" copy), then update the description, `og:description` and JSON-LD to match.
+- **Unify product URLs** between test.html and shop.html (section 23).
+- **Share image:** a 1200×630 `og:image`, then `summary_large_image`.
+- **Rose Petal photo:** export as `rose-petal-*` and update the alt text.
+- **Seasonal page:** its own `theme-color` (for example `#2A1530`).
+- **Search Console:** verify the site and submit `sitemap.xml`. Only then can indexing be discussed.
+### Sources
+ 
+- Google Search Central, [Product snippet structured data](https://developers.google.com/search/docs/appearance/structured-data/product-snippet): single-product pages; required `name` + `offers`/`review`/`aggregateRating`.
+- Google Search Central, [General structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies): mark up only visible content; no guarantee of rich results; don't use structured data on `noindex` pages.
+- Google Search Central, [How to write and submit a robots.txt file](https://developers.google.com/crawling/docs/robots-txt/create-robots-txt): file must be at the site root; use meta tags if you can't reach it.
+- Google Search Central blog, [Google does not use the keywords meta tag in web ranking](https://developers.google.com/search/blog/2009/09/google-does-not-use-keywords-meta-tag): also says the description tag isn't used for ranking.
+- Google Search Central, [Introduction to structured data](https://developers.google.com/structured-data/): source of the click-through case studies in claim 5.
  
 ## 7. AI disclosure
  
@@ -765,8 +970,7 @@ I opened `test.html` and `shop.html` in Chrome and Firefox and ran every check i
  
 - **Purpose:** add the page metadata, check pages against Module 6 requirements and draft sections 21–30.
 - **Output considered:**
-  - The `<head>` additions in `shop.html` and `test.html` (description, canonical, theme-color, Open Graph/card tags,    
-  JSON-LD) and `sitemap.xml`.
+  -   - The `<head>` additions in `shop.html` and `test.html` (description, canonical, theme-color, Open Graph/card tags, JSON-LD) and `sitemap.xml`.
   - A first draft that put `Product` markup for all seven balms on shop.html. When checked against Google's product snippet guide (single-product pages only), it was replaced with a `CollectionPage` block (section 26).
   - The decision not to add `robots.txt` on a GitHub Pages project site, checked against Google's robots.txt documentation.
   - A Python inspection script (`extruct` + Python's HTML, JSON and XML parsers) and its output, `evidence/metadata-check.json`. The script isn't in the repository because it depends on Claude's test setup.
