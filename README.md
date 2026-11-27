@@ -1,4 +1,4 @@
-# Petal & Balm — Responsive Layout System (Module 3), Media & Typography (Module 4) and Accessibility (Module 5)
+# Petal & Balm — Responsive Layout System (Module 3), Media & Typography (Module 4) and Accessibility (Module 5), 
  
 Websites selling different types of custom lipstick.
  
@@ -758,3 +758,20 @@ I opened `test.html` and `shop.html` in Chrome and Firefox and ran every check i
 - **Limits of the AI testing:** it ran in headless Chromium only, with stand-in photos (Berry Bloom for every product) and fonts from `@fontsource` instead of Google. Forced colors and reduced motion were emulated, not set in an operating system. No real screen reader was used. Section 19 lists the checks I still need to do myself.
 - **What I changed or decided:** I kept the fixes for findings 1–8 and 10 as suggested and applied them to my own `shop.html`, `test.html` and `styles.css`. I accepted leaving the Menu as a checkbox (finding 9) until JavaScript is added in a later module. I also updated the card comment in `styles.css` myself, so it says a stand-alone card is an `<article>`, not a `<section>`. I decided not to link this week's readings from the website itself, because they don't belong on a shop page, and cited them in section 20 instead.
 - **Verification:** After making the changes, I had Claude double-check to make sure that the code still flows well. line by line. That caught a paste error that had duplicated the product cards in `test.html`, and two fixes I had missed (the `<article>` cards and the table label). 
+
+### Module 6
+ 
+**Tool:** Claude (Anthropic).
+ 
+- **Purpose:** add the page metadata, check pages against Module 6 requirements and draft sections 21–30.
+- **Output considered:**
+  - The `<head>` additions in `shop.html` and `test.html` (description, canonical, theme-color, Open Graph/card tags,    
+  JSON-LD) and `sitemap.xml`.
+  - A first draft that put `Product` markup for all seven balms on shop.html. When checked against Google's product snippet guide (single-product pages only), it was replaced with a `CollectionPage` block (section 26).
+  - The decision not to add `robots.txt` on a GitHub Pages project site, checked against Google's robots.txt documentation.
+  - A Python inspection script (`extruct` + Python's HTML, JSON and XML parsers) and its output, `evidence/metadata-check.json`. The script isn't in the repository because it depends on Claude's test setup.
+  - The list of ranking claims not to make (section 29), with Google sources.
+  - Drafts of sections 21–30, and removing a duplicated copy of the Module 3 disclosure in this section.
+- **Limits of the AI testing:** it ran on local copies of files not the published site. The official validators (rows 26 and 30–35) need live URL and are mine to run; the local HTML check used an older Nu checker.
+- **What I changed or decided:** _to fill in. For example: I pasted the `<head>` changes into my own files; my first paste was missing the meta description and the Cherry Red entry, which the check caught; I agreed to drop the Product markup until the product pages exist._
+- **Verification:** _to fill in after running rows 26 and 30–35 on the published site._

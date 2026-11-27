@@ -66,4 +66,25 @@
         "5.00"
     ]
     ],
-    
+        "all_products_visible": true,
+    "og_url_matches_canonical": true
+        },
+    "test.html": {
+        "title": "Pattern library – Petal & Balm",
+        "title_len": 30,
+        "meta": {
+            "viewport": "width=device-width, initial-scale=1",
+            "description": "Petal & Balm pattern library: every component in the main and seasonal themes, used for width, focus and print checks.",
+            "author": "Elizabeth Kilroy",
+            "robots": "noindex",
+            "theme-color": "#FFF8F0"
+        },
+    "description_len": 118,
+    "canonical": null,
+    "opengraph": [],
+    "jsonld_blocks": 0
+    },
+    "sitemap.xml": [
+    "https://ekilroy2028.github.io/petalbalm/shop.html"
+    ]
+}
