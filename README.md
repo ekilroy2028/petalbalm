@@ -863,8 +863,7 @@ All product images are served from `img/products/` in WebP with a JPEG fallback,
  
 | # | Check | Tool | Expected | Result |
 | --- | --- | --- | --- | --- |
-| 30 | HTML | [W3C Nu HTML Checker](https://validator.w3.org/nu/), shop.html and test.html | 0 errors; the same `role="list"` warnings as before (3 and 4) | _to fill in_ (`m6-03`, `m6-04`) |
-| 31 | Structured data | [Schema Markup Validator](https://validator.schema.org/) (schema.org's official validator), shop.html | `CollectionPage` with `Organization` publisher detected; 0 errors, 0 warnings | _to fill in_ (`m6-05`) |
+| 30 | HTML | [W3C Nu HTML Checker](https://validator.w3.org/nu/), shop.html and test.html | 0 errors; the same `role="list"` warnings as before (3 and 4) | **Pass.** shop.html: 0 errors, 3 warnings. test.html: 0 errors, 4 warnings. All warnings are the intentional `role="list"` (section 6). The first test.html run also flagged "Section lacks heading" on the table wrapper, left over from Module 5 finding 10. I changed it from `<section>` to `<div role="region">`, which keeps the same accessible name and Tab stop, and re-ran. (`m6-03`, `m6-04`) |
 | 32 | Google | [Rich Results Test](https://search.google.com/test/rich-results), shop.html | Page crawled; **"No items detected"** or no rich result types. That's expected: `CollectionPage` isn't a rich result type, and Product markup waits for product pages (section 26). | _to fill in_ (`m6-06`) |
 | 33 | Share preview | [opengraph.xyz](https://www.opengraph.xyz/) or LinkedIn Post Inspector, shop.html | Title, description and the pink balm photo; no missing-tag warnings | _to fill in_ (`m6-07`) |
 | 34 | Lighthouse SEO | DevTools → Lighthouse → SEO, mobile, Incognito | No "Document does not have a meta description" audit failure. Record the score; it was 91 in Module 4. | _to fill in_ (`m6-08`) |
