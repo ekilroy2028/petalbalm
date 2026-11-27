@@ -4,7 +4,8 @@ Websites selling different types of custom lipstick.
  
 - **Author:** Elizabeth Kilroy
 - **Repository:** https://github.com/ekilroy2028/petalbalm
-- **Published preview:** https://ekilroy2028.github.io/petalbalm/test.html
+- **Published preview:** https://ekilroy2028.github.io/petalbalm/shop.html
+                        https://ekilroy2028.github.io/petalbalm/test.html
  
 ## Files
  
@@ -867,7 +868,7 @@ All product images are served from `img/products/` in WebP with a JPEG fallback,
 | 31 | Structured data | [Schema Markup Validator](https://validator.schema.org/) (schema.org's official validator), shop.html | `CollectionPage` with `Organization` publisher detected; 0 errors, 0 warnings | **Pass.** `CollectionPage` with `Organization` publisher detected; 0 errors, 0 warnings. The first run showed a JSON-LD syntax error: a duplicate `<script type="application/ld+json">` line was left over from replacing the old block. I removed it, pushed, and re-ran. (`m6-05`) |
 | 32 | Google | [Rich Results Test](https://search.google.com/test/rich-results), shop.html | Page crawled; **"No items detected"** or no rich result types | **Pass (as expected).** Google crawled the page; no rich result items detected. That's correct: `CollectionPage` isn't a rich result type, and Product markup is waiting for the single-product pages (section 26). (`m6-06`) |
 | 33 | Share preview | [opengraph.xyz](https://www.opengraph.xyz/), shop.html | Title, description and the pink balm photo; no missing-tag warnings | **Pass, with one known limitation.** Preview shows the title, site and photo; 10 tags passed, none missing. Flagged: (1) image aspect ratio, since the 960×960 square is cropped to about 1.91:1 on Facebook/LinkedIn, cutting off the top of the balm, which is the reason a 1200×630 share image is listed in sections 25 and 30; (2) `summary` card instead of `summary_large_image`, kept on purpose (section 25); (3) "no headline on the image", which is marketing advice, not a metadata requirement. (`m6-07`) |
-| 34 | Lighthouse SEO | DevTools → Lighthouse → SEO, mobile, Incognito | No "Document does not have a meta description" audit failure. Record the score; it was 91 in Module 4. | _to fill in_ (`m6-08`) |
+| 34 | Lighthouse SEO | DevTools → Lighthouse → SEO, mobile, Incognito, shop.html | No "Document does not have a meta description" audit failure; score recorded (was 91 in Module 4) | **Pass.** SEO score 100 (Module 4: 91). The meta description audit now passes. This is a check of technical basics on one page load, not a ranking measure (section 29). (`m6-08`) |
 | 35 | Sitemap live | Open `https://ekilroy2028.github.io/petalbalm/sitemap.xml` | XML with one `<loc>` | **Pass.** Chrome shows the XML tree with one `<url>`: `<loc>` = the shop.html URL, `<lastmod>` 2026-11-27. The first try returned 404 because of a file-name problem in the repo; fixed, pushed, and re-checked after GitHub Pages rebuilt. (`m6-09`) |
  
 **Local HTML check:** an older bundled copy of the Nu checker found no errors in any new `<head>` line. It also flagged `width`/`height` on `<source>` and `fetchpriority`, which are valid in current HTML and which the current checker passed in Modules 4–5. Row 30 is the official result.
