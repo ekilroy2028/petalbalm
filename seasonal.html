@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pattern library – Petal &amp; Balm</title>
+        <!-- Public shop page: indexable, with social tags and structured data.
+        Add a canonical link once the live URL is final. -->
+    <meta name="description" content="Petal &amp; Balm pattern library: every component in the main and seasonal themes, used for width, focus and print checks.">
+    <meta name="author" content="Elizabeth Kilroy">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#FFF8F0">
+    <link rel="stylesheet" href="css/background.css">
+    <!-- Brand fonts: Italiana (decorative) + DM Sans (readable), self-hosted
+        from /fonts. The @font-face rules are in styles.css. -->
+    <link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <script type="application/ld+json"></script>
+    {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Pattern library",
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "item": { "@type": "Product", "name": "Midnight Black", "description": "Black-tinted lip balm, black cherry scent.", "brand": { "@type": "Brand", "name": "Petal & Balm" }, "offers": { "@type": "Offer", "price": "6.00", "priceCurrency": "USD" } } },
+            { "@type": "ListItem", "position": 2, "item": { "@type": "Product", "name": "Potion Purple", "description": "Sheer purple lip balm, grape scent.", "brand": { "@type": "Brand", "name": "Petal & Balm" }, "offers": { "@type": "Offer", "price": "6.00", "priceCurrency": "USD" } } },
+            { "@type": "ListItem", "position": 3, "item": { "@type": "Product", "name": "Moonlit Blue", "description": "Sheer blue lip balm, blueberry scent.", "brand": { "@type": "Brand", "name": "Petal & Balm" }, "offers": { "@type": "Offer", "price": "6.00", "priceCurrency": "USD" } } }
+        ]
+    }
+    </script>
+</head>
+<body class="page-halloween theme-seasonal">
+    <a class="skip-link" href="#main">Skip to main content</a>
+<!-- Navigation -->
+    <header class="container site-header">
+        <a class="logo" href="index.html"><img src="img/logo.svg" alt="Petal &amp; Balm home" width="563" height="95"></a>
+        <input class="menu-toggle visually-hidden" type="checkbox" id="menu-toggle">
+        <label class="menu-button" for="menu-toggle">Menu</label>
+        <nav class="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="halloween.html">Halloween</a>
+        <a href="about.html">About</a>
+        <a href="where-to-buy.html">Where to Buy</a>
+        <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="container section flow">
+        <h1>Halloween Collection</h1>
+        <p class="measure">Three limited-edition shades for the spooky season. Same silver tube and smooth balm as our everyday range, in darker, moodier colours.</p>
+        <p class="row">
+            <a class="btn" href="#collection">Shop the collection</a>
+            <a class="btn btn--outline" href="where-to-buy.html">Find a store</a>
+        </p>
+    </section>
+
+        <!-- Product cards -->
+    <section class="container section flow" id="collection" aria-labelledby="collection-heading">
+        <h2 id="collection-heading">The shades</h2>
+        <ul class="grid" role="list">
+        <li class="card">
+            <img class="card__img" src="img/products/midnight-black.svg" width="640" height="640" alt="Illustration of a black balm, uncapped in a silver tube, with the cap lying beside it">
+            <p class="card__tag">Limited edition</p>
+            <h3 class="card__title">Midnight Black</h3>
+            <p class="card__meta">Black tint · Black cherry</p>
+            <p class="card__buy">
+            <data class="card__price" value="6.00">$6.00</data>
+            <button class="btn" type="button">Add to bag<span class="visually-hidden">: Midnight Black</span></button>
+            </p>
+        </li>
+        <li class="card">
+            <img class="card__img" src="img/products/potion-purple.svg" width="640" height="640" alt="Illustration of a purple balm, uncapped in a silver tube, with the cap lying beside it">
+            <p class="card__tag">Limited edition</p>
+            <h3 class="card__title">Potion Purple</h3>
+            <p class="card__meta">Sheer purple · Grape</p>
+            <p class="card__buy">
+            <data class="card__price" value="6.00">$6.00</data>
+            <button class="btn" type="button">Add to bag<span class="visually-hidden">: Potion Purple</span></button>
+            </p>
+        </li>
+        <li class="card">
+            <img class="card__img" src="img/products/moonlit-blue.svg" width="640" height="640" loading="lazy" decoding="async" alt="Illustration of a blue balm, uncapped in a silver tube, with the cap lying beside it">
+            <p class="card__tag">Limited edition</p>
+            <h3 class="card__title">Moonlit Blue</h3>
+            <p class="card__meta">Sheer blue · Blueberry</p>
+            <p class="card__buy">
+            <data class="card__price" value="6.00">$6.00</data>
+            <button class="btn" type="button">Add to bag<span class="visually-hidden">: Moonlit Blue</span></button>
+            </p>
+        </li>
+        </ul>
+    </section>
+
+        <!-- Comparison table -->
+    <section class="container section flow">
+    <h2>Compare Halloween shades</h2>
+    <div class="table-wrap" role="region" tabindex="0" aria-labelledby="halloween-caption">
+        <table class="compare-table">
+        <caption id="halloween-caption">Halloween shades at a glance</caption>
+        <thead>
+            <tr><th scope="col">Shade</th><th scope="col">Tint</th><th scope="col">Scent</th><th scope="col">Price</th></tr>
+        </thead>
+        <tbody>
+            <tr><th scope="row">Midnight Black</th><td>Black</td><td>Black cherry</td><td>$6.00</td></tr>
+            <tr><th scope="row">Potion Purple</th><td>Sheer purple</td><td>Grape</td><td>$6.00</td></tr>
+            <tr><th scope="row">Moonlit Blue</th><td>Sheer blue</td><td>Blueberry</td><td>$6.00</td></tr>
+        </tbody>
+        </table>
+    </div>
+    </section>
+
+        <!-- FAQ -->
+    <section class="container section flow" aria-labelledby="halloween-faq">
+    <h2 id="halloween-faq">Halloween questions</h2>
+    <details><summary>How long is the collection available?</summary><p>It is a seasonal, limited-edition range, sold while stock lasts.</p></details>
+    <details><summary>Can I buy these in stores?</summary><p>See <a href="where-to-buy.html">Where to Buy</a> for stockists, or <a href="contact.html">contact us</a> to ask about a store near you.</p></details>
+    </section>
+</main>
+    <!-- Footer -->
+    <footer class="site-footer container">
+        <ul class="row" role="list">
+            <li><a href="about.html#credits">Image credits</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li>© 2026 Petal &amp; Balm</li>
+        </ul>
+    </footer>
+</body>
+</html>
