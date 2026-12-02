@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <g fill="#D96C8A" fill-opacity=".09">
+    <path d="M28 12c8 8 8 20 0 28-8-8-8-20 0-28z" transform="rotate(-25 28 26)"/>
+    <path d="M88 66c7 7 7 18 0 25-7-7-7-18 0-25z" transform="rotate(35 88 78)"/>
+  </g>
+  <g fill="#B5835A" fill-opacity=".08">
+    <path d="M86 14c5 5 5 12 0 17-5-5-5-12 0-17z" transform="rotate(60 86 22)"/>
+    <path d="M24 80c5 5 5 12 0 17-5-5-5-12 0-17z" transform="rotate(-50 24 88)"/>
+  </g>
+</svg>
