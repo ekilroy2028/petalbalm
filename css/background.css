@@ -34,6 +34,32 @@ body {
     background-image: url("../img/bg-halloween.svg");
     background-size: 120px 120px;
 }
+
+    /* Seasonal page (body.theme-seasonal): brand burgundy text on the cream
+    background, so headings and body copy stay readable. #7F2047 on
+    #FFF8F0 is about 10:1 contrast (WCAG AA needs 4.5:1).
+    Only the whole-page theme is affected; the seasonal section in the
+    pattern library keeps its own colours. */
+    :root {
+    --brand-burgundy: #7F2047;
+    }
+
+body.theme-seasonal :is(h1, h2, h3, h4, p, li, a, summary, caption, th, td,
+  .card__title, .card__meta, .card__price):not(.btn, .btn *, .card__tag) {
+    color: var(--brand-burgundy);
+}
+
+/* Comparison table: the first column sits on a dark background,
+   so its text is white there. */
+body.theme-seasonal .compare-table tr > :first-child {
+    color: #FFFFFF;
+}
+
+body.theme-seasonal .btn--outline {
+    color: var(--brand-burgundy);
+    border-color: var(--brand-burgundy);
+}
+
 @media print {
     body,
     .theme-seasonal { background: none; }
