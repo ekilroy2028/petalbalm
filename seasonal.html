@@ -52,87 +52,94 @@
     </header>
 
     <main id="main">
-    <!-- Intro -->
-    <section class="container section flow">
-        <h1>Seasonal collection</h1>
-        <p class="measure">Limited-edition shades that change with every season. Same silver tube and smooth balm as our everyday range, in colours made for right now.</p>
-        <p class="row">
-            <a class="btn" href="#collection">Shop the collection</a>
-            <a class="btn btn--outline" href="where-to-buy.html">Find a store</a>
-        </p>
-    </section>
+        <!-- Intro -->
+        <section class="container section home-hero">
+            <div class="home-hero__text flow">
+            <p class="home-hero__eyebrow">Limited edition</p>
+            <h1>Seasonal collection</h1>
+            <p class="measure">Limited-edition shades that change with every season. Same silver tube and smooth balm as our everyday range, in colours made for right now.</p>
+            <p class="row">
+                <a class="btn" href="#collection">Shop the collection</a>
+                <a class="btn btn--outline" href="where-to-buy.html">Find a store</a>
+            </p>
+            </div>
+            <picture class="home-hero__media">
+            <source type="image/webp" srcset="img/products/potion-purple-square-320.webp 320w, img/products/potion-purple-square-480.webp 480w, img/products/potion-purple-square-640.webp 640w, img/products/potion-purple-square-960.webp 960w" sizes="(width < 40em) min(calc(100vw - 4rem), 20rem), 20rem">
+            <img src="img/products/potion-purple-square-640.jpg" srcset="img/products/potion-purple-square-320.jpg 320w, img/products/potion-purple-square-480.jpg 480w, img/products/potion-purple-square-640.jpg 640w, img/products/potion-purple-square-960.jpg 960w" sizes="(width < 40em) min(calc(100vw - 4rem), 20rem), 20rem" width="640" height="640" fetchpriority="high" decoding="async" alt="Potion Purple balm, uncapped in a silver tube, with the cap lying beside it">
+            </picture>
+        </section>
 
-    <!-- Product cards -->
-    <section class="container section flow" id="collection" aria-labelledby="collection-heading">
-        <h2 id="collection-heading">The shades</h2>
-        <ul class="grid" role="list">
+        <!-- Product cards -->
+        <section class="container section flow" id="collection" aria-labelledby="collection-heading">
+            <h2 id="collection-heading">The shades</h2>
+            <ul class="grid" role="list">
             <li class="card">
-            <picture class="card__media">
+                <picture class="card__media">
                 <source type="image/webp" srcset="img/products/midnight-black-square-320.webp 320w, img/products/midnight-black-square-480.webp 480w, img/products/midnight-black-square-640.webp 640w, img/products/midnight-black-square-960.webp 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem">
                 <img class="card__img" src="img/products/midnight-black-square-640.jpg" srcset="img/products/midnight-black-square-320.jpg 320w, img/products/midnight-black-square-480.jpg 480w, img/products/midnight-black-square-640.jpg 640w, img/products/midnight-black-square-960.jpg 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem" width="640" height="640" loading="lazy" decoding="async" alt="Black balm, uncapped in a silver tube, with the cap lying beside it">
-            </picture>
-            <p class="card__tag">Limited edition</p>
-            <h3 class="card__title">Midnight Black</h3>
-            <p class="card__meta">Black tint · Black cherry</p>
-            <p class="card__buy">
+                </picture>
+                <p class="card__tag">Limited edition</p>
+                <h3 class="card__title">Midnight Black</h3>
+                <p class="card__meta">Black tint · Black cherry</p>
+                <p class="card__buy">
                 <data class="card__price" value="6.00">$6.00</data>
-                <button class="btn" type="button">Add to bag<span class="visually-hidden">: Midnight Black</span></button>
-            </p>
-        </li>
-        <li class="card">
+                <a class="btn" href="bag.html">Add to bag<span class="visually-hidden">: Midnight Black</span></a>
+                </p>
+            </li>
+            <li class="card">
                 <picture class="card__media">
-                    <source type="image/webp" srcset="img/products/potion-purple-square-320.webp 320w, img/products/potion-purple-square-480.webp 480w, img/products/potion-purple-square-640.webp 640w, img/products/potion-purple-square-960.webp 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem">
-                    <img class="card__img" src="img/products/potion-purple-square-640.jpg" srcset="img/products/potion-purple-square-320.jpg 320w, img/products/potion-purple-square-480.jpg 480w, img/products/potion-purple-square-640.jpg 640w, img/products/potion-purple-square-960.jpg 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem" width="640" height="640" loading="lazy" decoding="async" alt="Dusky purple balm, uncapped in a silver tube, with the cap lying beside it">
+                <source type="image/webp" srcset="img/products/potion-purple-square-320.webp 320w, img/products/potion-purple-square-480.webp 480w, img/products/potion-purple-square-640.webp 640w, img/products/potion-purple-square-960.webp 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem">
+                <img class="card__img" src="img/products/potion-purple-square-640.jpg" srcset="img/products/potion-purple-square-320.jpg 320w, img/products/potion-purple-square-480.jpg 480w, img/products/potion-purple-square-640.jpg 640w, img/products/potion-purple-square-960.jpg 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem" width="640" height="640" loading="lazy" decoding="async" alt="Dusky purple balm, uncapped in a silver tube, with the cap lying beside it">
                 </picture>
                 <p class="card__tag">Limited edition</p>
                 <h3 class="card__title">Potion Purple</h3>
                 <p class="card__meta">Dusky purple · Grape</p>
                 <p class="card__buy">
-                    <data class="card__price" value="6.00">$6.00</data>
-                    <button class="btn" type="button">Add to bag<span class="visually-hidden">: Potion Purple</span></button>
+                <data class="card__price" value="6.00">$6.00</data>
+                <a class="btn" href="bag.html">Add to bag<span class="visually-hidden">: Potion Purple</span></a>
                 </p>
-                </li>
-                <li class="card">
+            </li>
+            <li class="card">
                 <picture class="card__media">
-                    <source type="image/webp" srcset="img/products/moonlit-blue-square-320.webp 320w, img/products/moonlit-blue-square-480.webp 480w, img/products/moonlit-blue-square-640.webp 640w, img/products/moonlit-blue-square-960.webp 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem">
-                    <img class="card__img" src="img/products/moonlit-blue-square-640.jpg" srcset="img/products/moonlit-blue-square-320.jpg 320w, img/products/moonlit-blue-square-480.jpg 480w, img/products/moonlit-blue-square-640.jpg 640w, img/products/moonlit-blue-square-960.jpg 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem" width="640" height="640" loading="lazy" decoding="async" alt="Bright blue balm, uncapped in a silver tube, with the cap lying beside it">
+                <source type="image/webp" srcset="img/products/moonlit-blue-square-320.webp 320w, img/products/moonlit-blue-square-480.webp 480w, img/products/moonlit-blue-square-640.webp 640w, img/products/moonlit-blue-square-960.webp 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem">
+                <img class="card__img" src="img/products/moonlit-blue-square-640.jpg" srcset="img/products/moonlit-blue-square-320.jpg 320w, img/products/moonlit-blue-square-480.jpg 480w, img/products/moonlit-blue-square-640.jpg 640w, img/products/moonlit-blue-square-960.jpg 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem" width="640" height="640" loading="lazy" decoding="async" alt="Bright blue balm, uncapped in a silver tube, with the cap lying beside it">
                 </picture>
                 <p class="card__tag">Limited edition</p>
                 <h3 class="card__title">Moonlit Blue</h3>
                 <p class="card__meta">Bright blue · Blueberry</p>
                 <p class="card__buy">
-                    <data class="card__price" value="6.00">$6.00</data>
-                    <button class="btn" type="button">Add to bag<span class="visually-hidden">: Moonlit Blue</span></button>
+                <data class="card__price" value="6.00">$6.00</data>
+                <a class="btn" href="bag.html">Add to bag<span class="visually-hidden">: Moonlit Blue</span></a>
                 </p>
             </li>
-        </ul>
-    </section>
+            </ul>
+        </section>
 
-    <!-- Comparison table -->
-    <section class="container section flow">
-    <h2>Compare Halloween shades</h2>
-    <div class="table-wrap" role="region" tabindex="0" aria-labelledby="halloween-caption">
-        <table class="compare-table">
-        <caption id="halloween-caption">Halloween shades at a glance</caption>
-        <thead>
-            <tr><th scope="col">Shade</th><th scope="col">Tint</th><th scope="col">Scent</th><th scope="col">Price</th></tr>
-        </thead>
-        <tbody>
-            <tr><th scope="row">Midnight Black</th><td>Black</td><td>Black cherry</td><td>$6.00</td></tr>
-            <tr><th scope="row">Potion Purple</th><td>Sheer purple</td><td>Grape</td><td>$6.00</td></tr>
-            <tr><th scope="row">Moonlit Blue</th><td>Sheer blue</td><td>Blueberry</td><td>$6.00</td></tr>
-        </tbody>
-        </table>
-    </div>
-    </section>
+        <!-- Comparison table -->
+        <section class="container section flow">
+            <h2>Compare seasonal shades</h2>
+            <div class="table-wrap" role="region" tabindex="0" aria-labelledby="seasonal-caption">
+            <table class="compare-table">
+                <caption id="seasonal-caption">Seasonal shades at a glance</caption>
+                <thead>
+                <tr><th scope="col">Shade</th><th scope="col">Tint</th><th scope="col">Scent</th><th scope="col">Price</th></tr>
+                </thead>
+                <tbody>
+                <tr><th scope="row">Midnight Black</th><td>Black</td><td>Black cherry</td><td>$6.00</td></tr>
+                <tr><th scope="row">Potion Purple</th><td>Dusky purple</td><td>Grape</td><td>$6.00</td></tr>
+                <tr><th scope="row">Moonlit Blue</th><td>Bright blue</td><td>Blueberry</td><td>$6.00</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </section>
 
-    <!-- FAQ -->
-    <section class="container section flow" aria-labelledby="halloween-faq">
-    <h2 id="halloween-faq">Halloween questions</h2>
-    <details><summary>How long is the collection available?</summary><p>It is a seasonal, limited-edition range, sold while stock lasts.</p></details>
-    <details><summary>Can I buy these in stores?</summary><p>See <a href="where-to-buy.html">Where to Buy</a> for stockists, or <a href="contact.html">contact us</a> to ask about a store near you.</p></details>
-    </section>
-</main>
+        <!-- FAQ -->
+        <section class="container section flow" aria-labelledby="seasonal-faq">
+            <h2 id="seasonal-faq">Seasonal questions</h2>
+            <details><summary>How long is each collection available?</summary><p>Each seasonal range is limited edition and sold while stock lasts. A new collection replaces it next season.</p></details>
+            <details><summary>Can I buy these in stores?</summary><p>See <a href="where-to-buy.html">Where to Buy</a> for stockists, or <a href="contact.html">contact us</a> to ask about a store near you.</p></details>
+        </section>
+    </main>
 
     <!-- Footer -->
     <footer class="site-footer container">
