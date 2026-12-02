@@ -274,7 +274,24 @@ store-card__logo {
     }
 }
 
-.home-season__shades img {
+/* Extra specificity so general list rules in styles.css can't stack
+   these photos or add bullets. */
+.home-season ul.home-season__shades {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 9rem));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.home-season ul.home-season__shades > li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.home-season ul.home-season__shades img {
     display: block;
     width: 100%;
     height: auto;
@@ -345,6 +362,35 @@ store-card__logo {
 .home-points li { border-color: CanvasText; }
 }
 
+.cta-panel {
+    box-sizing: border-box;
+    max-width: 44rem;
+    margin-inline: auto;
+    padding: 2rem 1.5rem;
+    border: 1px solid #EBD9DE;
+    border-radius: 1.25rem;
+    background-color: #FFFFFF;
+    box-shadow: 0 6px 24px rgb(127 32 71 / .10);
+    text-align: center;
+}
+
+.cta-panel h2 {
+    margin-top: 0;
+    color: var(--brand-burgundy);
+}
+
+.cta-panel p {
+    font-family: "DM Sans", system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #6B4A55;
+}
+
+.cta-panel__actions {
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
 @media print {
 body,
 .theme-seasonal { background: none; }
@@ -355,4 +401,10 @@ body,
 @media (forced-colors: active) {
 body,
     .theme-seasonal { background-image: none; }
+}
+
+.home-season ul.home-season__shades > li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }

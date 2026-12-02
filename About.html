@@ -1,42 +1,40 @@
-    <!doctype html>
-    <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Halloween collection – Petal &amp; Balm</title>
-        <!-- Public shop page: indexable, with social tags and structured data.
-            Add a canonical link once the live URL is final. -->
-        <meta name="description" content="Petal &amp; Balm Halloween collection: three limited-edition lip balms in Midnight Black, Potion Purple and Moonlit Blue, $6 each.">
-        <meta name="author" content="Elizabeth Kilroy">
-        <meta name="theme-color" content="FFF8F0">
-        <meta property="og:type" content="website">
-        <meta property="og:title" content="Halloween collection – Petal &amp; Balm">
-        <meta property="og:description" content="Three limited-edition lip balms for the season: Midnight Black, Potion Purple and Moonlit Blue.">
-        <!-- Brand fonts: Italiana (decorative) + DM Sans (readable), self-hosted
-            from /fonts. The @font-face rules are in styles.css. -->
-        <link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-        <link rel="stylesheet" href="css/styles.css">
-        <link rel="stylesheet" href="css/background.css">
-        <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-        <link rel="icon" href="img/favicon.ico" sizes="any">
-        <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-        <script type="application/ld+json">
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About – Petal &amp; Balm</title>
+    <meta name="description" content="About Petal &amp; Balm: tinted lip balm in a silver tube, in everyday shades and a seasonal collection. How to get in touch and where to buy.">
+    <meta name="author" content="Elizabeth Kilroy">
+    <link rel="canonical" href="https://ekilroy2028.github.io/petalbalm/about.html">
+    <meta name="theme-color" content="#FFF8F0">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="About – Petal &amp; Balm">
+    <meta property="og:description" content="About Petal &amp; Balm: tinted lip balm in a silver tube, in everyday shades and a seasonal collection. How to get in touch and where to buy.">
+    <meta property="og:url" content="https://ekilroy2028.github.io/petalbalm/about.html">
+    <link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/background.css">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="img/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "ItemList",
-        "name": "Seasonal collection",
-        "itemListElement": [
-            { "@type": "ListItem", "position": 1, "item": { "@type": "Product", "name": "Midnight Black", "description": "Black-tinted lip balm, black cherry scent.", "brand": { "@type": "Brand", "name": "Petal & Balm" }, "offers": { "@type": "Offer", "price": "6.00", "priceCurrency": "USD" } } },
-            { "@type": "ListItem", "position": 2, "item": { "@type": "Product", "name": "Potion Purple", "description": "Dusky purple lip balm, grape scent.", "brand": { "@type": "Brand", "name": "Petal & Balm" }, "offers": { "@type": "Offer", "price": "6.00", "priceCurrency": "USD" } } },
-            { "@type": "ListItem", "position": 3, "item": { "@type": "Product", "name": "Moonlit Blue", "description": "Bright blue lip balm, blueberry scent.", "brand": { "@type": "Brand", "name": "Petal & Balm" }, "offers": { "@type": "Offer", "price": "6.00", "priceCurrency": "USD" } } }
-        ]
+        "@type": "AboutPage",
+        "name": "About Petal & Balm",
+        "about": {
+            "@type": "Organization",
+            "name": "Petal & Balm",
+            "description": "Tinted lip balm in a silver tube, in everyday shades and a seasonal collection."
+        }
     }
     </script>
-    </head>
-    <body class="page-halloween theme-seasonal">
+</head>
+<body class="page-about">
     <a class="skip-link" href="#main">Skip to main content</a>
 
-        <!-- Navigation -->
+    <!-- Navigation -->
     <header class="container site-header">
     <a class="logo" href="index.html"><img src="img/logo.svg" alt="Petal &amp; Balm home" width="563" height="95"></a>
     <input class="menu-toggle visually-hidden" type="checkbox" id="menu-toggle">
@@ -44,8 +42,8 @@
     <nav class="site-nav" aria-label="Main">
         <a href="index.html">Home</a>
         <a href="shop.html">Shop</a>
-        <a href="seasonal.html" aria-current="page">Seasonal</a>
-        <a href="about.html">About</a>
+        <a href="seasonal.html">Seasonal</a>
+        <a href="about.html" aria-current="page">About</a>
         <a href="where-to-buy.html">Where to Buy</a>
         <a href="contact.html">Contact</a>
     </nav>
@@ -77,7 +75,6 @@
         <h2 id="contact-heading">Want to learn more?</h2>
         <p class="measure">Questions about a shade, ingredients or wholesale? Get in touch.</p>
         <address class="flow">
-            <p><strong>Email:</strong> <a href="mailto:hello@petalandbalm.example">hello@petalandbalm.example</a></p>
             <p><strong>Message us:</strong> use our <a href="contact.html">contact form</a>.</p>
             <p><strong>Buy in person:</strong> see <a href="where-to-buy.html">Where to Buy</a> for stores.</p>
         </address>
@@ -87,15 +84,13 @@
     <section class="container section flow" id="credits" aria-labelledby="credits-heading">
         <h2 id="credits-heading">Image credits</h2>
         <ul class="measure">
-            <!-- Add the source of the product photographs here
-                (who took or made them, and the licence if any). -->
-            <li>Product photographs: Petal &amp; Balm.</li>
-            <li>Background petal, moon and star patterns: original SVG drawings made for this site.</li>
+            <li>Product photographs: based on <a href="https://unsplash.com/photos/a-silver-lipstick-tube-with-coral-lipstick-n6952gZMtdI">“Lipstick brand photo”</a> by <a href="https://unsplash.com/@jenvazquezmedia">Jen Vazquez</a> on Unsplash, used under the <a href="https://unsplash.com/license">Unsplash License</a>. Recoloured for each shade by Elizabeth Kilroy.</li>
+            <li>Logo, background patterns and the fictional store logos: made for this site with help from Claude (Anthropic).</li>
         </ul>
     </section>
     </main>
 
-<!-- Footer -->
+    <!-- Footer -->
     <footer class="site-footer container">
     <ul class="row" role="list">
         <li><a href="about.html#credits">Image credits</a></li>
