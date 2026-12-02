@@ -41,7 +41,7 @@
     src: url("../fonts/dm-sans-latin-600-normal.woff2") format("woff2");
   }
 
-    @font-face {
+  @font-face {
     font-family: "DM Sans";
     font-style: normal;
     font-weight: 700;
@@ -66,13 +66,13 @@
     text (Italiana vs Times New Roman), rendered in Chromium, width ratio.
     The overrides: each web font's ascent/descent divided by size-adjust.
     Script and method: README, section 10. */
-@font-face {
-  font-family: "DM Sans fallback";
-  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
-  size-adjust: 104.29%;
-  ascent-override: 95.12%;
-  descent-override: 29.72%;
-}
+  @font-face {
+    font-family: "DM Sans fallback";
+    src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+    size-adjust: 104.29%;
+    ascent-override: 95.12%;
+    descent-override: 29.72%;
+  }
 
   @font-face {
     font-family: "Italiana fallback";
