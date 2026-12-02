@@ -10,10 +10,10 @@
   <meta name="author" content="Elizabeth Kilroy">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#FFF8F0">
-  <!-- Brand fonts: Italiana (decorative) + DM Sans (readable). 2 families, within P5. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Italiana&display=swap">
+  <!-- Brand fonts: Italiana (decorative) + DM Sans (readable), self-hosted
+      from /fonts (release sprint). The @font-face rules are in styles.css.
+      Only the body font is preloaded: it is used by most text on first view. -->
+  <link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="img/favicon.ico" sizes="any">
@@ -42,7 +42,7 @@
       <h1>Pattern library</h1>
       <p class="measure">Every component, first in the main theme, then inside the seasonal theme (currently Halloween). Use this page for the width, focus and print checks.</p>
     </section>
-
+This is good to go. I can turn in the text portion right now. 
     <!-- Swatches Section -->
     <section class="container section flow">
       <h2>Shade swatches</h2>
@@ -64,11 +64,11 @@
             <source type="image/webp" srcset="img/products/petal-pink-square-320.webp 320w, img/products/petal-pink-square-480.webp 480w, img/products/petal-pink-square-640.webp 640w, img/products/petal-pink-square-960.webp 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem">
             <img class="card__img" src="img/products/petal-pink-square-640.jpg" srcset="img/products/petal-pink-square-320.jpg 320w, img/products/petal-pink-square-480.jpg 480w, img/products/petal-pink-square-640.jpg 640w, img/products/petal-pink-square-960.jpg 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem" width="640" height="640" loading="lazy" decoding="async" alt="Bright pink balm, uncapped in a silver tube, with the cap lying beside it">
           </picture>
-          <h3 class="card__title"><a href="product-pink.html">Pink balm</a></h3>
-          <p class="card__meta">Strawberry</p>
+            <h3 class="card__title"><a href="product-petal-pink.html">Petal Pink</a></h3>
+            <p class="card__meta">Sheer pink · Strawberry</p>
           <p class="card__buy">
             <data class="card__price" value="6.00">$6.00</data>
-            <button class="btn" type="button">Add to bag<span class="visually-hidden">: Pink balm</span></button>
+            <button class="btn" type="button">Add to bag<span class="visually-hidden">: Petal Pink</span></button>
           </p>
         </li>
         <li class="card">
@@ -76,11 +76,11 @@
             <source type="image/webp" srcset="img/products/cherry-red-square-320.webp 320w, img/products/cherry-red-square-480.webp 480w, img/products/cherry-red-square-640.webp 640w, img/products/cherry-red-square-960.webp 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem">
             <img class="card__img" src="img/products/cherry-red-square-640.jpg" srcset="img/products/cherry-red-square-320.jpg 320w, img/products/cherry-red-square-480.jpg 480w, img/products/cherry-red-square-640.jpg 640w, img/products/cherry-red-square-960.jpg 960w" sizes="(width < 34em) calc(100vw - 4.5rem), (width < 52em) calc(50vw - 4rem), 19rem" width="640" height="640" loading="lazy" decoding="async" alt="Red balm, uncapped in a silver tube, with the cap lying beside it">
           </picture>
-          <h3 class="card__title"><a href="product-red.html">Red balm</a></h3>
-          <p class="card__meta">Cherry</p>
+          <h3 class="card__title"><a href="product-cherry-red.html">Cherry Red</a></h3>
+          <p class="card__meta">Medium red · Cherry</p>
           <p class="card__buy">
             <data class="card__price" value="6.00">$6.00</data>
-            <button class="btn" type="button">Add to bag<span class="visually-hidden">: Red balm</span></button>
+            <button class="btn" type="button">Add to bag<span class="visually-hidden">: Cherry Red</span></button>
           </p>
         </li>
         <li class="card">
