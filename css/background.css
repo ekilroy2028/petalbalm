@@ -41,6 +41,6 @@ body {
 }
 
 @media (forced-colors: active) {
-  body,
-  .theme-seasonal { background-image: none; }
+    body,
+    .theme-seasonal { background-image: none; }
 }
