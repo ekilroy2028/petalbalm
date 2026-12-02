@@ -55,18 +55,44 @@ body.theme-seasonal .compare-table tr > :first-child {
     color: #FFFFFF;
 }
 
+/* Seasonal product cards: the extra "Limited edition" tag pushed the
+buy row up over the description. Stack each part in order instead. */
+body.theme-seasonal .grid .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+body.theme-seasonal .grid .card > * {
+    grid-area: auto;
+    margin: 0;
+    position: static;
+}
+
+body.theme-seasonal .grid .card__tag {
+    align-self: flex-start;
+}
+
+body.theme-seasonal .grid .card__buy {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
 body.theme-seasonal .btn--outline {
     color: var(--brand-burgundy);
     border-color: var(--brand-burgundy);
 }
 
 @media print {
-    body,
+body,
     .theme-seasonal { background: none; }
-
 }
 
 @media (forced-colors: active) {
-    body,
+body,
     .theme-seasonal { background-image: none; }
 }
