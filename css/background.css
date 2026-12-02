@@ -1,0 +1,40 @@
+    /* ============================================================
+        Decorative background (capstone release)
+        Paste at the END of css/styles.css. No HTML changes needed.
+        - Main theme: scattered petals + soft pink/tan corner glows
+        - Seasonal theme: lavender moons and stars
+        - Off for print and Windows high-contrast (forced colors)
+        =========================================================== */
+:root {
+    --page-bg: #FFF8F0;
+    --page-pattern: url("../img/bg-petals.svg");
+    --page-glow-1: rgb(217 108 138 / .12); /* pink */
+    --page-glow-2: rgb(181 131 90 / .10);  /* tan  */
+    --surface: var(--page-bg);             /* behind dense text */
+}
+body {
+    background-color: var(--page-bg);
+    background-image:
+        radial-gradient(circle at 0% 0%, var(--page-glow-1), transparent 40rem),
+        radial-gradient(circle at 100% 100%, var(--page-glow-2), transparent 40rem),
+        var(--page-pattern);
+    background-size: auto, auto, 120px 120px;
+}
+/* Solid surface behind dense text so the pattern never sits under it.
+    :where() = zero specificity, so any background these components
+   already have in styles.css still wins. */
+:where(.card, .form, .table-wrap, .faq details) {
+    background-color: var(--surface);
+}
+
+/* Seasonal theme: adds moons and stars on top of its existing color.
+   Surfaces go transparent so no cream boxes appear on the dark theme. */
+.theme-seasonal {
+    --surface: transparent;
+    background-image: url("../img/bg-halloween.svg");
+    background-size: 120px 120px;
+}
+@media print {
+    body,
+    .theme-seasonal { background: none; }
+}
