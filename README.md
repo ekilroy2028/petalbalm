@@ -1,27 +1,41 @@
-# Petal & Balm — Responsive Layout System (Module 3), Media & Typography (Module 4), Accessibility (Module 5) and Discoverability (Module 6)
- 
-Websites selling different types of custom lipstick.
- 
+# Petal & Balm — Final release (Modules 3–7)
+
+A website for Petal & Balm, a fictional brand of tinted lip balm, built with semantic HTML and CSS only (no JavaScript) for an HTML and CSS capstone.
+
 - **Author:** Elizabeth Kilroy
 - **Repository:** https://github.com/ekilroy2028/petalbalm
-- **Published preview:** https://ekilroy2028.github.io/petalbalm/shop.html
-                        https://ekilroy2028.github.io/petalbalm/test.html
- 
+- **Live site:** https://ekilroy2028.github.io/petalbalm/
+- **Pattern library:** https://ekilroy2028.github.io/petalbalm/pattern-library.html
+
+### What the pattern library is
+
+A pattern library is one page that has every reusable piece of the site on its own (shade swatches, product cards, buttons, comparison table, contact form and FAQ). It isn’t a page for shoppers so it’s not in the menu or marked 'noindex'. It’s a workbench for building and testing.
+
+What it's for:
+
+- **One place to check everything.** Each component appears once in the main theme and once inside the seasonal theme, so a CSS change can be checked in a single page instead of nine.
+- **Proof the components are reusable.** The cards and buttons on the shop, seasonal and product pages use the same HTML and classes shown here. The seasonal section shows that adding one class (`theme-seasonal`) re-colours the same HTML.
+- **Testing.** The width checks (360px to desktop), the keyboard focus checks and the print check were all run on this page first. The container query demo (the same card in a narrow slot and a wide slot) only appears here.
+
 ## Files
- 
+
 | File | Purpose |
 | --- | --- |
-| `css/styles.css` | The one stylesheet for the whole site, split into cascade layers. |
-| `test.html` | Pattern library: every component in the main theme, then in the seasonal theme. Used for the width, focus and print checks. |
-| `shop.html` | The first real page built on the system: featured product, filters beside a product grid, and a seasonal teaser. |
+| `index.html`, `shop.html`, `seasonal.html`, `about.html`, `where-to-buy.html`, `contact.html` | Public pages (section 31) |
+| `product-petal-pink.html`, `product-cherry-red.html`, `product-cocoa-brown.html` | Product pages |
+| `bag.html`, `thanks.html`, `store-*.html` | Class-project notice pages (`noindex`) |
+| `pattern-library.html` | Pattern library: every component in the main theme, then in the seasonal theme. Used for the width, focus and print checks. Was `test.html`. |
+| `css/styles.css` | The main stylesheet, split into cascade layers (Modules 2–6). |
+| `css/background.css` | Final-release additions, loaded after `styles.css` (section 33). |
+| `fonts/` | Self-hosted DM Sans and Italiana (WOFF2) and their SIL Open Font License files. |
 | `img/products/` | Product photos in WebP and JPEG, square and portrait, at four widths (Module 4). |
-| `tools/export_images.py` | Turns a high-resolution photo into the files in `img/products/` (Module 4, section 9). |
-| `source/` | Original PSDs. Not linked from any page; add to `.gitignore` if the repository should stay small. |
-| `evidence/` | Module 5 test output: axe and scripted-check results before (`before.json`) and after (`after.json`) the fixes. Module 6: `metadata-check.json`, the metadata, headings, links and images a crawler reads from each page (section 28). |
-| `sitemap.xml` | Module 6: the pages that should be indexed (section 24). |
+| `img/stores/` | Logos for the four fictional stores. |
+| `img/bg-petals.svg`, `img/bg-halloween.svg` | Background patterns. |
+| `screenshots/` | Test evidence for every module (`m3-`, `m4-`, `m5-`, `m6-`, `m7-`). |
+| `sitemap.xml` | The nine public pages (sections 24 and 31). |
 | `README.md` | These notes. |
- 
-To view the pages, keep the HTML files next to the `css` and `img` folders and open them in a browser.
+
+To view the pages locally, keep the HTML files next to the `css`, `fonts` and `img` folders and open them in a browser.
  
 This is a foundation, not the final visual design. Later modules will extend it, and colors and fonts may change after the full site is reviewed.
  
