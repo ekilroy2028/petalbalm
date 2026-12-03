@@ -2,6 +2,7 @@
 <!-- Petal & Balm sitemap. Lists only public pages that should be indexed.
     Left out on purpose (noindex): pattern-library.html, bag.html,
     thanks.html and the four store-*.html class-project notices. -->
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://ekilroy2028.github.io/petalbalm/</loc>
         <lastmod>2026-12-02</lastmod>
