@@ -104,7 +104,7 @@
     --color-image-bg: #F0E5F5;  /* light lilac behind product images,
                                    from the purple lipstick's hue */
 
-    /* Type — brand fonts, loaded with <link> tags in each page's <head>.
+    /* Type — brand fonts, self-hosted from /fonts (@font-face rules above).
         Italiana is decorative and slim: logo and headings only.
         DM Sans is the readable font for everything else.
         Each stack: web font → size-matched local fallback (above) →
