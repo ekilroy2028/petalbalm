@@ -15,6 +15,7 @@
         Only the body font is preloaded: it is used by most text on first view. -->
   <link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/background.css">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="img/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -30,7 +31,7 @@
     <nav class="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="shop.html">Shop</a>
-      <a href="halloween.html">Halloween</a>
+      <a href="seasonal.html">Seasonal</a>
       <a href="about.html">About</a>
       <a href="where-to-buy.html">Where to Buy</a>
       <a href="contact.html">Contact</a>
@@ -40,7 +41,7 @@
   <main id="main">
     <section class="container section flow">
       <h1>Pattern library</h1>
-      <p class="measure">Every component, first in the main theme, then inside the seasonal theme (currently Halloween). Use this page for the width, focus and print checks.</p>
+      <p class="measure">Every component, first in the main theme, then inside the seasonal theme. Use this page for the width, focus and print checks.</p>
     </section>
 
     <!-- Swatches Section -->
@@ -68,7 +69,7 @@
           <p class="card__meta">Sheer pink · Strawberry</p>
           <p class="card__buy">
             <data class="card__price" value="6.00">$6.00</data>
-            <button class="btn" type="button">Add to bag<span class="visually-hidden">: Petal Pink</span></button>
+            <a class="btn" href="bag.html">Add to bag<span class="visually-hidden">: Petal Pink</span></a>
           </p>
         </li>
         <li class="card">
@@ -80,7 +81,7 @@
           <p class="card__meta">Medium red · Cherry</p>
           <p class="card__buy">
             <data class="card__price" value="6.00">$6.00</data>
-            <button class="btn" type="button">Add to bag<span class="visually-hidden">: Cherry Red</span></button>
+            <a class="btn" href="bag.html">Add to bag<span class="visually-hidden">: Cherry Red</span></a>
           </p>
         </li>
         <li class="card">
@@ -92,7 +93,7 @@
           <p class="card__meta">Warm brown · Cocoa</p>
           <p class="card__buy">
             <data class="card__price" value="6.00">$6.00</data>
-            <button class="btn" type="button">Add to bag<span class="visually-hidden">: Cocoa Brown</span></button>
+            <a class="btn" href="bag.html">Add to bag<span class="visually-hidden">: Cocoa Brown</span></a>
           </p>
         </li>
       </ul>
@@ -116,7 +117,7 @@
           <p class="card__meta">Sheer pink · Strawberry</p>
           <p class="card__buy">
             <data class="card__price" value="6.00">$6.00</data>
-            <button class="btn" type="button">Add to bag<span class="visually-hidden">: Petal Pink</span></button>
+            <a class="btn" href="bag.html">Add to bag<span class="visually-hidden">: Petal Pink</span></a>
           </p>
         </article>
       </section>
@@ -139,7 +140,7 @@
           <p class="card__meta">Sheer pink · Strawberry</p>
           <p class="card__buy">
             <data class="card__price" value="6.00">$6.00</data>
-            <button class="btn" type="button">Add to bag<span class="visually-hidden">: Petal Pink</span></button>
+            <a class="btn" href="bag.html">Add to bag<span class="visually-hidden">: Petal Pink</span></a>
           </p>
         </article>
       </section>
@@ -204,8 +205,8 @@
 
     <!-- Seasonal Theme -->
     <section class="theme-seasonal container section flow">
-      <h2>Seasonal theme (currently Halloween)</h2>
-      <p>Same HTML, one class. Tab through: the focus ring is lavender.</p>
+      <h2>Seasonal theme</h2>
+      <p>Same HTML, one class. Tab through: the focus ring is burgundy.</p>
       <ul class="row" role="list">
         <li class="swatch swatch--black">Black</li>
         <li class="swatch swatch--purple">Purple</li>
