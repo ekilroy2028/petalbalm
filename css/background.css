@@ -89,6 +89,15 @@ body.theme-seasonal {
     --color-focus: var(--brand-burgundy);
 }
 
+body.theme-seasonal .site-footer {
+    background-color: #F8E8EC;
+}
+
+html body.theme-seasonal .skip-link.skip-link {
+    background-color: var(--brand-burgundy);
+    color: #FFF8F0;
+}
+
 body.theme-seasonal .btn--outline {
     color: var(--brand-burgundy);
     border-color: var(--brand-burgundy);
