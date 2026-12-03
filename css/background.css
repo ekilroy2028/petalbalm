@@ -39,7 +39,7 @@ body {
     background, so headings and body copy stay readable. #7F2047 on
     #FFF8F0 is about 9:1 contrast (WCAG AA needs 4.5:1).
     Only the whole-page theme is affected; the seasonal section in the
-    pattern library keeps its own colours. */
+    pattern library keeps its own colors. */
     :root {
     --brand-burgundy: #7F2047;
     }
