@@ -1,6 +1,6 @@
     /* ============================================================
         Decorative background (capstone release)
-        Paste at the END of css/styles.css. No HTML changes needed.
+        Loaded after css/styles.css in every page's <head>.
         - Main theme: scattered petals + soft pink/tan corner glows
         - Seasonal theme: lavender moons and stars
         - Off for print and Windows high-contrast (forced colors)
@@ -37,7 +37,7 @@ body {
 
     /* Seasonal page (body.theme-seasonal): brand burgundy text on the cream
     background, so headings and body copy stay readable. #7F2047 on
-    #FFF8F0 is about 10:1 contrast (WCAG AA needs 4.5:1).
+    #FFF8F0 is about 9:1 contrast (WCAG AA needs 4.5:1).
     Only the whole-page theme is affected; the seasonal section in the
     pattern library keeps its own colours. */
     :root {
@@ -142,7 +142,7 @@ body.theme-seasonal .btn--outline {
     text-decoration: none;
 }
 
-store-card__logo {
+.store-card__logo {
     width: 100%;
     max-width: 15rem;
     height: auto;
@@ -417,10 +417,4 @@ body,
 @media (forced-colors: active) {
 body,
     .theme-seasonal { background-image: none; }
-}
-
-.home-season ul.home-season__shades > li {
-    margin: 0;
-    padding: 0;
-    list-style: none;
 }
