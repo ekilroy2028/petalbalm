@@ -7,17 +7,18 @@
   <meta name="description" content="Petal &amp; Balm makes tinted lip balm in a silver tube: everyday shades with a light scent, plus a seasonal collection. $6 each.">  
   <meta name="author" content="Elizabeth Kilroy">
   <meta name="theme-color" content="#FFF8F0">
-  <link rel="stylesheet" href="css/background.css">
+
   <!--Brand fonts: Italiana (decorative) + DM Sans (readable), self-hosted
       from /fonts (release sprint). The @font-face rules are in styles.css.
       Only the body font is preloaded: it is used by most text on first view. -->
   <link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/background.css">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="img/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 </head>
-<body class="page-contact">
+<body class="page-home">
   <a class="skip-link" href="#main">Skip to main content</a>
   
   <!-- Navigation -->
@@ -26,7 +27,7 @@
     <input class="menu-toggle visually-hidden" type="checkbox" id="menu-toggle">
     <label class="menu-button" for="menu-toggle">Menu</label>
     <nav class="site-nav" aria-label="Main">
-      <a href="index.html">Home</a>
+      <a href="index.html" aria-current="page">Home</a>
       <a href="shop.html">Shop</a>
       <a href="seasonal.html">Seasonal</a>
       <a href="about.html">About</a>
@@ -35,7 +36,7 @@
     </nav>
   </header>
 
- <main id="main">
+  <main id="main">
     <!-- Hero -->
     <section class="container section home-hero">
       <div class="home-hero__text flow">
