@@ -82,6 +82,13 @@ body.theme-seasonal .grid .card__buy {
     gap: 1rem;
 }
 
+/* Seasonal page focus ring: the theme's lavender ring is only about
+    2:1 on this cream background (needs 3:1). Use brand burgundy instead,
+   about 9:1. */
+body.theme-seasonal {
+    --color-focus: var(--brand-burgundy);
+}
+
 body.theme-seasonal .btn--outline {
     color: var(--brand-burgundy);
     border-color: var(--brand-burgundy);
