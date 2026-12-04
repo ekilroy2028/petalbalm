@@ -20,6 +20,7 @@ body {
         var(--page-pattern);
     background-size: auto, auto, 120px 120px;
 }
+
 /* Solid surface behind dense text so the pattern never sits under it.
     :where() = zero specificity, so any background these components
    already have in styles.css still wins. */
@@ -96,6 +97,37 @@ body.theme-seasonal .site-footer {
 html body.theme-seasonal .skip-link.skip-link {
     background-color: var(--brand-burgundy);
     color: #FFF8F0;
+}
+
+
+body.theme-seasonal .menu-button {
+    color: var(--brand-burgundy);
+    border-color: var(--brand-burgundy);
+    background-color: #FFF8F0;
+}
+
+.site-header .logo {
+    flex: 0 0 auto;
+    width: clamp(11rem, 35vw, 16rem);
+    max-width: none;
+}
+
+.site-header .logo img {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    max-height: none;
+}
+
+/* Seasonal page: moonlit blue background with deeper blue corners,
+   moons and stars on top. Burgundy text is about 8:1 on #E9EEF8. */
+body.theme-seasonal {
+    background-color: #E9EEF8;
+    background-image:
+    radial-gradient(circle at 0% 0%, rgb(46 74 140 / .18), transparent 40rem),
+    radial-gradient(circle at 100% 100%, rgb(46 74 140 / .14), transparent 40rem),
+    url("../img/bg-halloween.svg");
+    background-size: auto, auto, 120px 120px;
 }
 
 body.theme-seasonal .btn--outline {
