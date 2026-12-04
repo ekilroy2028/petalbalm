@@ -16,7 +16,7 @@ A pattern library is one page that shows every reusable piece of the site on its
 What it's for:
  
 - **One place to check everything.** Each component appears once in the main theme and once inside the seasonal theme, so a CSS change can be checked in a single page instead of nine.
-- **Proof the components are reusable.** The cards and buttons on the shop, seasonal and product pages use the same HTML and classes shown here. The seasonal section shows that adding one class (`theme-seasonal`) re-colours the same HTML.
+- **Proof the components are reusable.** The cards and buttons on the shop, seasonal and product pages use the same HTML and classes shown here. The seasonal section shows that adding one class (`theme-seasonal`) re-colors the same HTML.
 - **Testing.** The width checks (360px to desktop), the keyboard focus checks and the print check were all run on this page first. The container query demo (the same card in a narrow slot and a wide slot) only appears here.
  
 ## Files
@@ -1120,14 +1120,6 @@ Newer features this site depends on, and what happens without them:
 The site is ready to release. All nine public pages validate with 0 HTML errors, `background.css` has 0 CSS errors, the link check found 0 broken links, the responsive checks passed at 360, 768 and 1200px, WAVE reports 0 errors and 0 contrast errors with an AIM score of 10 on both pages tested, and Lighthouse scores 100 in all four categories on Home and Seasonal. Every problem testing found was fixed and re-checked (section 35). The limits in section 36 are known, stated on the site where a visitor would meet them, and don't block release.
 
 
-
-
-
-
-
-
-
-
 ## 7. AI disclosure
  
 **Tool:** Claude (Anthropic), used during this assignment.
@@ -1203,3 +1195,31 @@ I opened `test.html` and `shop.html` in Chrome and Firefox and ran every check i
 - **Limits of the AI testing:** it ran on local copies of files not the published site. The official validators (rows 26 and 30–35) need live URL and are mine to run; the local HTML check used an older Nu checker.
 - **What I changed or decided:** _to fill in. For example: I pasted the `<head>` changes into my own files; my first paste was missing the meta description and the Cherry Red entry, which the check caught; I agreed to drop the Product markup until the product pages exist._
 - **Verification:** _I ran rows 26 and 30–35 myself on the published site (View Source, W3C Nu HTML Checker, Schema Markup Validator, Rich Results Test, opengraph.xyz, Lighthouse, and the live sitemap), fixed what they found, re-ran them, and saved screenshots `m6-01` to `m6-09`._
+
+### Module 7
+ 
+**Tool:** Claude (Anthropic), used as an assistant during the final build and release.
+ 
+**What it helped me do:**
+ 
+- Compare versions of my pattern library line by line and point to the exact lines that were broken.
+- Find decorative background for website decorative background. 
+- Audit all my files together before release. This found the copied page heads, the stylesheet order, the out-of-date Shop metadata and the broken sitemap.
+- Create fictional store names and logos, so the Where to Buy page would not send anyone to a real store expecting to buy this product.
+- Draft this document from notes on what we had done. 
+ 
+**What I decided, accepted or rejected:**
+ 
+- I renamed Halloween to Seasonal, chose burgundy for the seasonal text, and asked for the class-project notices.
+- I chose a simple class-project bag page over a more complex CSS-only bag.
+- I rejected using real store logos and chose fictional stores instead.
+- I removed the placeholder email rather than invent one.
+- The seasonal shade names and scents were AI suggestions that I reviewed and approved.
+- In my final visual review I asked for a darker seasonal Menu button, a larger logo and a blue seasonal background (section 35, fixes 23–25).
+- I applied every fix to my own files myself, line by line.
+ 
+**How I verified it:**
+ 
+- I ran every release test myself on the published site (section 34), fixed what it found and re-ran it. Screenshots `m7-01` to `m7-34` are in `screenshots/`.
+- I opened every page after each change, compared the code against my approved versions, and confirmed every store page says the store is fictional.
+- I searched each store name myself. Three of the first four matched real businesses, so I had them replaced and searched the new names before publishing.
