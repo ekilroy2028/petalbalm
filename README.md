@@ -622,11 +622,9 @@ Only two HTML files exist so far, but between them they hold every component the
 | `m5-07-shop-text-200.png` | shop.html with text at 200%: nav still one row, no overflow |
 | `m5-08-menu-keyboard-360.png` | Menu opened with Space at 360px, focus ring on "Home" |
 
-![Swatches in forced colors mode: identical empty circles before the fix, real shade colors after](screenshots/m5-03-forced-colors-before-after.png)
+> **Note:** The Module 5 screenshots listed above weren't kept in the repository. The same behaviour was re-checked on the published site during release testing (section 34).
 
-![Contact form: email hint under the label, error messages with an exclamation marker under Name and Email](screenshots/m5-05-form-errors.png)
 
-![Shop filters with the note "Filtering is coming soon" beside the product grid](screenshots/m5-06-shop-filters-note.png)
 
 ## 17. Remediation log
 
