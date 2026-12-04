@@ -1130,9 +1130,6 @@ The site is ready to release. All nine public pages validate with 0 HTML errors,
 
 
 
-
-
-
 ## 7. AI disclosure
  
 **Tool:** Claude (Anthropic), used during this assignment.
