@@ -919,6 +919,219 @@ What I *can* say from the evidence: the pages give accurate, machine-readable ti
 - Google Search Central blog, [Google does not use the keywords meta tag in web ranking](https://developers.google.com/search/blog/2009/09/google-does-not-use-keywords-meta-tag): also says the description tag isn't used for ranking.
 - Google Search Central, [Introduction to structured data](https://developers.google.com/structured-data/): source of the click-through case studies in claim 5.
  
+# Module 7 — Final release
+ 
+Sections 31–38 are the release package. They cover what was built after Module 6, the release testing on the published site, every fix that testing led to, and what is still limited. The AI disclosure for this module is in section 7, under "Module 7".
+ 
+## 31. Release summary
+ 
+- **Live site:** https://ekilroy2028.github.io/petalbalm/
+- **Repository:** https://github.com/ekilroy2028/petalbalm
+- **Release date:** December 3, 2026
+ 
+### Pages
+ 
+| Page | Purpose | Indexed? |
+| --- | --- | --- |
+| `index.html` | Home: brand intro, everyday shades, seasonal teaser, links to stores and contact | Yes |
+| `shop.html` | Everyday shades, Clear, comparison table | Yes |
+| `product-petal-pink.html`, `product-cherry-red.html`, `product-cocoa-brown.html` | One page per tinted shade, with `Product` JSON-LD | Yes |
+| `seasonal.html` | Limited-edition collection, whole page in the seasonal theme | Yes |
+| `about.html` | Brand story, how to get in touch, image credits (`#credits`) | Yes |
+| `where-to-buy.html` | Four fictional stockists with a class-project notice | Yes |
+| `contact.html` | Contact form and FAQ | Yes |
+| `thanks.html` | Form result page | No (`noindex`) |
+| `bag.html` | Where every "Add to bag" goes: explains there is no real bag or checkout | No (`noindex`) |
+| `store-*.html` (4) | One notice per fictional store: "This store is not real" | No (`noindex`) |
+| `pattern-library.html` | Internal pattern library (was `test.html`) | No (`noindex`) |
+ 
+`sitemap.xml` lists the nine indexed pages.
+ 
+## 32. What changed since Module 6
+ 
+- **New pages:** Home, three product pages, Seasonal, About, Where to Buy with four store notices, Contact, Thanks and Bag. Module 6 only had `shop.html` and `test.html`, and 13 of their links returned 404 (section 30). All of them now work.
+- **Renamed:** `test.html` → `pattern-library.html`. `halloween.html` became `seasonal.html`, so the same page can be reused every season.
+- **Fonts:** self-hosted from `/fonts` (release sprint), with both SIL Open Font License files.
+- **New stylesheet:** `css/background.css` (section 33).
+- **Honesty about the project:** a class-project notice on Where to Buy, Contact, Bag, Thanks and each store page, and a short note on Home. The stockists are fictional, with original logos, so the site never implies that a real store sells this product.
+- **"Add to bag":** every button now goes to `bag.html` instead of doing nothing (Module 5, still-limited list).
+- **Image credit:** the Unsplash photo by Jen Vazquez is credited on `about.html#credits` (Module 4, section 8).
+ 
+## 33. `background.css`
+ 
+`styles.css` is unchanged apart from a comment. Everything new for this release is in a second file, `css/background.css`, which every page loads **after** `styles.css`.
+ 
+- **Why a second file:** the release additions (decorative background, new page components, seasonal page fixes) are kept apart from the layered system built in Modules 2–6.
+- **Unlayered on purpose:** `background.css` is not inside `@layer`, and unlayered styles beat every layer in `styles.css`. That's why the order of the two `<link>` tags matters, and why some rules use `:where()` to keep their specificity at zero, so component styles can still win where they should.
+- **Decorative background:** SVG petal pattern (main) and moon-and-star pattern (seasonal), each under 1 KB, plus two soft corner glows. Turned off in print and in forced-colors mode. Solid surfaces sit behind cards, the form, the table and the FAQ so text never sits on the pattern.
+- **Seasonal page:** the Module 3 theme was designed as a dark section (plum background, lavender accents). As a whole page it now sits on the cream background, so text uses brand burgundy `#7F2047` (9:1 on cream), and the focus ring, footer and skip link were changed to match (section 35, fixes 13–15).
+- **New components:** hero (`.home-hero`, `.product-hero`), seasonal teaser, store cards, store notice card, class-project notice, call-to-action panel.
+ 
+## 34. Release testing
+ 
+All checks were run on December 3, 2026, in Chrome on macOS, with a second pass in Firefox (section 34.8). Screenshots are in `screenshots/` with the prefix `m7-`.
+ 
+### 34.1 HTML validation
+ 
+W3C Nu HTML Checker (vnu 26.11.28), by text input of the final files.
+ 
+| Page | Errors | Warnings | Screenshot |
+| --- | --- | --- | --- |
+| Home | 0 | 4 | `m7-01-html-home.png` |
+| Shop | 0 | 2 | `m7-02-html-shop.png` |
+| Seasonal | 0 | 2 | `m7-03-html-seasonal.png` |
+| Petal Pink | 0 | 1 | `m7-04-html-product-petal-pink.png` |
+| Cherry Red | 0 | 1 | `m7-05-html-product-cherry-red.png` |
+| Cocoa Brown | 0 | 1 | `m7-06-html-product-cocoa-brown.png` |
+| About | 0 | 1 | `m7-07-html-about.png` |
+| Where to Buy | 0 | 2 | `m7-08-html-where-buy.png` |
+| Contact | 0 | 1 | `m7-09-html-contact.png` |
+| Pattern library | 0 | 4 | `m7-09a-html-pattern-library.png` |
+ 
+Every warning is the intentional `role="list"` (section 6). The first run of `product-cherry-red.html` had **2 errors**: the `<body>` tag and the whole header had been pasted twice, which also duplicated the `menu-toggle` ID. Fixed and re-checked (section 35, fix 10).
+ 
+### 34.2 CSS validation
+ 
+W3C Jigsaw (CSS level 3 + SVG).
+ 
+| File | Errors | Warnings | Screenshot |
+| --- | --- | --- | --- |
+| `background.css` | 0 | 0 | `m7-10-css-background.png` |
+| `styles.css` | 2 | 4 | `m7-11-css-styles.png` |
+ 
+The two `styles.css` errors are the same container-query errors explained in section 6 (`container` on `.card-slot`, now line 412, and `@container`, now line 486). The line numbers moved because the font rules were added at the top. The warnings are the usual note that custom properties can't be checked.
+ 
+### 34.3 Link check
+ 
+W3C Link Checker on the live home page.
+ 
+| Run | Broken links | Screenshot |
+| --- | --- | --- |
+| Before | 4 | `m7-12a-link-check-before.png` |
+| After | 0 ("Valid links! Valid anchors!") | `m7-12-link-check.png` |
+ 
+All four were files missing from the published site, not wrong links (section 35, fixes 16–18).
+ 
+### 34.4 Responsive checks
+ 
+DevTools device toolbar at 360, 768 and 1200px.
+ 
+| Page | 360px | 768px | 1200px |
+| --- | --- | --- | --- |
+| Home | `m7-13` | `m7-14` | `m7-15` |
+| Shop | `m7-16` | `m7-17` | `m7-18` |
+| Seasonal | `m7-19` | `m7-20` | `m7-21` |
+| Where to Buy | `m7-22` | `m7-23` | `m7-24` |
+ 
+**Pass on all four pages.** No sideways scrolling, nothing overlapping or cut off. At 360px the Menu button shows and the hero photo moves below the text; the open menu is in `m7-25-menu-open-360.png`. At 768px the photo sits beside the text and product cards are in two columns. At 1200px the full nav shows with the current page in bold, and cards are in three columns with an empty fourth track (`auto-fill`, section 2).
+ 
+### 34.5 Keyboard and focus
+ 
+| Check | Result | Screenshot |
+| --- | --- | --- |
+| Skip link is the first Tab stop on Home | Pass | `m7-26-focus-skip-link.png` |
+| Visible ring and dark fill on a focused button, Home | Pass | `m7-27-focus-button-home.png` |
+| Focus ring on Seasonal | **Fail, then fixed.** The lavender ring was about 2.1:1 on cream (needs 3:1). Now burgundy, about 9:1. | `m7-28a-focus-seasonal-before.png`, `m7-28-focus-seasonal.png` |
+| Focus in the Contact form | Pass | `m7-29-focus-contact-form.png` |
+ 
+Tab order followed the reading order on every page tested, with no traps.
+ 
+### 34.6 WAVE
+ 
+| Page | Errors | Contrast errors | Alerts | AIM score | Screenshot |
+| --- | --- | --- | --- | --- | --- |
+| Home | 0 | 0 | 1 | 10 / 10 | `m7-30-wave-home.png` |
+| Seasonal, before | 0 | 4 | 3 | 7.9 / 10 | `m7-31a-wave-seasonal-before.png` |
+| Seasonal, after | 0 | 0 | 3 | 10 / 10 | `m7-31-wave-seasonal.png` |
+ 
+The four Seasonal contrast errors were the three footer items (burgundy on the theme's dark midnight footer, about 1.8:1) and the skip link (burgundy on lavender, about 4.3:1). Both fixed (section 35, fixes 14–15). **Alerts:** "Redundant link", because the logo and "Home" sit next to each other and go to the same page. That's a common, expected pattern, so it was left as is.
+ 
+### 34.7 Lighthouse
+ 
+Mobile, navigation mode, in an Incognito window (so extensions didn't affect the run).
+ 
+| Page | Performance | Accessibility | Best Practices | SEO | FCP | LCP | TBT | CLS | Screenshot |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Home | 100 | 100 | 100 | 100 | 1.1 s | 1.2 s | 0 ms | 0 | `m7-32-lighthouse-home.png` |
+| Seasonal | 100 | 100 | 100 | 100 | 1.0 s | 1.1 s | 0 ms | 0 | `m7-33-lighthouse-seasonal.png` |
+ 
+Module 4 recorded Performance 67 on `shop.html` (section 12, check 20). The main differences now are the self-hosted fonts (no Google Fonts stylesheet or extra connections) and running in Incognito. CLS is still 0, so the image dimensions and font fallbacks from Module 4 still hold.
+ 
+### 34.8 Compatibility
+ 
+**Tested:** Chrome and Firefox on macOS. I clicked through Home, Shop, a product page, Seasonal, Where to Buy, a store page and Contact in Firefox: fonts, backgrounds, layout and the form error matched Chrome (`m7-34-firefox-home.png`).
+ 
+Newer features this site depends on, and what happens without them:
+ 
+| Feature | Used for | Without support |
+| --- | --- | --- |
+| Cascade layers (`@layer`) | The whole `styles.css` structure | Required; supported in all current browsers |
+| Media query range syntax (`width >= 50em`) | Breakpoints | Required; supported in all current browsers |
+| Container queries | Wide card slot (pattern library) | Card stays stacked |
+| Subgrid | Lining up card rows | Falls back to a flex column (section 6, check 18) |
+| `:is()`, `:where()` | Seasonal text colour, low-specificity surfaces | Required; supported in all current browsers |
+| `text-wrap: balance / pretty` | Headings and paragraphs | Normal wrapping |
+| `:user-invalid` | Form errors only after the user types | Errors don't show; the browser's own message on submit still works |
+ 
+## 35. Remediation log (final release)
+ 
+| # | Problem | How it was found | Fix |
+| --- | --- | --- | --- |
+| 1 | Cherry Red card in the pattern library was missing its Add to bag button | Line-by-line file comparison | Restored the button and its closing tags |
+| 2 | A personal note was pasted into the pattern library's HTML (line 45) | File comparison | Removed it |
+| 3 | Seasonal page text was light lavender on cream and hard to read | Visual check | Brand burgundy `#7F2047`, about 9:1 |
+| 4 | Dark first column of the seasonal table had dark text | Visual check | White text in that column |
+| 5 | "Add to bag" row overlapped the description on seasonal cards | Visual check | Card restacked as a flex column on that page |
+| 6 | Seasonal photos on Home were stacked with bullets | Visual check | More specific selector, so the `styles.css` list rule can't override it |
+| 7 | Home page was the pattern library (noindex) | Review | Built a real home page; pattern library kept as its own page |
+| 8 | Several page heads copied from other pages (About used the seasonal theme; Bag, Thanks and three store pages had wrong titles) | File audit | Each page has its own title, description, body class, current menu item and `noindex` where needed |
+| 9 | `background.css` loaded before `styles.css` on Home and Shop, so it was overridden | File audit | Moved after `styles.css` on every page |
+| 10 | `product-cherry-red.html` had a second `<body>` and header | HTML validator (2 errors) | Removed the duplicate |
+| 11 | Live `seasonal.html` had Cherry Red's `<title>` | Keyboard test (browser tab) | Restored the Seasonal `<head>` |
+| 12 | Shop metadata promised seven shades, shea butter and $5–$7 | File audit | Description, `og:description` and JSON-LD match the page |
+| 13 | Seasonal focus ring about 2.1:1 on cream | Keyboard test | Burgundy ring, about 9:1 |
+| 14 | Seasonal footer text about 1.8:1 on the dark theme footer | WAVE (3 contrast errors) | Blush footer, about 8:1 |
+| 15 | Seasonal skip link about 4.3:1 | WAVE (1 contrast error) | Cream on burgundy, about 9:1 |
+| 16 | `fonts/` folder missing from the repository | Link checker (404) | Added the four WOFF2 files and two licenses |
+| 17 | `About.html` with a capital A; GitHub Pages is case-sensitive | Link checker (404) | Renamed with `git mv -f About.html about.html` |
+| 18 | Cherry Red and Cocoa Brown product pages were saved inside `.vscode/` | Link checker (404) | Moved to the site root |
+| 19 | `.store-card__logo` rule was missing its dot, so the store logos were never sized | Code review | Added the dot |
+| 20 | `sitemap.xml` listed only `shop.html`, then lost its `<urlset>` tag | File audit | Nine public pages, valid XML |
+| 21 | About page credited the photos to "Petal & Balm" and showed a placeholder email | File audit | Credits Jen Vazquez / Unsplash; email removed |
+| 22 | Three of the four fictional store names matched real businesses (a Peony Apothecary, a Velvet Lane and a Copper & Clay) | My own web search before release | Replaced all four with names that searches didn't find: Plumquist Beauty, Tansywick Apothecary, Lumivelle Cosmetics, Quillberry Market. The file names stayed the same, so no links changed. |
+| 23 | Seasonal page Menu button was very light (the theme's mist colour on cream) and hard to find | Final visual review | Burgundy text and border on cream, about 9:1 (`background.css`) |
+| 24 | Header logo looked small and lost on wide screens | Final visual review | Raised the `--logo-height` token in `styles.css` from `clamp(1.75rem, …, 2.5rem)` to `clamp(1.8rem, …, 3.15rem)`. It still fits beside the Menu button at 320px. |
+| 25 | Seasonal page background was plain cream, so it didn't feel seasonal | Final visual review | Moonlit blue background (`#E9EEF8`) with deeper blue corner glows behind the moons and stars. Burgundy text stays about 8:1. Re-checked with WAVE. |
+ 
+## 36. Known limitations
+ 
+- **No real shopping.** "Add to bag" goes to a class-project page. A working bag and checkout would need JavaScript, a server and a payment provider, which are outside this course.
+- **Contact form is a demo.** It goes to `thanks.html` and nothing is sent. It still uses `method="get"`, so entries appear in the address bar (section 19).
+- **Fictional stores.** Where to Buy lists made-up shops with original logos on purpose.
+- **Menu is a checkbox** to screen readers (section 17, finding 9).
+- **Content mismatch (section 13):** the photos show bullet lipsticks while the copy says lip balm.
+- **No product pages for the seasonal shades.**
+- **Canonical links** are on Shop, Seasonal, About and the product pages; Home, Where to Buy and Contact don't have one yet.
+- **Testing limits:** two browsers, both on macOS (Chrome and Firefox); HTML validated by text input of the final files; the link check covered the home page and every page it links to, not a full recursive crawl. No screen reader pass yet (section 19, item 1).
+ 
+## 37. Release readiness
+ 
+The site is ready to release. All nine public pages validate with 0 HTML errors, `background.css` has 0 CSS errors, the link check found 0 broken links, the responsive checks passed at 360, 768 and 1200px, WAVE reports 0 errors and 0 contrast errors with an AIM score of 10 on both pages tested, and Lighthouse scores 100 in all four categories on Home and Seasonal. Every problem testing found was fixed and re-checked (section 35). The limits in section 36 are known, stated on the site where a visitor would meet them, and don't block release.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## 7. AI disclosure
  
 **Tool:** Claude (Anthropic), used during this assignment.

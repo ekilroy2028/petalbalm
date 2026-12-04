@@ -106,19 +106,6 @@ body.theme-seasonal .menu-button {
     background-color: #FFF8F0;
 }
 
-.site-header .logo {
-    flex: 0 0 auto;
-    width: clamp(11rem, 35vw, 16rem);
-    max-width: none;
-}
-
-.site-header .logo img {
-    width: 100%;
-    max-width: none;
-    height: auto;
-    max-height: none;
-}
-
 /* Seasonal page: moonlit blue background with deeper blue corners,
    moons and stars on top. Burgundy text is about 8:1 on #E9EEF8. */
 body.theme-seasonal {
