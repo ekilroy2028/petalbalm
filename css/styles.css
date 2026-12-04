@@ -192,6 +192,13 @@
 }
 
 /* ---------- 2. BASE: reset + plain HTML elements ---------- */
+
+  /* CSS reset (modern minimal reset): evens out browser defaults so
+      every page looks the same in Chrome, Firefox and Safari.
+      - border-box: padding and borders are included in an element's width
+      - margin: 0: removes the browsers' different default margins
+      - img/svg: images never overflow their container
+      - form controls use the site's fonts instead of the browser's */
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
   * { margin: 0; }
