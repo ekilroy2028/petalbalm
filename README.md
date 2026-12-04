@@ -1,24 +1,26 @@
+## A. Replace lines 1–26 (title, links, Files table) with this
+ 
 # Petal & Balm — Final release (Modules 3–7)
-
+ 
 A website for Petal & Balm, a fictional brand of tinted lip balm, built with semantic HTML and CSS only (no JavaScript) for an HTML and CSS capstone.
-
+ 
 - **Author:** Elizabeth Kilroy
 - **Repository:** https://github.com/ekilroy2028/petalbalm
 - **Live site:** https://ekilroy2028.github.io/petalbalm/
 - **Pattern library:** https://ekilroy2028.github.io/petalbalm/pattern-library.html
-
+ 
 ### What the pattern library is
-
-A pattern library is one page that has every reusable piece of the site on its own (shade swatches, product cards, buttons, comparison table, contact form and FAQ). It isn’t a page for shoppers so it’s not in the menu or marked 'noindex'. It’s a workbench for building and testing.
-
+ 
+A pattern library is one page that shows every reusable piece of the site on its own: shade swatches, product cards, buttons, the comparison table, the contact form and FAQ. It isn't a page for shoppers, so it isn't in the menu and is marked `noindex`. It's a workbench for building and testing.
+ 
 What it's for:
-
+ 
 - **One place to check everything.** Each component appears once in the main theme and once inside the seasonal theme, so a CSS change can be checked in a single page instead of nine.
 - **Proof the components are reusable.** The cards and buttons on the shop, seasonal and product pages use the same HTML and classes shown here. The seasonal section shows that adding one class (`theme-seasonal`) re-colours the same HTML.
 - **Testing.** The width checks (360px to desktop), the keyboard focus checks and the print check were all run on this page first. The container query demo (the same card in a narrow slot and a wide slot) only appears here.
-
+ 
 ## Files
-
+ 
 | File | Purpose |
 | --- | --- |
 | `index.html`, `shop.html`, `seasonal.html`, `about.html`, `where-to-buy.html`, `contact.html` | Public pages (section 31) |
@@ -34,7 +36,7 @@ What it's for:
 | `screenshots/` | Test evidence for every module (`m3-`, `m4-`, `m5-`, `m6-`, `m7-`). |
 | `sitemap.xml` | The nine public pages (sections 24 and 31). |
 | `README.md` | These notes. |
-
+ 
 To view the pages locally, keep the HTML files next to the `css`, `fonts` and `img` folders and open them in a browser.
  
 This is a foundation, not the final visual design. Later modules will extend it, and colors and fonts may change after the full site is reviewed.
@@ -996,8 +998,8 @@ W3C Jigsaw (CSS level 3 + SVG).
  
 | File | Errors | Warnings | Screenshot |
 | --- | --- | --- | --- |
-| `background.css` | 0 | 0 | `m7-10-css-background.png` |
-| `styles.css` | 2 | 4 | `m7-11-css-styles.png` |
+| `styles.css` | 2 | 4 | `m7-10-css-styles.png` |
+| `background.css` | 0 | 0 | `m7-11-css-background.png` |
  
 The two `styles.css` errors are the same container-query errors explained in section 6 (`container` on `.card-slot`, now line 412, and `@container`, now line 486). The line numbers moved because the font rules were added at the top. The warnings are the usual note that custom properties can't be checked.
  
@@ -1110,6 +1112,7 @@ Newer features this site depends on, and what happens without them:
 - **Fictional stores.** Where to Buy lists made-up shops with original logos on purpose.
 - **Menu is a checkbox** to screen readers (section 17, finding 9).
 - **Content mismatch (section 13):** the photos show bullet lipsticks while the copy says lip balm.
+- **Planning was informal.** I planned the site in my head and didn't draw wireframes before building. The sitemap and annotated wireframes in `planning/` were drawn at release from the finished pages.
 - **No product pages for the seasonal shades.**
 - **Canonical links** are on Shop, Seasonal, About and the product pages; Home, Where to Buy and Contact don't have one yet.
 - **Testing limits:** two browsers, both on macOS (Chrome and Firefox); HTML validated by text input of the final files; the link check covered the home page and every page it links to, not a full recursive crawl. No screen reader pass yet (section 19, item 1).
@@ -1117,8 +1120,6 @@ Newer features this site depends on, and what happens without them:
 ## 37. Release readiness
  
 The site is ready to release. All nine public pages validate with 0 HTML errors, `background.css` has 0 CSS errors, the link check found 0 broken links, the responsive checks passed at 360, 768 and 1200px, WAVE reports 0 errors and 0 contrast errors with an AIM score of 10 on both pages tested, and Lighthouse scores 100 in all four categories on Home and Seasonal. Every problem testing found was fixed and re-checked (section 35). The limits in section 36 are known, stated on the site where a visitor would meet them, and don't block release.
-
-
 
 
 
